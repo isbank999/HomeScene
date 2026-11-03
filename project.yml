@@ -1,0 +1,256 @@
+name: HomeScene
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    GENERATE_INFOPLIST_FILE: YES
+    DEVELOPMENT_TEAM: ""
+targets:
+  HomeScene:
+    type: application
+    platform: iOS
+    sources:
+      - Shared
+      - iOS
+      - path: Assets/MiniatureLibrary
+        type: folder
+        buildPhase: resources
+    info:
+      path: Configuration/Info.plist
+      properties:
+        NSBonjourServices: [_homescene-xfer._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: YES
+        NSLocalNetworkUsageDescription: 用于扫码传输小屋，或连接由您确认的局域网生成服务；生成资料另行确认后才提交。
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.homescene.generator
+            CFBundleURLSchemes: [homescene-generator]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: com.example.homescene.scene
+            UTTypeDescription: HomeScene 场景包
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [homescene]
+              public.mime-type: application/x-homescene
+          - UTTypeIdentifier: com.example.homescene.generator
+            UTTypeDescription: HomeScene 生成服务连接
+            UTTypeConformsTo: [public.data]
+            UTTypeTagSpecification:
+              public.filename-extension: [homescene-generator]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: HomeScene 场景包
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Owner
+            LSItemContentTypes: [com.example.homescene.scene]
+          - CFBundleTypeName: HomeScene 生成服务连接
+            CFBundleTypeRole: Viewer
+            LSItemContentTypes: [com.example.homescene.generator]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.HomeScene
+        # Dense texture reprojection is too slow with -Onone, including device QA.
+        SWIFT_OPTIMIZATION_LEVEL: "-O"
+        DEVELOPMENT_TEAM: "M3PHJQEXRR"
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_ENTITLEMENTS: Configuration/HomeScene.entitlements
+        INFOPLIST_KEY_NSHomeKitUsageDescription: "用于在三维家庭场景中读取并控制您已添加的智能家居设备。"
+        INFOPLIST_KEY_NSCameraUsageDescription: "使用相机扫描配对二维码、扫描房间，并自动采集或手动拍摄保存在本机的外观参考。"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIFileSharingEnabled: YES
+        INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace: YES
+  HomeSceneMenuBar:
+    type: application
+    platform: macOS
+    sources:
+      - MacMenuBar
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.HomeSceneMenuBar
+        INFOPLIST_KEY_LSUIElement: YES
+  HomeSceneTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests
+      - path: Assets/MiniatureLibrary
+        type: folder
+        buildPhase: resources
+      - Shared/HomeMiniatureLibrary.swift
+      - Shared/HomeMiniaturePresentation.swift
+      - Shared/HomeMiniatureDetails.swift
+      - Shared/HomeWindowDetails.swift
+      - Shared/HomeWindowMeshes.swift
+      - Shared/HomeBuiltInGrouping.swift
+      - Shared/HomeWallAppearance.swift
+      - Shared/HomeSurfaceMaterials.swift
+      - Shared/HomeWallDecor.swift
+      - Shared/HomeMiniatureStudio.swift
+      - Shared/DeviceControl.swift
+      - Shared/FeatureAccess.swift
+      - Shared/HomeControlCenter.swift
+      - Shared/ModelingWorkspace.swift
+      - Shared/RoomModelingWorkflow.swift
+      - Shared/ControlCommandExecutor.swift
+      - Shared/ScanLifecycle.swift
+      - Shared/SceneDocument.swift
+      - Shared/ScanReview.swift
+      - Shared/SceneTransfer.swift
+      - Shared/SceneObjects.swift
+      - Shared/BindingLayout.swift
+      - Shared/SceneMaterialMatching.swift
+      - Shared/SceneDoorwayRenderer.swift
+      - Shared/DoorwayWallCut.swift
+      - Shared/RoomModelCache.swift
+      - Shared/ManualRoom.swift
+      - Shared/FloorPlanTracing.swift
+      - Shared/ManualRoomStructure.swift
+      - Shared/ScanStructureArchive.swift
+      - Shared/ScanRoomStructure.swift
+      - Shared/ScanOutlineRepair.swift
+      - Shared/ManualRoomPlan.swift
+      - Shared/OpeningFixtures.swift
+      - Shared/InteriorWalls.swift
+      - Shared/HomeLocalMiniature.swift
+      - Shared/ManualPlanBuilder.swift
+      - Shared/SceneHistory.swift
+      - Shared/WholeHomeStore.swift
+      - Shared/FurnitureModels.swift
+      - Shared/FurniturePlacement.swift
+      - Shared/FurnitureVisibleGeometry.swift
+      - Shared/FurnitureShapeCorrection.swift
+      - Shared/FurnitureMeshCleanup.swift
+      - Shared/FurnitureBoundaryRepair.swift
+      - Shared/FurnitureLocalDeformation.swift
+      - Shared/FurnitureDeformationEdits.swift
+      - Shared/FurnitureBrushGeometry.swift
+      - Shared/FurnitureSurfaceColor.swift
+      - Shared/ReferenceColorSampler.swift
+      - Shared/ReferencePalette.swift
+      - Shared/FurnitureColorProposal.swift
+      - Shared/ReferenceSources.swift
+      - Shared/ObjectReferences.swift
+      - Shared/SceneSurfaceTexture.swift
+      - Shared/SceneAppearanceDraft.swift
+      - Shared/FurnitureCropGeometry.swift
+      - Shared/FurnitureMeshProcessor.swift
+      - Shared/SceneRenderStyle.swift
+      - Shared/ScenePresentation.swift
+      - Shared/MiniatureStage.swift
+      - Shared/SceneShowcaseImage.swift
+      - Shared/SceneToonMaterials.swift
+      - Shared/HomeSceneToon.metal
+      - Shared/SceneToonOutlines.swift
+      - Shared/SceneWallVisibility.swift
+      - Shared/FurnitureCatalog.swift
+      - Shared/SeatingAppearanceRecipe.swift
+      - Shared/SeatingPhotoAppearance.swift
+      - Shared/CartoonWindows.swift
+      - Shared/SolidScanMesh.swift
+      - Shared/SolidScanObjectEvidence.swift
+      - Shared/SolidScanFurnitureCandidates.swift
+      - Shared/SolidScanPhotoEvidence.swift
+      - Shared/SolidScanPhotoTextures.swift
+      - Shared/SolidScanPhotoDetail.swift
+      - Shared/SolidScanDepthSurfaces.swift
+      - Shared/SolidScanDepthFilter.swift
+      - Shared/SolidScanTextureCoherence.swift
+      - Shared/ScanGuidanceGeometry.swift
+      - Shared/ScanGuidanceRenderer.swift
+      - Shared/SolidScanRefinement.swift
+      - Shared/SolidScanRefinementRenderer.swift
+      - Shared/SolidScanColorSampling.swift
+      - Shared/SolidScanPersistence.swift
+      - Shared/NativeAreaStartupGate.swift
+      - Shared/NativeAreaSensorArchive.swift
+      - Shared/NativeRoomTiles.swift
+      - Shared/NativeRoomPartition.swift
+      - Shared/NativeRoomTexture.swift
+      - Shared/NativeRoomTextureArchive.swift
+      - Shared/NativeRoomBoundary.swift
+      - Shared/NativeAreaViewpoints.swift
+      - Shared/NativeAreaCompositeArchive.swift
+      - Shared/NativeAreaSupplementSeed.swift
+      - Shared/ScanArchiveCRC32.swift
+      - Shared/NativeAreaCapture.swift
+      - Shared/NativeCameraAlignment.swift
+      - Shared/NativeRoomArchive.swift
+      - Shared/NativeRoomReconstruction.swift
+      - Shared/SolidScanRecovery.swift
+      - Shared/SolidScanDisplay.swift
+      - Shared/BedAppearanceRecipe.swift
+      - Shared/BedPhotoAppearance.swift
+      - Shared/BedHeadboardStyle.swift
+      - Shared/RoomPhotoAnalysisCache.swift
+      - Shared/CatalogModelRecognition.swift
+      - Shared/FurnitureCatalogSilhouette.swift
+      - Shared/FurnitureQuickModeling.swift
+      - Shared/CuteHomeModeling.swift
+      - Shared/CuteHomeReferencePlan.swift
+      - Shared/CuteHomeAppearance.swift
+      - Shared/CartoonReferenceColor.swift
+      - Shared/ScanPhotoColors.swift
+      - Shared/AddedRoomObjects.swift
+      - Shared/FreeFurnitureImport.swift
+      - Shared/FurnitureQuickLayout.swift
+      - Shared/FurnitureGroupLayout.swift
+      - Shared/FurniturePlacementSafety.swift
+      - Shared/FurnitureSafetyScene.swift
+      - Shared/FurnitureLampBinding.swift
+      - Shared/FurnitureLampBrightness.swift
+      - Shared/LampTemperature.swift
+      - Shared/LampPresets.swift
+      - Shared/LampAdjustmentExecutor.swift
+      - Shared/FurnitureLampRaycaster.swift
+      - Shared/FurnitureLampRenderer.swift
+      - Shared/SceneMaterialRenderer.swift
+      - Shared/FurnitureSceneRenderer.swift
+      - Shared/WholeHomePackage.swift
+      - Shared/WholeHomeTransfer.swift
+      - Shared/WholeHomeLayout.swift
+      - Shared/WholeHomeOverview.swift
+      - Shared/HomeShellContext.swift
+      - Shared/HomeStructureDraft.swift
+      - Shared/HomeCaptureCheckpoint.swift
+      - Shared/HomeDesignWorkflow.swift
+      - Shared/HomeFloorPlan.swift
+      - Shared/HomeFloorPlanFiles.swift
+      - Shared/HomeRoomPhotos.swift
+      - Shared/HomeDesignService.swift
+      - Shared/HomeMiniaturePreview.swift
+      - Shared/HomeDesignRun.swift
+      - Shared/HomeGeneratedModel.swift
+      - Shared/ViewerFraming.swift
+      - Shared/ScanAppearanceCapture.swift
+      - Shared/ScanFrameEncoder.swift
+      - Shared/ScenePackage.swift
+      - Shared/SceneQRTransfer.swift
+schemes:
+  HomeSceneTests:
+    build:
+      targets:
+        HomeSceneTests: all
+    test:
+      targets:
+        - HomeSceneTests
+  HomeScene:
+    build:
+      targets:
+        HomeScene: all
+    run:
+      config: Debug
+  HomeSceneMenuBar:
+    build:
+      targets:
+        HomeSceneMenuBar: all
+    run:
+      config: Debug

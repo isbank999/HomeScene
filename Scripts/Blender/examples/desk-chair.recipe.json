@@ -1,0 +1,980 @@
+{
+  "version": "blender-recipe-v1",
+  "inputDigest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "styleDigest": "cb58b5a238ddf32f92c84110be4036e1ef462616e80694fe528f23bee62c0f04",
+  "scope": "selected-objects",
+  "materials": [
+    {
+      "id": "leather",
+      "color": "#A76E4C",
+      "roughness": 0.5299999713897705,
+      "metallic": 0.0,
+      "texture": "leather"
+    },
+    {
+      "id": "piping",
+      "color": "#916042",
+      "roughness": 0.47999998927116394,
+      "metallic": 0.0,
+      "texture": "none"
+    },
+    {
+      "id": "black",
+      "color": "#242629",
+      "roughness": 0.3199999928474426,
+      "metallic": 0.5,
+      "texture": "none"
+    },
+    {
+      "id": "chrome",
+      "color": "#A6ABB0",
+      "roughness": 0.23999999463558197,
+      "metallic": 0.800000011920929,
+      "texture": "none"
+    },
+    {
+      "id": "rubber",
+      "color": "#242426",
+      "roughness": 0.699999988079071,
+      "metallic": 0.0,
+      "texture": "none"
+    },
+    {
+      "id": "walnut",
+      "color": "#4A3024",
+      "roughness": 0.3799999952316284,
+      "metallic": 0.0,
+      "texture": "wood"
+    },
+    {
+      "id": "drawer_gap",
+      "color": "#2D211C",
+      "roughness": 0.6499999761581421,
+      "metallic": 0.0,
+      "texture": "none"
+    }
+  ],
+  "objects": [
+    {
+      "roomID": "B1C2C987-AF74-4C53-9DEC-1083F7526092",
+      "sourceID": "AEABBD74-8215-4177-8A28-D73071F476B0",
+      "sourceLongAxis": "z",
+      "referencePhotoIDs": [
+        "3C53CE0D-070C-4AC1-A921-2604D10F8D9C"
+      ],
+      "parts": [
+        {
+          "id": "p0",
+          "kind": "cushion",
+          "material": "leather",
+          "position": [
+            0,
+            -0.025,
+            0.465
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.59,
+            0.57,
+            0.075
+          ],
+          "buttons": true,
+          "seamMaterial": "piping",
+          "cornerExponent": 6
+        },
+        {
+          "id": "p1",
+          "kind": "cushion",
+          "material": "leather",
+          "position": [
+            0,
+            0.235,
+            0.707
+          ],
+          "rotation": [
+            1.4311699866353502,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.565,
+            0.29,
+            0.07
+          ],
+          "buttons": true,
+          "seamMaterial": "piping",
+          "cornerExponent": 6
+        },
+        {
+          "id": "p2",
+          "kind": "cushion",
+          "material": "leather",
+          "position": [
+            0,
+            0.29,
+            0.986
+          ],
+          "rotation": [
+            1.4311699866353502,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.6,
+            0.285,
+            0.073
+          ],
+          "buttons": true,
+          "seamMaterial": "piping",
+          "cornerExponent": 6
+        },
+        {
+          "id": "p3",
+          "kind": "cushion",
+          "material": "leather",
+          "position": [
+            -0.28,
+            -0.045,
+            0.7
+          ],
+          "rotation": [
+            0,
+            -0.1,
+            0.09
+          ],
+          "dimensions": [
+            0.145,
+            0.385,
+            0.068
+          ],
+          "buttons": false,
+          "seamMaterial": "piping",
+          "cornerExponent": 4
+        },
+        {
+          "id": "p4",
+          "kind": "tube",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              -0.24,
+              0.1,
+              0.47
+            ],
+            [
+              -0.3,
+              0.12,
+              0.56
+            ],
+            [
+              -0.29,
+              0.06,
+              0.66
+            ],
+            [
+              -0.28,
+              -0.1,
+              0.66
+            ]
+          ],
+          "radius": 0.013
+        },
+        {
+          "id": "p5",
+          "kind": "tube",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              -0.15,
+              0.19,
+              0.43
+            ],
+            [
+              -0.15,
+              0.28,
+              0.68
+            ],
+            [
+              -0.15,
+              0.32,
+              0.94
+            ]
+          ],
+          "radius": 0.012
+        },
+        {
+          "id": "p6",
+          "kind": "cushion",
+          "material": "leather",
+          "position": [
+            0.28,
+            -0.045,
+            0.7
+          ],
+          "rotation": [
+            0,
+            0.1,
+            -0.09
+          ],
+          "dimensions": [
+            0.145,
+            0.385,
+            0.068
+          ],
+          "buttons": false,
+          "seamMaterial": "piping",
+          "cornerExponent": 4
+        },
+        {
+          "id": "p7",
+          "kind": "tube",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              0.24,
+              0.1,
+              0.47
+            ],
+            [
+              0.3,
+              0.12,
+              0.56
+            ],
+            [
+              0.29,
+              0.06,
+              0.66
+            ],
+            [
+              0.28,
+              -0.1,
+              0.66
+            ]
+          ],
+          "radius": 0.013
+        },
+        {
+          "id": "p8",
+          "kind": "tube",
+          "material": "black",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              0.15,
+              0.19,
+              0.43
+            ],
+            [
+              0.15,
+              0.28,
+              0.68
+            ],
+            [
+              0.15,
+              0.32,
+              0.94
+            ]
+          ],
+          "radius": 0.012
+        },
+        {
+          "id": "p9",
+          "kind": "box",
+          "material": "black",
+          "position": [
+            0,
+            0.01,
+            0.405
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.4,
+            0.38,
+            0.035
+          ],
+          "bevel": 0.015
+        },
+        {
+          "id": "p10",
+          "kind": "cylinder",
+          "material": "chrome",
+          "position": [
+            0,
+            0.035,
+            0.274
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.022,
+          "depth": 0.24
+        },
+        {
+          "id": "p11",
+          "kind": "cylinder",
+          "material": "black",
+          "position": [
+            0,
+            0.035,
+            0.225
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.035,
+          "depth": 0.115
+        },
+        {
+          "id": "p12",
+          "kind": "cylinder",
+          "material": "black",
+          "position": [
+            0,
+            0.035,
+            0.12
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "radius": 0.06,
+          "depth": 0.07
+        },
+        {
+          "id": "p13",
+          "kind": "tube",
+          "material": "chrome",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              1.8369701987210296e-18,
+              0.0050000000000000044,
+              0.14
+            ],
+            [
+              7.960204194457797e-18,
+              -0.095,
+              0.12
+            ],
+            [
+              1.653273178848927e-17,
+              -0.23500000000000001,
+              0.075
+            ],
+            [
+              1.8369701987210297e-17,
+              -0.265,
+              0.065
+            ]
+          ],
+          "radius": 0.017
+        },
+        {
+          "id": "p14",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            -0.013999999999999981,
+            -0.265,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            -1.5707963267948966
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p15",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            0.01400000000000002,
+            -0.265,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            -1.5707963267948966
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p16",
+          "kind": "tube",
+          "material": "chrome",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              0.028531695488854605,
+              0.025729490168751583,
+              0.14
+            ],
+            [
+              0.12363734711836996,
+              -0.005172209268743157,
+              0.12
+            ],
+            [
+              0.2567852593996915,
+              -0.0484345884812358,
+              0.075
+            ],
+            [
+              0.285316954888546,
+              -0.057705098312484215,
+              0.065
+            ]
+          ],
+          "radius": 0.017
+        },
+        {
+          "id": "p17",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            0.28099071696729677,
+            -0.07101988954061636,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            -0.3141592653589793
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p18",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            0.2896431928097953,
+            -0.044390307084352064,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            -0.3141592653589793
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p19",
+          "kind": "tube",
+          "material": "chrome",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              0.017633557568774196,
+              0.05927050983124842,
+              0.14
+            ],
+            [
+              0.07641208279802153,
+              0.14017220926874316,
+              0.12
+            ],
+            [
+              0.15870201811896778,
+              0.2534345884812358,
+              0.075
+            ],
+            [
+              0.17633557568774197,
+              0.2777050983124842,
+              0.065
+            ]
+          ],
+          "radius": 0.017
+        },
+        {
+          "id": "p20",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            0.18766181360899123,
+            0.2694761047803896,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            0.9424777960769379
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p21",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            0.1650093377664927,
+            0.2859340918445788,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            0.9424777960769379
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p22",
+          "kind": "tube",
+          "material": "chrome",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              -0.01763355756877419,
+              0.05927050983124843,
+              0.14
+            ],
+            [
+              -0.0764120827980215,
+              0.1401722092687432,
+              0.12
+            ],
+            [
+              -0.15870201811896772,
+              0.2534345884812358,
+              0.075
+            ],
+            [
+              -0.1763355756877419,
+              0.27770509831248424,
+              0.065
+            ]
+          ],
+          "radius": 0.017
+        },
+        {
+          "id": "p23",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            -0.16500933776649265,
+            0.28593409184457885,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            2.199114857512855
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p24",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            -0.18766181360899117,
+            0.26947610478038964,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            2.199114857512855
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p25",
+          "kind": "tube",
+          "material": "chrome",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              -0.02853169548885461,
+              0.025729490168751583,
+              0.14
+            ],
+            [
+              -0.12363734711836998,
+              -0.005172209268743143,
+              0.12
+            ],
+            [
+              -0.2567852593996915,
+              -0.048434588481235774,
+              0.075
+            ],
+            [
+              -0.2853169548885461,
+              -0.057705098312484174,
+              0.065
+            ]
+          ],
+          "radius": 0.017
+        },
+        {
+          "id": "p26",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            -0.28964319280979534,
+            -0.04439030708435202,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            3.4557519189487724
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        },
+        {
+          "id": "p27",
+          "kind": "cylinder",
+          "material": "rubber",
+          "position": [
+            -0.2809907169672968,
+            -0.07101988954061633,
+            0.036
+          ],
+          "rotation": [
+            1.5707963267948966,
+            0,
+            3.4557519189487724
+          ],
+          "radius": 0.034,
+          "depth": 0.021
+        }
+      ],
+      "frontSign": -1
+    },
+    {
+      "roomID": "B1C2C987-AF74-4C53-9DEC-1083F7526092",
+      "sourceID": "E9AEA135-7B12-40CE-96E6-5CE8078E8BD8",
+      "sourceLongAxis": "z",
+      "referencePhotoIDs": [
+        "81AF9BAE-5094-4690-A6EB-77F3D70CEC90"
+      ],
+      "parts": [
+        {
+          "id": "p0",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0,
+            0,
+            0.847
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.175,
+            0.579,
+            0.04
+          ],
+          "bevel": 0.013
+        },
+        {
+          "id": "p1",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0,
+            -0.257,
+            0.741
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.045,
+            0.023,
+            0.145
+          ],
+          "bevel": 0.004
+        },
+        {
+          "id": "p2",
+          "kind": "box",
+          "material": "drawer_gap",
+          "position": [
+            0,
+            -0.271,
+            0.808
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.05,
+            0.01,
+            0.004
+          ],
+          "bevel": 0.001
+        },
+        {
+          "id": "p3",
+          "kind": "box",
+          "material": "drawer_gap",
+          "position": [
+            0,
+            -0.272,
+            0.792
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.2,
+            0.008,
+            0.006
+          ],
+          "bevel": 0.002
+        },
+        {
+          "id": "p4",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0,
+            0,
+            0.738
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.04,
+            0.44,
+            0.115
+          ],
+          "bevel": 0.004
+        },
+        {
+          "id": "p5",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            -0.541,
+            -0.245,
+            0.4035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.052,
+            0.052,
+            0.807
+          ],
+          "bevel": 0.005
+        },
+        {
+          "id": "p6",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            -0.541,
+            0.245,
+            0.4035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.052,
+            0.052,
+            0.807
+          ],
+          "bevel": 0.005
+        },
+        {
+          "id": "p7",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0.541,
+            -0.245,
+            0.4035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.052,
+            0.052,
+            0.807
+          ],
+          "bevel": 0.005
+        },
+        {
+          "id": "p8",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0.541,
+            0.245,
+            0.4035
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            0.052,
+            0.052,
+            0.807
+          ],
+          "bevel": 0.005
+        },
+        {
+          "id": "p9",
+          "kind": "box",
+          "material": "walnut",
+          "position": [
+            0,
+            0.241,
+            0.745
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "dimensions": [
+            1.04,
+            0.028,
+            0.09
+          ],
+          "bevel": 0.003
+        }
+      ],
+      "frontSign": -1
+    }
+  ]
+}

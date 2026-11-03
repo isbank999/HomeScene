@@ -1,0 +1,62 @@
+# Local credentials and developer state
+.env
+.env.*
+!.env.example
+**/.state/
+**/.claude/
+**/.deps/
+**/.venv/
+**/venv/
+**/__pycache__/
+*.py[cod]
+*.pem
+*.p12
+*.p8
+*.key
+*.mobileprovision
+*.homescene-generator
+*.homescene
+
+# Build, signing, device backups and local editor state
+.DS_Store
+**/.DS_Store
+build/
+DerivedData/
+DeviceProducts/
+DeviceIntermediates/
+work/
+**/xcuserdata/
+*.xcuserstate
+*.xcresult/
+*.ipa
+*.app/
+*.dSYM/
+*.zip
+*.dmg
+.swiftpm/
+.build/
+
+# Verification is a development archive. Upload narratives and explicitly
+# curated rendered examples, not original scans/photos, device reports or logs.
+/Verification/**
+!/Verification/**/
+!/Verification/**/*.md
+/Verification/**/*.xcresult/
+!/Verification/material-decor-2026-11-03/local-oblique.png
+!/Verification/material-decor-2026-11-03/local-reverse.png
+!/Verification/material-decor-2026-11-03/local-top.png
+!/Verification/material-decor-2026-11-03/desk-detail.png
+!/Verification/material-decor-2026-11-03/art-detail.png
+!/Verification/material-decor-2026-11-03/window-detail.png
+!/Verification/window-details-2026-11-03/local-oblique.png
+!/Verification/window-details-2026-11-03/desk-detail.png
+!/Verification/window-details-2026-11-03/window-detail.png
+!/Verification/visual-quality-2026-11-02/local-oblique.png
+!/Verification/visual-quality-2026-11-02/desk-detail.png
+!/Verification/local-miniature-2026-11-02/local-oblique.png
+
+# Local export/private source material is never a Git resource directory.
+PrivateData/
+DeviceBackups/
+OriginalPhotos/
+RawScans/

@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "mode": "bundled-authored-library-not-image-to-3d",
+  "sourceSHA256": "01667a419a4b08d4cb601fc5c9045900d36d65e415b6db03b29906919dd48769",
+  "models": [
+    {
+      "kind": "chair",
+      "triangles": 30770,
+      "parts": 39,
+      "normalizedBounds": [
+        [
+          -0.5,
+          0,
+          -0.5
+        ],
+        [
+          0.5,
+          1,
+          0.5
+        ]
+      ],
+      "sourceSize": [
+        0.7301318645477295,
+        1.13211190700531,
+        0.6577706336975098
+      ],
+      "sourceRoot": "Chair_AEABBD74",
+      "colorTokens": [
+        "seat",
+        "back",
+        "wood",
+        "metal",
+        "dark"
+      ]
+    },
+    {
+      "kind": "desk",
+      "triangles": 1880,
+      "parts": 10,
+      "normalizedBounds": [
+        [
+          -0.5,
+          0,
+          -0.5
+        ],
+        [
+          0.5,
+          1,
+          0.5
+        ]
+      ],
+      "sourceSize": [
+        1.1749999523162842,
+        0.8669999837875366,
+        0.5789999961853027
+      ],
+      "sourceRoot": "Desk_E9AEA135",
+      "colorTokens": [
+        "seat",
+        "back",
+        "wood",
+        "metal",
+        "dark"
+      ]
+    }
+  ],
+  "files": {
+    "desk.usda-template": {
+      "sha256": "dd7370e61ae5a4c2abcda42e808d22dc49e6abacf94effdd2792b7abea846e62",
+      "bytes": 399872
+    },
+    "wood.png": {
+      "sha256": "86913bd8eea0e98a300b26a956691c7072836ddc0cc99eb8d81339ca71f71a86",
+      "bytes": 34241
+    },
+    "leather.png": {
+      "sha256": "670d99cf917018dbd05db6ffcf0051a9668888c8311632750ff40cc367460473",
+      "bytes": 65961
+    },
+    "chair.usda-template": {
+      "sha256": "46b13e84d1ceac4ba06a364202cb4386d70644222774088109ba99e64e590dfc",
+      "bytes": 2088998
+    }
+  }
+}

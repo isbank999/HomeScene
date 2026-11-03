@@ -1,0 +1,11 @@
+* text=auto
+*.swift text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.usdz binary
+*.docx binary
+*.blend binary

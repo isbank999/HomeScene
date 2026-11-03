@@ -1,0 +1,2925 @@
+{
+  "date": "2026-11-03",
+  "excludesSelf": true,
+  "files": [
+    {
+      "bytes": 167,
+      "path": ".gitattributes",
+      "sha256": "1d568c18b8d9d3bd3f561c5fdbf4b1e2bb0468c34a7f0a3f98ab41c4c0935608"
+    },
+    {
+      "bytes": 1522,
+      "path": ".gitignore",
+      "sha256": "a60db1fb36ef2535d9436dfefb554d74208ddcf705e8629b1cbc6de343ffcd84"
+    },
+    {
+      "bytes": 2088998,
+      "path": "Assets/MiniatureLibrary/chair.usda-template",
+      "sha256": "46b13e84d1ceac4ba06a364202cb4386d70644222774088109ba99e64e590dfc"
+    },
+    {
+      "bytes": 399872,
+      "path": "Assets/MiniatureLibrary/desk.usda-template",
+      "sha256": "dd7370e61ae5a4c2abcda42e808d22dc49e6abacf94effdd2792b7abea846e62"
+    },
+    {
+      "bytes": 3528,
+      "path": "Assets/MiniatureLibrary/grain-soft.png",
+      "sha256": "c90846fc09de143c2bb01dd7f045e7c95e876f59c54756b89b8c8cc3b2e1af36"
+    },
+    {
+      "bytes": 65961,
+      "path": "Assets/MiniatureLibrary/leather.png",
+      "sha256": "670d99cf917018dbd05db6ffcf0051a9668888c8311632750ff40cc367460473"
+    },
+    {
+      "bytes": 1751,
+      "path": "Assets/MiniatureLibrary/manifest.json",
+      "sha256": "8589b82f36a25d90a40de7ccbbc67afe2100d8fdaecf7034ccac9a922b00cf8b"
+    },
+    {
+      "bytes": 34241,
+      "path": "Assets/MiniatureLibrary/wood.png",
+      "sha256": "86913bd8eea0e98a300b26a956691c7072836ddc0cc99eb8d81339ca71f71a86"
+    },
+    {
+      "bytes": 149994,
+      "path": "BACKLOG.zh-CN.md",
+      "sha256": "8b0b5f86e76eec434e6640cf8dd0ab295d23582f27ecf1d6f39cd4ad88e97eef"
+    },
+    {
+      "bytes": 230,
+      "path": "Configuration/HomeScene.entitlements",
+      "sha256": "0a4c0e34443c9aed3594b55600d0a7981a216c1ee136c0967129acd2fa8fb983"
+    },
+    {
+      "bytes": 2921,
+      "path": "Configuration/Info.plist",
+      "sha256": "3f797a616b04295689865b4e652bfc4abc2e596659f242ac86ae6b5ff0d1cdc3"
+    },
+    {
+      "bytes": 2890,
+      "path": "DEVELOPMENT_PLAN.zh-CN.md",
+      "sha256": "71237b1f89dd6dd10b3a84544b0928ff538b108674f40659251b715eb74a0751"
+    },
+    {
+      "bytes": 3092,
+      "path": "DEVELOPMENT_WORKFLOW.zh-CN.md",
+      "sha256": "2e28dec2962113a43226aba6dd35688388c6a5f3a35986e32acea3647709ad7e"
+    },
+    {
+      "bytes": 50078,
+      "path": "Docs/History/DEVELOPMENT_PLAN.zh-CN-before-git-2026-11-03.md",
+      "sha256": "6288e9acfcd71fb312e9b2d6071139aa12ad7f9bec957723a490572aff5e991d"
+    },
+    {
+      "bytes": 3569,
+      "path": "Docs/History/DEVELOPMENT_WORKFLOW.zh-CN-before-git-2026-11-03.md",
+      "sha256": "89f8c3b2fbab20d4e42ee528cc89faa6c32111290ac883f92434091584967541"
+    },
+    {
+      "bytes": 139266,
+      "path": "Docs/History/README.zh-CN-before-git-2026-11-03.md",
+      "sha256": "778b963fdc46e3091e7176ee9e3a44b99e150cbd65838874c5cbd564646131b2"
+    },
+    {
+      "bytes": 698,
+      "path": "Docs/History/README.zh-CN.md",
+      "sha256": "9929e1ed209fb29f697d79e2a331c4e1006f3b13d766ad0a325849cb54be543d"
+    },
+    {
+      "bytes": 4269,
+      "path": "Docs/开发交接-2026-11-03.zh-CN.md",
+      "sha256": "28002277e54e08b3463851fdbce66e384b3c76a1bd4344c48d396eeb396b4714"
+    },
+    {
+      "bytes": 2942,
+      "path": "Docs/归档范围.zh-CN.md",
+      "sha256": "415c69e5c5e268ef1cb196cb71d8c66566e2f99bfb005a208237a16880fc701d"
+    },
+    {
+      "bytes": 22688,
+      "path": "Docs/文件目录.zh-CN.md",
+      "sha256": "26bbe7b9cc68ddaa4afc730ae875df4ad7c75d4c2c42f5c7f4824aa5a70f9e64"
+    },
+    {
+      "bytes": 4449,
+      "path": "Docs/验证摘要-2026-11-03.json",
+      "sha256": "bdfb76cc7c57e189387cb6f2960a3aa14a218ebe96be5fa62f0c8effeca554ec"
+    },
+    {
+      "bytes": 2929,
+      "path": "Docs/验证摘要-2026-11-03.zh-CN.md",
+      "sha256": "583fb30571aa144c7c5235fd985881ce7681ce3ab1a68de704584725834ad349"
+    },
+    {
+      "bytes": 2013032,
+      "path": "Examples/HS-LOOK-001-approved-style.png",
+      "sha256": "c7bf9160315e96c065e1088abe10e0be4a79dffcd6dcf08a21b4900dd2b3e6c8"
+    },
+    {
+      "bytes": 1243,
+      "path": "Examples/README.zh-CN.md",
+      "sha256": "21a33ff8e4f81416849ba4a1192e53b216a23caae32ecd398f6c66b0fda799f2"
+    },
+    {
+      "bytes": 229619,
+      "path": "HomeScene.xcodeproj/project.pbxproj",
+      "sha256": "6d9b1668258c55644fcf3840353e356ca8f739a4bb0339fe6a023ed46262a4d5"
+    },
+    {
+      "bytes": 135,
+      "path": "HomeScene.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+      "sha256": "7f3b00b5c3fdb45242d7b87e1e5c4e25d1fa8129a16c94295ecc4e8ea2235c5f"
+    },
+    {
+      "bytes": 3370,
+      "path": "HomeScene.xcodeproj/xcshareddata/xcschemes/HomeScene.xcscheme",
+      "sha256": "2ec420e87144ec5eb54343779479241f14201be5b69b163a972d6a3092a86b7c"
+    },
+    {
+      "bytes": 3426,
+      "path": "HomeScene.xcodeproj/xcshareddata/xcschemes/HomeSceneMenuBar.xcscheme",
+      "sha256": "5647c49e7c9fbaa201d7b225f65ea51fa22ff9657a2a9f7977deb14d0dba1d12"
+    },
+    {
+      "bytes": 3778,
+      "path": "HomeScene.xcodeproj/xcshareddata/xcschemes/HomeSceneTests.xcscheme",
+      "sha256": "b8c924430f0d026074764e6406c3e2153ff33e1f89bbe9e09813e857b6592106"
+    },
+    {
+      "bytes": 1118,
+      "path": "IMPORT.zh-CN.md",
+      "sha256": "5b1d75284a3e4aeb9c4a3dbed088dc990dc45d221167a4876a7a856abb1650a7"
+    },
+    {
+      "bytes": 1728,
+      "path": "MacMenuBar/MenuBarApp.swift",
+      "sha256": "4bcd325da7631ab4d535419379ec6cc48fe301aaa4fb568103837ce22e2bced5"
+    },
+    {
+      "bytes": 885,
+      "path": "README.md",
+      "sha256": "f4bd6865ffa27f0be048cc5ba8a6da5e35f26b0f93c0e38e32f50866bd6620c4"
+    },
+    {
+      "bytes": 6275,
+      "path": "README.zh-CN.md",
+      "sha256": "bab1aa7237ec257a440ab3f6cfd72b2da801c9b02a079c78185634b091417c26"
+    },
+    {
+      "bytes": 31450,
+      "path": "SOLID_SCAN.zh-CN.md",
+      "sha256": "b9ed4babe0048713210b8a90a21fbe3d90c42909d1404cb76452e66f41eb44ec"
+    },
+    {
+      "bytes": 3943,
+      "path": "Scripts/Blender/README.zh-CN.md",
+      "sha256": "63729692ff6a690e9738fb655e671965704cacf23fa1424772c783f58caf18d9"
+    },
+    {
+      "bytes": 2452,
+      "path": "Scripts/Blender/RealityKitAssetAudit.swift",
+      "sha256": "9d0c6cc66f86ccaeba5455a07f8315b45ecd612c738a90ff5969f23010b5db72"
+    },
+    {
+      "bytes": 3983,
+      "path": "Scripts/Blender/RealityKitGeneratedAssetAudit.swift",
+      "sha256": "fd4f76d9e1be1b13e6a0c8ea7c9532b4708264280e1671911cc82fef78e27db1"
+    },
+    {
+      "bytes": 2537,
+      "path": "Scripts/Blender/RealityKitMiniatureSceneAudit.swift",
+      "sha256": "999b2931fe80d5b21d2c0f02b0915f422f612edd223e5efef84b5a42ea4d5523"
+    },
+    {
+      "bytes": 4985,
+      "path": "Scripts/Blender/RealityKitRecipeAudit.swift",
+      "sha256": "ce177e2f5d5bd90a9598ab2ff49047fea875723c17357d40dd5a450c4bcfc806"
+    },
+    {
+      "bytes": 2764,
+      "path": "Scripts/Blender/RealityKitRender.swift",
+      "sha256": "5c69863cdbafe46a0d19b026fe82dbd1318bbc10a7422103335f6aa2c85e85fd"
+    },
+    {
+      "bytes": 2346,
+      "path": "Scripts/Blender/RealityKitVisualStudyAudit.swift",
+      "sha256": "a93e81fe5583ef13197c7fc27f3661c2e3dde3d3cfe9362b065a293f56ed1f6c"
+    },
+    {
+      "bytes": 20363,
+      "path": "Scripts/Blender/build-chair-appearance-study.py",
+      "sha256": "cdd1ca60157a8f4c78b1633b2d90a757b6a58158bf46e723bc83542c902ed2a0"
+    },
+    {
+      "bytes": 13926,
+      "path": "Scripts/Blender/build-reference-pair.py",
+      "sha256": "c0ea3e6e28ee41369cba78720b88f5955dd48e39876e760aa602d8e101b89647"
+    },
+    {
+      "bytes": 5422,
+      "path": "Scripts/Blender/compile-home.py",
+      "sha256": "0bb29839f489ee3a6adbfa1c699c099dbe3786cface13f391f6bb8fe2935a1bf"
+    },
+    {
+      "bytes": 15271,
+      "path": "Scripts/Blender/compile-recipe.py",
+      "sha256": "a16054dd0e592cb45d3b16e87819175b70076cd75f1428111aabcad6dff24394"
+    },
+    {
+      "bytes": 19980,
+      "path": "Scripts/Blender/examples/desk-chair.recipe.json",
+      "sha256": "48da4d6f138f41b7e29bfcd89e236eed5f2f8bde449cc6521e3ef75cc726a7f5"
+    },
+    {
+      "bytes": 2296,
+      "path": "Scripts/Blender/export-style-study.py",
+      "sha256": "75eae32729e4f8ec5c86cb1cb5d2145378eaf2de3d6a2adf4e37623d61475294"
+    },
+    {
+      "bytes": 6524,
+      "path": "Scripts/Blender/freeze-miniature-library.py",
+      "sha256": "c93196b2830a1a3d22aefa74196cd98fa0c349afa1487f6c63ba994db07c580b"
+    },
+    {
+      "bytes": 5991,
+      "path": "Scripts/Blender/import-generated-asset.py",
+      "sha256": "70dc9ffa3504a3c9d02d4eb7703f00b97765a6889dc3cc9bf79b14f459317b15"
+    },
+    {
+      "bytes": 4181,
+      "path": "Scripts/Blender/import-miniature-scene-study.py",
+      "sha256": "563a30a2814e27240e6a7e93d5a556d772d79d5e68ae134b1b325376ea5e616f"
+    },
+    {
+      "bytes": 7523,
+      "path": "Scripts/Blender/optimize-generated-asset-study.py",
+      "sha256": "f7d4ac13ebe2b728ecc70a54d62b56c0693f2c2329afe7b3428558efebf793e8"
+    },
+    {
+      "bytes": 3435,
+      "path": "Scripts/Blender/photo_surface.py",
+      "sha256": "e0f7e91fb35037315dc09bbf42f2c0a0366dfbfb3d00fcb839d7addae0111385"
+    },
+    {
+      "bytes": 5220,
+      "path": "Scripts/Blender/photo_surface_geometry.py",
+      "sha256": "19418e252ebb88ddadb9c311b34138692fc4d4ee28bdf915e058acc28217b913"
+    },
+    {
+      "bytes": 4131,
+      "path": "Scripts/Blender/preview_presentation.py",
+      "sha256": "b2969830a53450ff37ed1d20df4caad2edeb9829c0dadf5a2737bef564f2cc3f"
+    },
+    {
+      "bytes": 4375,
+      "path": "Scripts/Blender/render-chair-room-study.py",
+      "sha256": "8e2e11ced11ef3a7be589e585c687660a7de9d11cb1f9f9a7bedc0725751a592"
+    },
+    {
+      "bytes": 5420,
+      "path": "Scripts/Blender/render-layout-preview.py",
+      "sha256": "ef3ab42c61cb6a09509457e33f46e55f5a8b0f995a268a378bbdcf9aa48f273b"
+    },
+    {
+      "bytes": 24129,
+      "path": "Scripts/Blender/render-style-study.py",
+      "sha256": "29916b64ed49d29e948917daad3cdbbd8852da918b98f22d29003e7fd8644768"
+    },
+    {
+      "bytes": 3450,
+      "path": "Scripts/Blender/scene_geometry.py",
+      "sha256": "7e1b82ecc2d9c36cb1c0a7c602735bf96db64ca9ba8e90dc6498499121facba4"
+    },
+    {
+      "bytes": 2354,
+      "path": "Scripts/Configure3DProvider.swift",
+      "sha256": "4de7149ee8cf55bc5a6da7496367a1a0d3e4f7422cea14d7cc666ae4fb159265"
+    },
+    {
+      "bytes": 8004,
+      "path": "Scripts/PrepareObjectReference.swift",
+      "sha256": "bc810f917d042e9e2754741288f22ed85989e8cd8fde2146d4abdb2009da7954"
+    },
+    {
+      "bytes": 10066,
+      "path": "Scripts/asset-pilot.py",
+      "sha256": "f87c2296f52085d46f6a44ef4dd76e722352ecac34041dfe4b5b2ac431cf8b59"
+    },
+    {
+      "bytes": 1248,
+      "path": "Scripts/generate-soft-wood.py",
+      "sha256": "9b365ca0ddab6b40e488973c68452691b0bc4ed08846072ac5c462d770382857"
+    },
+    {
+      "bytes": 11424,
+      "path": "Scripts/install-ios-development.py",
+      "sha256": "3695ad0fd3abec177f73717b7e601d57a3a264c14903f128a201bc75678ebedb"
+    },
+    {
+      "bytes": 1673,
+      "path": "Service/.env.example",
+      "sha256": "f63bf2843492657490e990f2a4b7778711375025a1432fc333d3e3f1b4af6766"
+    },
+    {
+      "bytes": 55,
+      "path": "Service/.gitignore",
+      "sha256": "8f47efe6784dab0daa15f2f734cc00aae969a1ae9c5981a155a87e322e04d0ae"
+    },
+    {
+      "bytes": 16909,
+      "path": "Service/README.zh-CN.md",
+      "sha256": "c9c002ed9ebf1973a1132e000c4347029fecab17be76f45c0fd3e16ad767b8bd"
+    },
+    {
+      "bytes": 7456,
+      "path": "Service/analysis_reuse.py",
+      "sha256": "ca135c155ed16e8f4e49678b7221b9c7fb793fc619102acd89ed86d590d82121"
+    },
+    {
+      "bytes": 20541,
+      "path": "Service/appearance_atlas.py",
+      "sha256": "92ef5ffe3ec17fb536e887207c90613cb0003bbb357031dee0a11a22c28af280"
+    },
+    {
+      "bytes": 12134,
+      "path": "Service/blender_worker.py",
+      "sha256": "a310bec5e5664c2bf83366cb78464a7b9b7cd28052a39e59b5c9715801675c0a"
+    },
+    {
+      "bytes": 10619,
+      "path": "Service/contract.py",
+      "sha256": "6aa41bfd191bbfd8c20d85ade23bf5abb0179e5049ec3ceb6c487da035ee588c"
+    },
+    {
+      "bytes": 58504,
+      "path": "Service/engine.py",
+      "sha256": "b453bb5b76d4d098893ca7f67e971915595d04b3687bf0f024d45ea54bca3e03"
+    },
+    {
+      "bytes": 2797,
+      "path": "Service/floor_regions.py",
+      "sha256": "af8f26f3b76bbe3438a075b7c986c1b855dd55940b9e753ab3c97735fb85bef1"
+    },
+    {
+      "bytes": 1746,
+      "path": "Service/furniture_fit.py",
+      "sha256": "d140d61df524be78529d58e1687fff64e015b6124582f67ab41f60a2477047ae"
+    },
+    {
+      "bytes": 9878,
+      "path": "Service/generated_asset.py",
+      "sha256": "cd8ce149c37bb4dcacf7856531977af4eac7ae5df10c1cca4b9f8a7470f75bff"
+    },
+    {
+      "bytes": 8797,
+      "path": "Service/layout_render.py",
+      "sha256": "7ba6e614316e8c702916a5f7377a2ef4a10cfd70150955273990c68da0b95e7a"
+    },
+    {
+      "bytes": 5861,
+      "path": "Service/miniature_local_revision.py",
+      "sha256": "1b6e89ab7bcbe68cef0c3848a5230884bc6f077cdab8ac3b9571263c18785030"
+    },
+    {
+      "bytes": 4589,
+      "path": "Service/miniature_orientation.py",
+      "sha256": "5873f7bad60291f2d61a55909213ec2e809ad8527b981b644c203f9cfb9a89b7"
+    },
+    {
+      "bytes": 17280,
+      "path": "Service/miniature_preview.py",
+      "sha256": "266622b69ce7736721126c8be31faebb21fa4be1822bebd533c49a5d41bc7d08"
+    },
+    {
+      "bytes": 8475,
+      "path": "Service/miniature_revision_study.py",
+      "sha256": "4be4aa8c48797cf9ccdf44680fb2330f074f9cb77c92a614e70d196d0ff9c33a"
+    },
+    {
+      "bytes": 4559,
+      "path": "Service/miniature_scene.py",
+      "sha256": "51667b52e847eabd948d6f15c8ce0b284c1adba56ea55a23692060633c72bc4f"
+    },
+    {
+      "bytes": 7314,
+      "path": "Service/model_recipe.py",
+      "sha256": "9fcec5efe867638df47f9507aba4c4134aaa9dff1f27a82bc5b952b8b9f0fbbd"
+    },
+    {
+      "bytes": 9589,
+      "path": "Service/object_reference.py",
+      "sha256": "69dea676c4074bc376e7bd096de7fcee82768ebf2d56b9128fc78e4f0fc71e42"
+    },
+    {
+      "bytes": 5124,
+      "path": "Service/opening_appearance.py",
+      "sha256": "e06574c204979e9193c26ed7cc98f0fe13cde040f3883135e02e9fbd210dbe8d"
+    },
+    {
+      "bytes": 4184,
+      "path": "Service/photo_alignment.py",
+      "sha256": "f46e322763f29d4b51530e33cd61431f6a01b11f86801a4a65f79937f34759ee"
+    },
+    {
+      "bytes": 9258,
+      "path": "Service/photo_color_sampler.py",
+      "sha256": "ca5ed9da8d714d74840917a5e644a1a67cbf6e0efa3d0b90bfb08d802427eced"
+    },
+    {
+      "bytes": 5952,
+      "path": "Service/photo_materials.py",
+      "sha256": "01a7f49b285a3c875895cf7f221d5b8d2eae0a8104c71d4235d1bb6437655fc8"
+    },
+    {
+      "bytes": 5235,
+      "path": "Service/photo_selection.py",
+      "sha256": "659f2a8fde7d1173ea0b8eb4caeaf168d07d180a47b0f2146c3dd28aeb97778f"
+    },
+    {
+      "bytes": 8600,
+      "path": "Service/photo_surfaces.py",
+      "sha256": "bea4b6de6f76202893a313c3cf393b00e91dca15a9afa4bfdce063f67649a8e1"
+    },
+    {
+      "bytes": 3260,
+      "path": "Service/preview_camera.py",
+      "sha256": "894f3fee4e3abc2f2398c6e58f245c6ec428da65b182234dbdbcab74c1480e90"
+    },
+    {
+      "bytes": 51614,
+      "path": "Service/provider.py",
+      "sha256": "667b36141f5b9125c52672868fe60371809e2a77f669aaf99c8596ee4579802b"
+    },
+    {
+      "bytes": 48,
+      "path": "Service/requirements.txt",
+      "sha256": "15fb875f3062ba82a23f02dab9ca6305135b83e3d8757239cecd2c3f25cda995"
+    },
+    {
+      "bytes": 13980,
+      "path": "Service/room_preview.py",
+      "sha256": "191c1b13d0145db450bb5bcdb01ae7a9896d1dd5c59bd5d1a54d59a8ff4c5606"
+    },
+    {
+      "bytes": 3231,
+      "path": "Service/scene_photo_assets.py",
+      "sha256": "99e72d6b4349b0d890ae325d4e49b67ac808aff70ee54d027ddb12e31e131063"
+    },
+    {
+      "bytes": 10428,
+      "path": "Service/scene_recipe.py",
+      "sha256": "1b3a5bf7ccaff43d4de4c74f1e718eb5f434ff491909c5cb442eece3af1fe57b"
+    },
+    {
+      "bytes": 12700,
+      "path": "Service/server.py",
+      "sha256": "15f2eb85b2c9253b1094899f28721404e7114ff4d51fa1e1bf921edb2f7e20d5"
+    },
+    {
+      "bytes": 5336,
+      "path": "Service/source_context.py",
+      "sha256": "d6c10bdb6d7ceb2def4702856ac2487a9e70e5138d66dea790eef46f96a37a41"
+    },
+    {
+      "bytes": 4701,
+      "path": "Service/source_geometry.py",
+      "sha256": "61dba4e7191917a3f764581c150ec8678ff8a473e758720051b4563e21f433fa"
+    },
+    {
+      "bytes": 13071,
+      "path": "Service/test_analysis_reuse.py",
+      "sha256": "95f9ef98f41e4413e6ce97f43d2c01d77bf749c57dd449d08dbc6d53372408e4"
+    },
+    {
+      "bytes": 37884,
+      "path": "Service/test_appearance_atlas.py",
+      "sha256": "da550c184f3c14dbb19874abd47f070cd947ee6823e3e19eed351cfc462436cf"
+    },
+    {
+      "bytes": 10205,
+      "path": "Service/test_blender_worker.py",
+      "sha256": "ed8991517352687ea15bb733c2505bafd8b816656e65735e0ee29a20fa7f5076"
+    },
+    {
+      "bytes": 4573,
+      "path": "Service/test_development_installer.py",
+      "sha256": "bbfe1fbbfe4964bbb2ee2c327857f666089593798359631743e364fbe64f0988"
+    },
+    {
+      "bytes": 8528,
+      "path": "Service/test_generated_asset.py",
+      "sha256": "fe37644b1910dc8d945dce77ac0f1e96d9680c6dd1f24639e451938925c44e92"
+    },
+    {
+      "bytes": 4250,
+      "path": "Service/test_interior_geometry.py",
+      "sha256": "9b39b49fea8438f07ba95b5c35a7a3cb103e87f2cb1ffc61df3fcda0c95421c0"
+    },
+    {
+      "bytes": 2614,
+      "path": "Service/test_local_layout_preview.py",
+      "sha256": "cc67516fbce29c5b4cb2135501357c298a996d40bf9ccb9803db462d58e54a43"
+    },
+    {
+      "bytes": 6123,
+      "path": "Service/test_miniature_local_revision.py",
+      "sha256": "de15688889a96efd374e97d2d34005b124212ba51da1a1032c4bd14ee7a95fbe"
+    },
+    {
+      "bytes": 3475,
+      "path": "Service/test_miniature_orientation.py",
+      "sha256": "54e5e3b18172bf5610e24a0b3daa6e6871223269885770a7c6b8c21f87eb2ab9"
+    },
+    {
+      "bytes": 9884,
+      "path": "Service/test_miniature_preview.py",
+      "sha256": "a477926f90fc9f3158a2b46ee554f3de442b84b15a61e2d781a884cadaae6415"
+    },
+    {
+      "bytes": 5378,
+      "path": "Service/test_miniature_revision_study.py",
+      "sha256": "0a6cb530cad191c476087e6275bace8b4d1e582095b6faa56c84933b268411dd"
+    },
+    {
+      "bytes": 5368,
+      "path": "Service/test_miniature_scene.py",
+      "sha256": "c8d5e0dff6108b44225497b945632d8695a5bf6acfb22f38a342faba41159302"
+    },
+    {
+      "bytes": 6925,
+      "path": "Service/test_object_reference.py",
+      "sha256": "faa3f3a5975e824363c0f6ae95b4ca0120f223ce570b06bf85984ee557ed4a06"
+    },
+    {
+      "bytes": 2633,
+      "path": "Service/test_photo_alignment.py",
+      "sha256": "4ff44ee470ca17c1306ad0cd7e047ba3de0533e207c7404f133d0363ccab2f05"
+    },
+    {
+      "bytes": 7996,
+      "path": "Service/test_photo_color_sampler.py",
+      "sha256": "4e737fc8e8620a743a3818b88d46361bad7d8d3cd9650f7d895418af716e75f1"
+    },
+    {
+      "bytes": 5007,
+      "path": "Service/test_photo_materials.py",
+      "sha256": "676e27288a2d60833c113daca2584372aa4aa6abd6fb573305a3b90329c848df"
+    },
+    {
+      "bytes": 6670,
+      "path": "Service/test_photo_selection.py",
+      "sha256": "a9cd42f8589624ead6c190a42ee60108d5cac6302e97ccc35854306a29419b0a"
+    },
+    {
+      "bytes": 3690,
+      "path": "Service/test_photo_surfaces.py",
+      "sha256": "9fca7fc11e8b36169b87bf46f5b99b13ff84185c9cbf0e2699907175ddd89ca3"
+    },
+    {
+      "bytes": 2469,
+      "path": "Service/test_preview_camera.py",
+      "sha256": "04d13f06a0f0ca00e0eca7b9eaf116bb8e08b8e2de48a12a2472afa53880da9f"
+    },
+    {
+      "bytes": 4325,
+      "path": "Service/test_room_finishes.py",
+      "sha256": "4e13f2e0b812882a7124037a69be0f2b55d5039173aa63d48209c4be838dec4b"
+    },
+    {
+      "bytes": 17332,
+      "path": "Service/test_room_preview.py",
+      "sha256": "32850b8498824e0a8f343ad1d5dc7d55a20a8cece8f25b0163af6a9e7e660dc9"
+    },
+    {
+      "bytes": 8511,
+      "path": "Service/test_scene_photo_assets.py",
+      "sha256": "d1cbca48485090ea074d6410eb6cf9591cef6a36d9e6593fe0699674d9182a82"
+    },
+    {
+      "bytes": 12978,
+      "path": "Service/test_scene_recipe.py",
+      "sha256": "21b8d173c86b054532345e42a4139a1bfe068e11198cb880f3323c1068d9837a"
+    },
+    {
+      "bytes": 20560,
+      "path": "Service/test_service.py",
+      "sha256": "275d11822df87ed59f0903889584999b8e8ccaa1920c73df9bf27aafe7d2a675"
+    },
+    {
+      "bytes": 5451,
+      "path": "Service/test_source_context.py",
+      "sha256": "429523ef88ff32be2a86004cbdf3ee5352083b43f1eb37b705ee667fbd6a1115"
+    },
+    {
+      "bytes": 5294,
+      "path": "Service/test_tripo_asset.py",
+      "sha256": "81a64aa988f4070a61a8583ba3cf8a46d28a69fa2067713b8711ac576c3237fb"
+    },
+    {
+      "bytes": 9688,
+      "path": "Service/test_whole_home_worker.py",
+      "sha256": "9d3d570521aa1dcc6f97047430ca1a36ece4c0cf696dadfda3573e4d2fc979c9"
+    },
+    {
+      "bytes": 11668,
+      "path": "Service/tripo_asset.py",
+      "sha256": "da20cf274e074a2b560eeb2186ef3265de467de007926f6d0a405de632fa53bb"
+    },
+    {
+      "bytes": 8464,
+      "path": "Service/whole_home_worker.py",
+      "sha256": "d09effb40fb1657dc3ca31a6234cc74fedda4390441903e0da73f013c4433412"
+    },
+    {
+      "bytes": 17885,
+      "path": "Shared/AddedRoomObjects.swift",
+      "sha256": "0b3c951b78315f6b6e7c0ecec7c15c3063ffd8122acd19f6d15fa8f3be0c72d0"
+    },
+    {
+      "bytes": 7865,
+      "path": "Shared/BedAppearanceRecipe.swift",
+      "sha256": "10ddda8ae5cd08590a6d3dd806207fbd8ae25eef7cde4a1b08cfab6d5a437f98"
+    },
+    {
+      "bytes": 13203,
+      "path": "Shared/BedHeadboardStyle.swift",
+      "sha256": "e924ddb94bfc8a21019f263b67f173f6eb6754ce1d0689459417f71eaa92cdfb"
+    },
+    {
+      "bytes": 19314,
+      "path": "Shared/BedPhotoAppearance.swift",
+      "sha256": "cc4c447964f8341910ccc56be9ff6d3a989e89931615b1d6a70550a36dec77fa"
+    },
+    {
+      "bytes": 2104,
+      "path": "Shared/BindingLayout.swift",
+      "sha256": "193355898cc153436ff82eac0344b211f2856b4409ed595bb9605364a1794376"
+    },
+    {
+      "bytes": 10742,
+      "path": "Shared/BindingLayoutView.swift",
+      "sha256": "e1b2db5c070c11111d99b2113b8d926d64b35eace5a527e34dae9735f0db8e58"
+    },
+    {
+      "bytes": 3272,
+      "path": "Shared/CartoonReferenceColor.swift",
+      "sha256": "254386d4f021f2aa20b5d1a10bf821d9d992480084926f40849482f54c3f8abe"
+    },
+    {
+      "bytes": 12026,
+      "path": "Shared/CartoonWindows.swift",
+      "sha256": "d3fd4c4d934175c34789c606db7687ddd045bc7ff0cf0243a674b178426ecf59"
+    },
+    {
+      "bytes": 4208,
+      "path": "Shared/CatalogModelRecognition.swift",
+      "sha256": "a145eb245cb28d95d8338a7f794bc28a0d35ae3307e83d2df8f4399653789eeb"
+    },
+    {
+      "bytes": 37871,
+      "path": "Shared/ContentView.swift",
+      "sha256": "64ae90b8e67b84bd74947832980c1ff708110f60796d559ca2ecf0c54a4a43c1"
+    },
+    {
+      "bytes": 5891,
+      "path": "Shared/ControlCommandExecutor.swift",
+      "sha256": "0a02205b5f3a7672fb28647acbd63b65d81b0ee2f955851c7cf314a5de3f22f4"
+    },
+    {
+      "bytes": 8867,
+      "path": "Shared/CuteHomeAppearance.swift",
+      "sha256": "f05e04e9ab204dc736d553b8ea6e84765559b12f40db4f457bed6553f7cfa6c8"
+    },
+    {
+      "bytes": 2591,
+      "path": "Shared/CuteHomeModeling.swift",
+      "sha256": "10832bb31c9b6a9e8aa59f04ff71c7f3046a629f23006f29d76aa600a6d16b1c"
+    },
+    {
+      "bytes": 13978,
+      "path": "Shared/CuteHomeReferencePlan.swift",
+      "sha256": "0d044673f2d680e798c776fbd718442d57c480f7d584a824c8c3b3ce9b220db5"
+    },
+    {
+      "bytes": 12196,
+      "path": "Shared/CuteHomeScreen.swift",
+      "sha256": "f202d0fd343807face9b29c86adfef9a4a0d21163c5cd7686b58d13ff54a179a"
+    },
+    {
+      "bytes": 2495,
+      "path": "Shared/DebugFloorPlanTraceProbe.swift",
+      "sha256": "8ec3cfdb034653627376493e10cdbd88b1c8f67cfb39e16ea28fbea0cd035726"
+    },
+    {
+      "bytes": 9244,
+      "path": "Shared/DebugFurniturePlacementProbe.swift",
+      "sha256": "c903fffd5372bb8575c611920c106a9146fa5e07cf4ff23fca3ceaa8ad92e799"
+    },
+    {
+      "bytes": 5009,
+      "path": "Shared/DebugHomeControlCenterProbe.swift",
+      "sha256": "5c57d83421cb52375f7b71dd9d231d31da373bae6c6be6cce38a4625e363916c"
+    },
+    {
+      "bytes": 1053,
+      "path": "Shared/DebugHomeFloorReview.swift",
+      "sha256": "15778853b355ab177454ec70274c1092e35c155914a96017d9571830bd3d055b"
+    },
+    {
+      "bytes": 10276,
+      "path": "Shared/DebugHomeGeneratorProbe.swift",
+      "sha256": "a6c4231b848c684f801997780f95832423132f2802943ecd4335a935a96549ab"
+    },
+    {
+      "bytes": 2235,
+      "path": "Shared/DebugHomeOverviewProbe.swift",
+      "sha256": "21c70982adca0ed8320812947b13c16a356232e651b32d9afda41f16550f3c19"
+    },
+    {
+      "bytes": 5442,
+      "path": "Shared/DebugLampControlProbe.swift",
+      "sha256": "247cf1e7c42f2af4fb9dcc870d3858fb81841a44463eee19de702ad3334127af"
+    },
+    {
+      "bytes": 5687,
+      "path": "Shared/DebugLampPresetProbe.swift",
+      "sha256": "d9c8efc3e37b478bfc88fd64bb8fc62b35ebb6a75107b6e131e577864a13074f"
+    },
+    {
+      "bytes": 3463,
+      "path": "Shared/DebugManualStructureProbe.swift",
+      "sha256": "576d69220f5ab13cb1cf2dfb9e9f8e942fccce2ce0792746dc12ed5aba56d5f3"
+    },
+    {
+      "bytes": 3217,
+      "path": "Shared/DebugModelingWorkspaceProbe.swift",
+      "sha256": "cac79d53294f1feaf3d49dce8a3db50bc827bd090c2f34cbacc39518938b80aa"
+    },
+    {
+      "bytes": 4107,
+      "path": "Shared/DebugNativeRoomProbe.swift",
+      "sha256": "d2ab4ecc1afe76da45889cb4c311bd02b9750dae68448ca069a505fa27bb6fd5"
+    },
+    {
+      "bytes": 10956,
+      "path": "Shared/DebugNativeTextureProbe.swift",
+      "sha256": "bebf86b865bc076ae1031c8e5698f438bb68354a1f6faeb1e353b58c53f7bea1"
+    },
+    {
+      "bytes": 4019,
+      "path": "Shared/DebugRoomWorkflowProbe.swift",
+      "sha256": "03e62a81c772beceb6b7c8a8baa56dc91ad472aa1f53a35624bc245fef9e77ba"
+    },
+    {
+      "bytes": 21221,
+      "path": "Shared/DebugScanGuidanceProbe.swift",
+      "sha256": "63268cb12bf6a32c13315beb2411b8a038c1370f59f1fcf9547bba8728cdeeef"
+    },
+    {
+      "bytes": 1981,
+      "path": "Shared/DebugSimpleHomeCapture.swift",
+      "sha256": "92815e81021452639e066c4c1e96545f43cd0de790dfea17d3a55fee366b28bd"
+    },
+    {
+      "bytes": 716,
+      "path": "Shared/DeviceControl.swift",
+      "sha256": "11d97105802f6306e9cd1ba48a289478b7f5ff3f921b9bff6f84d483c9aa88f6"
+    },
+    {
+      "bytes": 3009,
+      "path": "Shared/DeviceMappingView.swift",
+      "sha256": "7e61f1f6c4471bd969c6b94971922a1c711e5c1e1a69c76ebd7673255ce17f48"
+    },
+    {
+      "bytes": 1473,
+      "path": "Shared/DoorwayWallCut.swift",
+      "sha256": "fb22a2d3be48ff7082e67536631dff887886582f6dd2c9c37910c4d4b9f20a4f"
+    },
+    {
+      "bytes": 2449,
+      "path": "Shared/FeatureAccess.swift",
+      "sha256": "7f739e1e39a0bce272a8daaa8279a016fb8d74ee2fccc52f6692cd870a0ac56d"
+    },
+    {
+      "bytes": 9760,
+      "path": "Shared/FloorPlanTracing.swift",
+      "sha256": "0f926cc61fca9060317136a4bec55b1b3191b81caccf1aecf5bb4c70a4fff385"
+    },
+    {
+      "bytes": 15287,
+      "path": "Shared/FloorPlanTracingView.swift",
+      "sha256": "90ee0f812429d1f9f55ce213e236ae42e52440efb1f8da7ccbcd2fa05177463c"
+    },
+    {
+      "bytes": 6410,
+      "path": "Shared/FreeFurnitureImport.swift",
+      "sha256": "f6cae914569486b0ab79b16186706ec1eeb95baded787a1cdb3e86213c0f0e85"
+    },
+    {
+      "bytes": 33519,
+      "path": "Shared/FurnitureAdditionView.swift",
+      "sha256": "d450a26de13412d26bdaa3364355b4a06d00b60021af666156b189d8e281e8e7"
+    },
+    {
+      "bytes": 17679,
+      "path": "Shared/FurnitureBoundaryRepair.swift",
+      "sha256": "e6dbfd41c21f3493e5f9441643b748510e50beccffc9d53604bbbf0a2462100c"
+    },
+    {
+      "bytes": 2520,
+      "path": "Shared/FurnitureBrushGeometry.swift",
+      "sha256": "37fc46cd93fe2544b59cf133f6020a58a0b14f067a21a91f8e6550197688d21c"
+    },
+    {
+      "bytes": 1725,
+      "path": "Shared/FurnitureBrushOverlay.swift",
+      "sha256": "b95da2c2225bb4dce3c8e933d3d52706e52899c87f43e0c9b34e17efdc9d925d"
+    },
+    {
+      "bytes": 21649,
+      "path": "Shared/FurnitureCatalog.swift",
+      "sha256": "26fa548228d69bd9edf695381d98999b723e313165895814d3cc6ac97fac98ba"
+    },
+    {
+      "bytes": 6842,
+      "path": "Shared/FurnitureCatalogSilhouette.swift",
+      "sha256": "feee074b57060d1883a0104f50ceffbcf349c4dfd8794550a6076c82334ba1f8"
+    },
+    {
+      "bytes": 5317,
+      "path": "Shared/FurnitureCleanupControls.swift",
+      "sha256": "d5c5beeadee5e79d16ba156f0e564d978a6c48df876e1fae8d9536ecc42be8e0"
+    },
+    {
+      "bytes": 4320,
+      "path": "Shared/FurnitureColorControls.swift",
+      "sha256": "9c14929623a34eaf794a32fd19ef2efb13e36f32dcaa2c4c121a9540d34a72e5"
+    },
+    {
+      "bytes": 5724,
+      "path": "Shared/FurnitureColorProposal.swift",
+      "sha256": "cbd1a87e517010708fdfa17a99f53790244a2ed17f5cbfa5976407e782666de9"
+    },
+    {
+      "bytes": 9736,
+      "path": "Shared/FurnitureColorProposalView.swift",
+      "sha256": "5db9558d35ab0bc075323e7249d5089ad0002cb902cfe26792d2453a54f30046"
+    },
+    {
+      "bytes": 4760,
+      "path": "Shared/FurnitureCropGeometry.swift",
+      "sha256": "3855456215bd95f94d5120aa77ea00f322e674bb1ab17ced3867573b740619b6"
+    },
+    {
+      "bytes": 3292,
+      "path": "Shared/FurnitureCropOverlay.swift",
+      "sha256": "a7fdb7103813fa60d461dfeb6e026bd89187ec29926f111c5bc12c11d2a95a47"
+    },
+    {
+      "bytes": 1563,
+      "path": "Shared/FurnitureDeformationEdits.swift",
+      "sha256": "f8ffde43075f20fa3f846a76024739f4986093d0aed2691d75e8b3748c800d63"
+    },
+    {
+      "bytes": 7694,
+      "path": "Shared/FurnitureGroupLayout.swift",
+      "sha256": "cfedbdf31d795c56679afbbdb390b8ecf60044c0799621f87e09cdea889a3da0"
+    },
+    {
+      "bytes": 11153,
+      "path": "Shared/FurnitureLampBinding.swift",
+      "sha256": "153662fe467edabfb2ade59c07e2b294ce7a80d2a73f7511a832b85e90d4f8c0"
+    },
+    {
+      "bytes": 14276,
+      "path": "Shared/FurnitureLampBindingView.swift",
+      "sha256": "a2b2649e7728998790beb47bc4b3d3cc8901ac37f4232ad303a655d16b7515c0"
+    },
+    {
+      "bytes": 5124,
+      "path": "Shared/FurnitureLampBrightness.swift",
+      "sha256": "677c8d2b7b6684abffaee3ff527ec13aae84cd81c5f4c977cb6a70b02f88aba6"
+    },
+    {
+      "bytes": 8381,
+      "path": "Shared/FurnitureLampControlView.swift",
+      "sha256": "6d637df9ddfd63a8f0243d9c69d6350cc8acd784eaa564ba2e047708c1ebe965"
+    },
+    {
+      "bytes": 7770,
+      "path": "Shared/FurnitureLampRaycaster.swift",
+      "sha256": "7539b62efce2035273a0c7e0b595bebdf3dc8bcfe63f2db285cb5a4f1200915f"
+    },
+    {
+      "bytes": 4378,
+      "path": "Shared/FurnitureLampRenderer.swift",
+      "sha256": "a4b2c9cea6623522bef18cc81e897b0bd75866c748453e0e9321fe1b1a91618f"
+    },
+    {
+      "bytes": 4646,
+      "path": "Shared/FurnitureLocalDeformation.swift",
+      "sha256": "64d02b4bc9d38e84828e4d407f21e3a076cd583021002af9286e19093183cede"
+    },
+    {
+      "bytes": 5496,
+      "path": "Shared/FurnitureLocalDeformationControls.swift",
+      "sha256": "27d929073eaeca9d6b5e28746460a3e3245bbceeef64f72cb9e524aa783c9fca"
+    },
+    {
+      "bytes": 11309,
+      "path": "Shared/FurnitureMeshCleanup.swift",
+      "sha256": "39f79e9c3e56f818e742ce9aee714e1c60c97680c8e7e84e8cdf7a91401c007c"
+    },
+    {
+      "bytes": 10044,
+      "path": "Shared/FurnitureMeshProcessor.swift",
+      "sha256": "ab5758a92548ab7c6cd0667ab8fe8f4b1867c1c00ef5664a07687085f36e86ca"
+    },
+    {
+      "bytes": 3742,
+      "path": "Shared/FurnitureModelImportView.swift",
+      "sha256": "ae87247d74537ddc52610060e67bc5f5957f7cd5050f1fb414f5d9abc825551c"
+    },
+    {
+      "bytes": 5563,
+      "path": "Shared/FurnitureModels.swift",
+      "sha256": "5b0535fcc41ce7c8d3a8ffeb5a5673a6f98cfa0f65b653536cb7d09f81c0ba85"
+    },
+    {
+      "bytes": 10530,
+      "path": "Shared/FurnitureModelsView.swift",
+      "sha256": "872aac200d71600f5bddf29e3892ce0ab70e1e043910c1baf5c6891e922bbbec"
+    },
+    {
+      "bytes": 1813,
+      "path": "Shared/FurnitureNetSizeControls.swift",
+      "sha256": "adaa95102fb4d0e9449ba9db3cf8b245a3b11e532af3e95ae62324020dc2e800"
+    },
+    {
+      "bytes": 6303,
+      "path": "Shared/FurniturePlacement.swift",
+      "sha256": "1a796652b29b7e1b52c8cb46e4687d4eaeaefdda1a9f03fb70222f28eb85f820"
+    },
+    {
+      "bytes": 16551,
+      "path": "Shared/FurniturePlacementSafety.swift",
+      "sha256": "733a3e4b1260195e1599e603bf44bb32a075d49f45c8c11050c3d226b5879f76"
+    },
+    {
+      "bytes": 29498,
+      "path": "Shared/FurniturePlacementView.swift",
+      "sha256": "e0b0e396a6c0426065f75f83266f0aa60f650d5237f47d5bef37ce6cee740933"
+    },
+    {
+      "bytes": 12790,
+      "path": "Shared/FurnitureQuickLayout.swift",
+      "sha256": "1f2cfcef28d58880b80f637eccdaf3d375112d2bfebe1da2e9a9f8a19102aa9a"
+    },
+    {
+      "bytes": 42312,
+      "path": "Shared/FurnitureQuickLayoutView.swift",
+      "sha256": "94ca89b1a8d0c7eab37b4748b354ed4bc582792d8c565589c386158565ce70ee"
+    },
+    {
+      "bytes": 15869,
+      "path": "Shared/FurnitureQuickModeling.swift",
+      "sha256": "a13c6bcd766127a85121c017c02d10921a5adc9015d713918f3cfdec552c5a39"
+    },
+    {
+      "bytes": 14570,
+      "path": "Shared/FurnitureQuickModelingView.swift",
+      "sha256": "5c9dfb6d6580c459b34e1bcac09254ac90a2651b8504e9a034db632dc76a1840"
+    },
+    {
+      "bytes": 2195,
+      "path": "Shared/FurnitureReferenceBoard.swift",
+      "sha256": "95f1c688f8eb880e1994ed9d234c1d520d6e28abb1f36facde24e05641f77b76"
+    },
+    {
+      "bytes": 5377,
+      "path": "Shared/FurnitureSafetyPanel.swift",
+      "sha256": "5a047df5022e66d089c53473d060fa5b43aa9377ac20d599d8716c6a17cec24d"
+    },
+    {
+      "bytes": 17133,
+      "path": "Shared/FurnitureSafetyScene.swift",
+      "sha256": "58df1a651d7481864e9e68bc31cb314c2f31f1efaef2ebeef1416fc8f6e4a2d6"
+    },
+    {
+      "bytes": 12329,
+      "path": "Shared/FurnitureSceneRenderer.swift",
+      "sha256": "f2577a8d497e0dd88c65c9290453cc41519a6e8f4dd51e3a56c8788a5e34eec8"
+    },
+    {
+      "bytes": 1452,
+      "path": "Shared/FurnitureShapeCorrection.swift",
+      "sha256": "c383eeb0d538fbe38932fb2c3106963d49d17ab53a085582809aa82f971192a1"
+    },
+    {
+      "bytes": 6597,
+      "path": "Shared/FurnitureSurfaceColor.swift",
+      "sha256": "ca55cbbcb5ed7a2fbd05dcb323602b92ce0edbdea414aa1f62d33c77ec69313e"
+    },
+    {
+      "bytes": 2749,
+      "path": "Shared/FurnitureVisibleGeometry.swift",
+      "sha256": "d8e632caf351987ff072bcfba06bbbdb67e7f361bd120344974535999020add6"
+    },
+    {
+      "bytes": 4484,
+      "path": "Shared/HomeBuiltInGrouping.swift",
+      "sha256": "33a467cc3aba177787ce9d4be9ae4b0295aa908cda512466ec476f787f71377c"
+    },
+    {
+      "bytes": 7081,
+      "path": "Shared/HomeCaptureCheckpoint.swift",
+      "sha256": "b1670e5e81f136a18bf42ba2f91916f4015c16a9bf825ec8379c69dd3cd4847e"
+    },
+    {
+      "bytes": 8940,
+      "path": "Shared/HomeControlCenter.swift",
+      "sha256": "d8b92745d93c4efc3779417771aafed811823ec16b1f68b8db37565a89cf3b1e"
+    },
+    {
+      "bytes": 8623,
+      "path": "Shared/HomeControlCenterView.swift",
+      "sha256": "d050873b6f8a523d1ff833f5f2aeaaa2daf9bbdbce351783f49c43461f6e2ce5"
+    },
+    {
+      "bytes": 48641,
+      "path": "Shared/HomeDesignPreviewView.swift",
+      "sha256": "7623df053603aa445c1fdd155c53d044bf268819e29020edd4b13b8e91723eea"
+    },
+    {
+      "bytes": 56386,
+      "path": "Shared/HomeDesignRun.swift",
+      "sha256": "7b6d5a96856b4f638d80a41d2a1cbbf900ec9d3a54f98db0a70c9bb1bdee1dae"
+    },
+    {
+      "bytes": 32303,
+      "path": "Shared/HomeDesignService.swift",
+      "sha256": "85e4992855df4d2a127a726312ee2894f02b1d93c58e7cdd22f90a9de235837d"
+    },
+    {
+      "bytes": 6916,
+      "path": "Shared/HomeDesignWorkflow.swift",
+      "sha256": "35cc08b7e830bf3bd5cdd4dec3cae8b052ad6d211af5eae2638b83483542ed5d"
+    },
+    {
+      "bytes": 35766,
+      "path": "Shared/HomeFloorPlan.swift",
+      "sha256": "ced74ba633fe9a18c6da5863a0162b05ca29ad3ce4e0ec6ccea91496a998bdee"
+    },
+    {
+      "bytes": 11065,
+      "path": "Shared/HomeFloorPlanFiles.swift",
+      "sha256": "0d0d8e413a0094c52c4b7da05fdfa3562dd723398fa689e02d558f5a872fc945"
+    },
+    {
+      "bytes": 22211,
+      "path": "Shared/HomeFloorReviewView.swift",
+      "sha256": "658e19659d039a3d43e485e5432eba6a00ac523bb22b56409aa7a58166c51ee0"
+    },
+    {
+      "bytes": 15627,
+      "path": "Shared/HomeGeneratedModel.swift",
+      "sha256": "31101244e6f3d36c16eb399bd7227eeb60f52cc60ec5d0d05b86969f5f0bee50"
+    },
+    {
+      "bytes": 4166,
+      "path": "Shared/HomeGeneratorConnectionView.swift",
+      "sha256": "4760e1e29031c35b0a7015e18c213dd810adc38b9d35c2de2429944aee0cd341"
+    },
+    {
+      "bytes": 24768,
+      "path": "Shared/HomeLocalMiniature.swift",
+      "sha256": "a3458e7a22beae6b2425ec2df6557f3f33bba0619daa1426014bcdecf4943c99"
+    },
+    {
+      "bytes": 7899,
+      "path": "Shared/HomeLocalMiniatureView.swift",
+      "sha256": "f47979bff6d5546857b0086bdd607d93d30136e6918cd8b64b2cb1dce32df21e"
+    },
+    {
+      "bytes": 3341,
+      "path": "Shared/HomeMiniatureDetails.swift",
+      "sha256": "8d861c27c051976a1f638b3b64c593d9b2155b1b074706043246eacb21842efd"
+    },
+    {
+      "bytes": 2800,
+      "path": "Shared/HomeMiniatureLibrary.swift",
+      "sha256": "b9bf0957e7523e540fdf5c9639c0f9f706582fe655f42a12ab89a798fe52b565"
+    },
+    {
+      "bytes": 3775,
+      "path": "Shared/HomeMiniaturePresentation.swift",
+      "sha256": "6816027d71932a017bb24d484a6435c2d29c17ed50fc77303c2fd7e691229537"
+    },
+    {
+      "bytes": 3075,
+      "path": "Shared/HomeMiniaturePreview.swift",
+      "sha256": "89f86841204a20c350e86b2ab43fb72ee797f5c549b1265f83990d69ad402ce1"
+    },
+    {
+      "bytes": 869,
+      "path": "Shared/HomeMiniatureStudio.swift",
+      "sha256": "e36c4c45bd98332dc4eaacbf2f678b381620360560ebe4bb5b965e9bc43dc870"
+    },
+    {
+      "bytes": 4826,
+      "path": "Shared/HomeRenderStyleView.swift",
+      "sha256": "380ea70e44732c05b8b73a91b5f71b9320116388b76ff00aa891d6bbc51f8e61"
+    },
+    {
+      "bytes": 21607,
+      "path": "Shared/HomeRoomPhotos.swift",
+      "sha256": "6a3d20997cbe58e892911e27089aa73caef0b60c52e9501a0e22b20e8f744132"
+    },
+    {
+      "bytes": 12662,
+      "path": "Shared/HomeRoomPhotosView.swift",
+      "sha256": "0bde7b92cf9f8002649609212c7af9a929a80d99e28d34aba6499134feeb4695"
+    },
+    {
+      "bytes": 1848,
+      "path": "Shared/HomeSceneApp.swift",
+      "sha256": "1bed68d00fd39de184736ab8aa326978050163fea0137312bb8ed8ba093da0e5"
+    },
+    {
+      "bytes": 9498,
+      "path": "Shared/HomeSceneToon.metal",
+      "sha256": "198e3650df2ac3dc8dbf714250c82e77970fa0ec4d9c27da3523e6a1f9472c55"
+    },
+    {
+      "bytes": 4850,
+      "path": "Shared/HomeShellContext.swift",
+      "sha256": "27a235c40e1932ffd98f98da1306a4de9606d691f9c6eab9d7d78a9283f99f38"
+    },
+    {
+      "bytes": 9746,
+      "path": "Shared/HomeShellGuide.swift",
+      "sha256": "7aeec50e255dfe959298ebab5f24ae1ba74bdf56a63b1bd83ca2579096b2f27e"
+    },
+    {
+      "bytes": 26158,
+      "path": "Shared/HomeShellView.swift",
+      "sha256": "cf1d4319502a1a8eb7c59d7bf3037b1bfa8d29ceb62d9abb28872b80b6012002"
+    },
+    {
+      "bytes": 20133,
+      "path": "Shared/HomeStore.swift",
+      "sha256": "285332a1af192b5725c6070ac0b2f327a7486b77d12ea5d9f6eafcd3aa41466e"
+    },
+    {
+      "bytes": 10808,
+      "path": "Shared/HomeStructureDraft.swift",
+      "sha256": "382d3a96338967e5fbabc08e899b68c79e6744b2d8c6d3420d8522ba927b27be"
+    },
+    {
+      "bytes": 11506,
+      "path": "Shared/HomeSurfaceMaterials.swift",
+      "sha256": "6f7ddceb9dcfd943e95a3b05ac0dbd7c39b79e1bb0ddda8c0e66af5887e47057"
+    },
+    {
+      "bytes": 2209,
+      "path": "Shared/HomeWallAppearance.swift",
+      "sha256": "f5e252da286ec2e747a44f2bb60603f7162fbe8e85622a6d4df4f27f38a5bdee"
+    },
+    {
+      "bytes": 13913,
+      "path": "Shared/HomeWallDecor.swift",
+      "sha256": "f18fead4b7615fd96059a6e8629bbed482a359d0a09d2e487b711470afd3c1b8"
+    },
+    {
+      "bytes": 12961,
+      "path": "Shared/HomeWindowDetails.swift",
+      "sha256": "2923c7ee969ae1fdb1cd3d43a69683768a927bec238e6ab603b3c5c0af9414ae"
+    },
+    {
+      "bytes": 3796,
+      "path": "Shared/HomeWindowMeshes.swift",
+      "sha256": "bf07491cdd2a2b0e068a7ad0720a022f502f40516a6d09b95da9356be2ec9a69"
+    },
+    {
+      "bytes": 12944,
+      "path": "Shared/InteriorWallEditor.swift",
+      "sha256": "4f6260869f0b661bc395738052f2feb4ac7127c90be82df97fda8a1d66392365"
+    },
+    {
+      "bytes": 12253,
+      "path": "Shared/InteriorWalls.swift",
+      "sha256": "56baa2dcf44f76c589cc74e8b0ff8fea8644a2fa22a6568892d3a3a485badf65"
+    },
+    {
+      "bytes": 4369,
+      "path": "Shared/LampAdjustmentExecutor.swift",
+      "sha256": "50726c3328e8e802a4668700d5afd19fc66b871ffc04647e43fb30847a53e101"
+    },
+    {
+      "bytes": 10422,
+      "path": "Shared/LampParameterEditor.swift",
+      "sha256": "cada3a1da036a6f81a3c2d956f79a82e6e088f45f7303d0986cdeda28286b60b"
+    },
+    {
+      "bytes": 6336,
+      "path": "Shared/LampPresets.swift",
+      "sha256": "a891014b274b75d7d163e7517e6f368921f8a692b54aa19dac4cc9a2f7d95703"
+    },
+    {
+      "bytes": 5278,
+      "path": "Shared/LampTemperature.swift",
+      "sha256": "be9af63eaff83524246ab8b515d537b69ec7d0c15327858a397d9c0c24fb2554"
+    },
+    {
+      "bytes": 15134,
+      "path": "Shared/ManualPlanBuilder.swift",
+      "sha256": "2034454ff504e9f56f9b426295471a7a78ac31929b8b09c0ee86bf93bb181ca5"
+    },
+    {
+      "bytes": 15059,
+      "path": "Shared/ManualPlanEditor.swift",
+      "sha256": "c42b8576d94335205004c6ac4c5d455f09e70e3e9f965ae4621e5475d1ddbac9"
+    },
+    {
+      "bytes": 8385,
+      "path": "Shared/ManualRoom.swift",
+      "sha256": "ed63ba6739cf94150ec25c1aa0d6ee29d45bad1d4d3d9553558acb2de8864e23"
+    },
+    {
+      "bytes": 12659,
+      "path": "Shared/ManualRoomPlan.swift",
+      "sha256": "0eba1249967743367d207439e746b5b43714c67f2c3217a240986ff01c10e1b9"
+    },
+    {
+      "bytes": 21079,
+      "path": "Shared/ManualRoomStructure.swift",
+      "sha256": "30ff762c56221cee340a631ae3647ed54684545ae7c2f27c5afe2772b636d0de"
+    },
+    {
+      "bytes": 18772,
+      "path": "Shared/ManualRoomStructureView.swift",
+      "sha256": "96eb69c9157bda326e3b76ae563d774b8c714910a7a7800b13448444856a64b9"
+    },
+    {
+      "bytes": 15756,
+      "path": "Shared/MiniatureStage.swift",
+      "sha256": "91d27e34b02d73ed724dcfa89f70d0af990d50a2c16fa7b30e4f5e1a84b1b449"
+    },
+    {
+      "bytes": 4470,
+      "path": "Shared/ModelingWorkspace.swift",
+      "sha256": "7bd4915ccf9120bfd218d290c51c53028365ccc7528eef8cb4ce4e2e8a296f1b"
+    },
+    {
+      "bytes": 7847,
+      "path": "Shared/ModelingWorkspaceView.swift",
+      "sha256": "31a5e893bfd91a1f1a27e6f33f33a9e8c63e34ec5b4fadc75fb4530df7d74aa5"
+    },
+    {
+      "bytes": 26504,
+      "path": "Shared/NativeAreaCapture.swift",
+      "sha256": "2bb687a2274432701814b98a5a09a5c35613b182b1441bacbf2110ff22da95c4"
+    },
+    {
+      "bytes": 13658,
+      "path": "Shared/NativeAreaCompositeArchive.swift",
+      "sha256": "7c0bef57c5341b290ca301f7f4a9f132a70e8a221883c83ebc09d373f1d521d5"
+    },
+    {
+      "bytes": 9025,
+      "path": "Shared/NativeAreaSensorArchive.swift",
+      "sha256": "186a89d44f1a5a80f074059f42d136febabecec26c821a52d62b194a68d759a2"
+    },
+    {
+      "bytes": 920,
+      "path": "Shared/NativeAreaStartupGate.swift",
+      "sha256": "d35bf2f2ef9d4513ee505b0446376b8090c53d6375f84d41a5ef7f6a465e9013"
+    },
+    {
+      "bytes": 5226,
+      "path": "Shared/NativeAreaSupplementSeed.swift",
+      "sha256": "5266d29cadc45e285f2859bc2cd036d701722edbc4264aed91df222972f2e8d0"
+    },
+    {
+      "bytes": 3517,
+      "path": "Shared/NativeAreaViewpoints.swift",
+      "sha256": "34d2668f4bb7fdf56d9b4c799b873b4b22d0858b52b04bcddf6ea94e6458dc69"
+    },
+    {
+      "bytes": 6767,
+      "path": "Shared/NativeCameraAlignment.swift",
+      "sha256": "f95c68a18abe373bfffb162536deae668a1d3fbfd01727bef7270dd1887584e4"
+    },
+    {
+      "bytes": 4858,
+      "path": "Shared/NativeRoomArchive.swift",
+      "sha256": "072a0f280d92bcdec440936858f43b6067674d4953d6de399c03f28a37185619"
+    },
+    {
+      "bytes": 2805,
+      "path": "Shared/NativeRoomBoundary.swift",
+      "sha256": "fbcbf9e595c79c23876a98c4d2fc3bcb4da71bfe4036c3941a68c2597e48db83"
+    },
+    {
+      "bytes": 1490,
+      "path": "Shared/NativeRoomBoundaryRenderer.swift",
+      "sha256": "23b19f8560f58b645432f48db1e7dfc27a560ba1e691fb53ab7a555a801e8eab"
+    },
+    {
+      "bytes": 1842,
+      "path": "Shared/NativeRoomPartition.swift",
+      "sha256": "42e5854fb495b391edecf200ffdb6c50c405acc392f10f447e85b81adb44f499"
+    },
+    {
+      "bytes": 11353,
+      "path": "Shared/NativeRoomRebuildScreen.swift",
+      "sha256": "d66672a0b87b092833120813f0eac231dfede1aa3a7bc1bd92520e9c843dbfcc"
+    },
+    {
+      "bytes": 22276,
+      "path": "Shared/NativeRoomReconstruction.swift",
+      "sha256": "c718997f0ff0afcfd2eafe75397ff5ab104c52b65f63aa14a6a5e7a667283e71"
+    },
+    {
+      "bytes": 14602,
+      "path": "Shared/NativeRoomTexture.swift",
+      "sha256": "e2d1571d8a5fc84cffdc7c63b92d6ed08f38c9071ed892ee5c23de133e852c4f"
+    },
+    {
+      "bytes": 4026,
+      "path": "Shared/NativeRoomTextureArchive.swift",
+      "sha256": "70bfa09d57312c8f4e12ed24887e372b1290898e59b951b59cbc4918eecc06d5"
+    },
+    {
+      "bytes": 11178,
+      "path": "Shared/NativeRoomTiles.swift",
+      "sha256": "794b1aa607605707c861f7474fb51dcdd49f0440e0b4e55c5136e92562ae99d9"
+    },
+    {
+      "bytes": 14201,
+      "path": "Shared/NewRoomView.swift",
+      "sha256": "08a8cadbfd4ea71294356f9b3b14add87c92a0d64f92bc4680d752b5af1d6b96"
+    },
+    {
+      "bytes": 5819,
+      "path": "Shared/ObjectReferences.swift",
+      "sha256": "cfa5083bd6ce9f728131bcec1cc741c4f6e1ccb46d1bb8c701c1c3f70b73870c"
+    },
+    {
+      "bytes": 12691,
+      "path": "Shared/ObjectReferencesView.swift",
+      "sha256": "92046c68f16da1578686aeccf71840dfadf051b6fceb918f99263e455abea0e2"
+    },
+    {
+      "bytes": 4095,
+      "path": "Shared/OpeningFixtureEditor.swift",
+      "sha256": "1409a3e6f698a2e826c3f51b41d5047a57166e77dd007e3e2f29ef40e51e9a97"
+    },
+    {
+      "bytes": 7221,
+      "path": "Shared/OpeningFixtures.swift",
+      "sha256": "06f379f0dcdf5410fbb9090d46b785090bf7d1fd2605824c98465be1f0ed4b06"
+    },
+    {
+      "bytes": 6893,
+      "path": "Shared/ReferenceColorPicker.swift",
+      "sha256": "efb9df010b59c5554da635a93c2a1f73b02461685ff136f1bc11199494d5c899"
+    },
+    {
+      "bytes": 3120,
+      "path": "Shared/ReferenceColorSampler.swift",
+      "sha256": "bdbd7ae1bce9563ae7937bf925c612b1b1890027c51f835d4c54c07387b2bfd8"
+    },
+    {
+      "bytes": 4579,
+      "path": "Shared/ReferencePalette.swift",
+      "sha256": "63bafac03351b062e61afed49c197eeebf04557b4c4da28a4028adf3660593a3"
+    },
+    {
+      "bytes": 7075,
+      "path": "Shared/ReferencePalettePicker.swift",
+      "sha256": "335eb11e7ef38c3da86e705d6e25733f9af36eefa24d6c2546989ac92c51f2c9"
+    },
+    {
+      "bytes": 3309,
+      "path": "Shared/ReferenceSources.swift",
+      "sha256": "ff64a0b4763b46896a7ae93c371e01a6da8cfa3d087a79503017db5c3358f0a3"
+    },
+    {
+      "bytes": 4447,
+      "path": "Shared/RoomModelCache.swift",
+      "sha256": "8e01f8958ed26a6932e37a230dc0eac4d3f957c30065d98c02720e64a96933de"
+    },
+    {
+      "bytes": 1839,
+      "path": "Shared/RoomModelingToolView.swift",
+      "sha256": "e2de5184b60ec50f78791f49ec59a4ca1c5b1bb759c3e8b2ad42dfd708634c76"
+    },
+    {
+      "bytes": 1198,
+      "path": "Shared/RoomModelingWorkflow.swift",
+      "sha256": "4c45b50a194f37eb3afea5cf65b33e3a1d7ed02c1565fdb7387533a69d6094b0"
+    },
+    {
+      "bytes": 7412,
+      "path": "Shared/RoomPhotoAnalysisCache.swift",
+      "sha256": "bb04780f35bfed4316ec8d7b0ade974810c753a24f18da0e0e0275b7b90560e2"
+    },
+    {
+      "bytes": 1023,
+      "path": "Shared/RoomPhotoCapture.swift",
+      "sha256": "d394fa65a56c4d9bfdaca6535b08587c90fb61e257c65ca2b940ceaaec92b441"
+    },
+    {
+      "bytes": 54173,
+      "path": "Shared/RoomViewer.swift",
+      "sha256": "b2a056e6a85ae37601334e80e126496b4a5bf5021c461f94fa4a17700f84cd0b"
+    },
+    {
+      "bytes": 9498,
+      "path": "Shared/ScanAppearanceCapture.swift",
+      "sha256": "22c7115b0b1880c840a548f6cc1738505195ea16b169c7f130dcaeaa9bfca944"
+    },
+    {
+      "bytes": 491,
+      "path": "Shared/ScanArchiveCRC32.swift",
+      "sha256": "9ff6447e1974243f4a764a5408a0981425529b7855c724064db109f3d5db3a25"
+    },
+    {
+      "bytes": 4546,
+      "path": "Shared/ScanFrameEncoder.swift",
+      "sha256": "b4a61673cf717343e2a0f7c260aa5f20b65a6ca7df4239f43fd9c81f3ec247db"
+    },
+    {
+      "bytes": 6104,
+      "path": "Shared/ScanGuidanceGeometry.swift",
+      "sha256": "384dc4666093c08b1e42714f860235914b0e860400abb8ead739924fa64ed6b4"
+    },
+    {
+      "bytes": 5266,
+      "path": "Shared/ScanGuidanceRenderer.swift",
+      "sha256": "069f4c99490c022f8a1dc6764213f5a6a9a7ec7951144628b215c22370060d96"
+    },
+    {
+      "bytes": 2524,
+      "path": "Shared/ScanLifecycle.swift",
+      "sha256": "718099c724b29b46ffc3983082af4dbdfe4074543e83abef53af1ce5679e8212"
+    },
+    {
+      "bytes": 10061,
+      "path": "Shared/ScanOutlineRepair.swift",
+      "sha256": "1599a4f74f453d0b47f7f8cb1ec0692cb439897e524ed219ec36488c9ae0ba14"
+    },
+    {
+      "bytes": 9005,
+      "path": "Shared/ScanOutlineRepairView.swift",
+      "sha256": "665d47822dc00beb50b38797916582cb0e1f117de5b04bd33f362ab9f2e81639"
+    },
+    {
+      "bytes": 23701,
+      "path": "Shared/ScanPhotoColors.swift",
+      "sha256": "46f4a8ea5574a9c48f1a2fc5f04896c2c2da59f89071cc6cb367035083c9be7a"
+    },
+    {
+      "bytes": 5126,
+      "path": "Shared/ScanReferenceFramesView.swift",
+      "sha256": "7beab75317c5a13fd8ad325424a5ce85937ac4d5f963df9ecf11de93b0aee73c"
+    },
+    {
+      "bytes": 1559,
+      "path": "Shared/ScanReview.swift",
+      "sha256": "b3806e85932dc8a7e375ff728d87b22b9942beac5156887a979f08f9883cccce"
+    },
+    {
+      "bytes": 12841,
+      "path": "Shared/ScanReviewView.swift",
+      "sha256": "e8afd6b217240afb1b5f333962a47652b761c4e79fda2c02cc696a486616a6aa"
+    },
+    {
+      "bytes": 20588,
+      "path": "Shared/ScanRoomStructure.swift",
+      "sha256": "dd8beb0b157528294118dfa4e7f0e4b73ba719f9e79a1c8a2b75a370d338a398"
+    },
+    {
+      "bytes": 12573,
+      "path": "Shared/ScanStructureArchive.swift",
+      "sha256": "9174a77d0d6f8c8e602c4527c7e334ecc2c8caaf05b29bc11a5681fa8ab631fa"
+    },
+    {
+      "bytes": 1719,
+      "path": "Shared/SceneAppearanceDraft.swift",
+      "sha256": "bc023a4105cb91b64749568b7249266a8ed9197a4be881aee7a71b7775d8da7e"
+    },
+    {
+      "bytes": 7350,
+      "path": "Shared/SceneAppearanceEditor.swift",
+      "sha256": "f5bdabfcdc9ff324c52bf740680c9eb57309b9e6cb246c3ba7a71ce0f5bb14a3"
+    },
+    {
+      "bytes": 12951,
+      "path": "Shared/SceneDocument.swift",
+      "sha256": "4cbf60bd15ce9c9629b836fb26ad8f8195fbae95ae296845383cfcbf996062ed"
+    },
+    {
+      "bytes": 8233,
+      "path": "Shared/SceneDoorwayRenderer.swift",
+      "sha256": "3dc215c373d01ca2b61834ee0a20d6a08da11ddd03f429834e69fe4aa6bfa4fe"
+    },
+    {
+      "bytes": 1963,
+      "path": "Shared/SceneHistory.swift",
+      "sha256": "f9f9ef012d901861538aa0e731696e89381b23dd4e04b7d9dbad227bfe2980e0"
+    },
+    {
+      "bytes": 4400,
+      "path": "Shared/SceneImportView.swift",
+      "sha256": "415c9bdb46d6fc857be20b312e5979ab6e70817f7ae4bfbd2f30a04118726ba4"
+    },
+    {
+      "bytes": 2911,
+      "path": "Shared/SceneMaterialMatching.swift",
+      "sha256": "5386db3ce889d7d55d141d1c5c9a52f5016f39b7920609d2b528173e2b396d37"
+    },
+    {
+      "bytes": 7096,
+      "path": "Shared/SceneMaterialRenderer.swift",
+      "sha256": "f53de7bc929c984f823916fdfd4d35a55d958d85eeb48d68d4532991c6797341"
+    },
+    {
+      "bytes": 10790,
+      "path": "Shared/SceneModelPreview.swift",
+      "sha256": "a038224c29ad303af22e16363db0f94a6140eaf0ab871ea1165332d3a5f3023f"
+    },
+    {
+      "bytes": 7268,
+      "path": "Shared/SceneObjects.swift",
+      "sha256": "3a7de6caf23e2e8f130dea2f0c7055b4c0cb94da0c0bd33ab4cf4878494b70d9"
+    },
+    {
+      "bytes": 17776,
+      "path": "Shared/SceneObjectsView.swift",
+      "sha256": "98c95a781374d1676fc78f68cc4a693a5b73de5d584c212c4106a5ca327ad2d9"
+    },
+    {
+      "bytes": 7902,
+      "path": "Shared/ScenePackage.swift",
+      "sha256": "375ac3d74942add2a06fc1b851b81b99d8afdfdf1676da00a9e133c8fb036a3a"
+    },
+    {
+      "bytes": 2564,
+      "path": "Shared/ScenePackageExportView.swift",
+      "sha256": "0f63914a2b306efb28373a96b4e058e6f70e357b70c77222c6b58f457dc91950"
+    },
+    {
+      "bytes": 3241,
+      "path": "Shared/ScenePresentation.swift",
+      "sha256": "c7a82db0702f759f1b92ad54c91390ed4c60465a3aad601682c4f159f43ae08a"
+    },
+    {
+      "bytes": 9104,
+      "path": "Shared/SceneQRTransfer.swift",
+      "sha256": "88b54e1a372ca263a56d3812aca70a8c385e421688b96138b21349881e9ce5ea"
+    },
+    {
+      "bytes": 5491,
+      "path": "Shared/SceneQRViews.swift",
+      "sha256": "e115f907f8a476f5845784c624de4de56cf63a846418313b93406d0b51a132bd"
+    },
+    {
+      "bytes": 6281,
+      "path": "Shared/SceneRenderStyle.swift",
+      "sha256": "1fd60024a7d86731bf5daa9a4ca7f7504bf38d606fc3262fc7d8976cc326ef39"
+    },
+    {
+      "bytes": 3362,
+      "path": "Shared/SceneShowcaseImage.swift",
+      "sha256": "df623c3711cd5d8fbe4a5163fcaec59591749930693e719ce5ab6fdc07c7b73a"
+    },
+    {
+      "bytes": 13505,
+      "path": "Shared/SceneShowcaseView.swift",
+      "sha256": "dd712e49bea7e94ad1b2589bed1cc5b69c8baea9220057523a8e5b9c43a16fcb"
+    },
+    {
+      "bytes": 7141,
+      "path": "Shared/SceneSurfaceTexture.swift",
+      "sha256": "b23a63d17f747eb425f84a022b4b3275eddae1953e5d361714ea65e903e624e9"
+    },
+    {
+      "bytes": 6830,
+      "path": "Shared/SceneToonMaterials.swift",
+      "sha256": "c954abbb39abb93a33c1309c47f77ea4790e3330b86b2b7345d5cd40f3aa103b"
+    },
+    {
+      "bytes": 2044,
+      "path": "Shared/SceneToonOutlines.swift",
+      "sha256": "7c6f71e0f952300b61f17b597b58b418ae011ff23107c1881b94a5c94d99ed69"
+    },
+    {
+      "bytes": 16661,
+      "path": "Shared/SceneTransfer.swift",
+      "sha256": "cfbd3df5f4d8da2c7628d5012f8ca9ca12cbd850456a37fb3810a118b7e63398"
+    },
+    {
+      "bytes": 4798,
+      "path": "Shared/SceneWallVisibility.swift",
+      "sha256": "c678ccd9e407c66fde46d8f35e9af7f52c5ba32ba1cc5b6115f68c5d0dd63a56"
+    },
+    {
+      "bytes": 4850,
+      "path": "Shared/SeatingAppearanceRecipe.swift",
+      "sha256": "b360f4ce31c62c496b92f58e563ea63942e86306a535f2e53f6a112c8188effe"
+    },
+    {
+      "bytes": 18158,
+      "path": "Shared/SeatingPhotoAppearance.swift",
+      "sha256": "ac24d2f24cda02a0b2ae816cff4f2db03d6989733a38cc070fe6f6c919f1c900"
+    },
+    {
+      "bytes": 2711,
+      "path": "Shared/SolidScanColorSampling.swift",
+      "sha256": "7dd5055218d6226e0d5473cb70e9de45aa341981fe1d4e42ccc9685689bdad24"
+    },
+    {
+      "bytes": 13856,
+      "path": "Shared/SolidScanDepthFilter.swift",
+      "sha256": "e5da7c52704449ce07b27a8b1197cb86094f8b0f95ff0354a7196541b8fae08a"
+    },
+    {
+      "bytes": 15502,
+      "path": "Shared/SolidScanDepthSurfaces.swift",
+      "sha256": "d5e470e08c3b23e0c7f0f180ce0d194254cfba82b9a46e1fc0bb4195418a3c48"
+    },
+    {
+      "bytes": 9531,
+      "path": "Shared/SolidScanDisplay.swift",
+      "sha256": "56167eac96912fbafd7bc4a9d53aa90542ec16a5a956a397da60b3e9f39e0127"
+    },
+    {
+      "bytes": 13771,
+      "path": "Shared/SolidScanFurnitureCandidates.swift",
+      "sha256": "6e66db3956806e5a7e38b654febe924cf6c489eaf60c371c439fd25a3a219720"
+    },
+    {
+      "bytes": 35817,
+      "path": "Shared/SolidScanMesh.swift",
+      "sha256": "c629e81a2e9609e5af04e83bfcd8dc3df791c49df7382d628c1f53d502f40d90"
+    },
+    {
+      "bytes": 14223,
+      "path": "Shared/SolidScanObjectEvidence.swift",
+      "sha256": "99273bff7f847bd127e780ca41b16e774067953fc35bf64c98928cbb7e02b680"
+    },
+    {
+      "bytes": 8714,
+      "path": "Shared/SolidScanPersistence.swift",
+      "sha256": "b96dd55dbbe7ef95682107d11e4ebbbf10de9501918e1832ef1445aebe6cc833"
+    },
+    {
+      "bytes": 26782,
+      "path": "Shared/SolidScanPhotoDetail.swift",
+      "sha256": "3e980980acd3cd3306273cd91e80fefc7b74248d910d41792ed12df8baa2a02b"
+    },
+    {
+      "bytes": 10423,
+      "path": "Shared/SolidScanPhotoEvidence.swift",
+      "sha256": "92a95ca11847045394e7ccbbf368df00e01196b9ad3bc0ec75a52696620c8548"
+    },
+    {
+      "bytes": 27989,
+      "path": "Shared/SolidScanPhotoTextures.swift",
+      "sha256": "a9b7073ec7a496eef72996346e5fee24003db5c25d038d6f5dba16b1db593879"
+    },
+    {
+      "bytes": 8138,
+      "path": "Shared/SolidScanRecovery.swift",
+      "sha256": "a931c81867451b33bc91e541cacc1f87dbe94af41bf2775e2d32a0104990df64"
+    },
+    {
+      "bytes": 5440,
+      "path": "Shared/SolidScanRefinement.swift",
+      "sha256": "19ee93656d4df1b7ec45eb9d70f817f40c4e5c68a050e6ebaeda0fd7d4b0f6c8"
+    },
+    {
+      "bytes": 9220,
+      "path": "Shared/SolidScanRefinementRenderer.swift",
+      "sha256": "35ddf0c5bcd907607298b79bdeda528f9e1ba65e29229fa88ec61173447cbe4c"
+    },
+    {
+      "bytes": 3667,
+      "path": "Shared/SolidScanTextureCoherence.swift",
+      "sha256": "ebe0cd43d99ce3f82cc4e2016c330920d532969c7e4e29f366f912cbfa58f625"
+    },
+    {
+      "bytes": 2563,
+      "path": "Shared/ViewerFraming.swift",
+      "sha256": "500442e59fba5d19d2f3d36c4a36e5ed07fee2767c9aaf716f878d35d5617e92"
+    },
+    {
+      "bytes": 12949,
+      "path": "Shared/WholeHomeCompositionPreview.swift",
+      "sha256": "1cf39088db2c756425202c2639212d58218cf94836bc8f14e471a3e4a3fc7c01"
+    },
+    {
+      "bytes": 4970,
+      "path": "Shared/WholeHomeImportView.swift",
+      "sha256": "3247b7cdee320c47e30468d033bb5b2b5bea270ef3889514b94d259efe213953"
+    },
+    {
+      "bytes": 10924,
+      "path": "Shared/WholeHomeLayout.swift",
+      "sha256": "feace082658c56093b9e2aba18b7c718a0583db0a36cc5121459cce3ad758922"
+    },
+    {
+      "bytes": 19184,
+      "path": "Shared/WholeHomeLayoutView.swift",
+      "sha256": "2f19263df76f99032d5754e9248b124d46c04a4c7dce8894a92886d0e78eaada"
+    },
+    {
+      "bytes": 2887,
+      "path": "Shared/WholeHomeOverview.swift",
+      "sha256": "fabaac14939f7ac0c66aa53afc595e211cd73b2bc75f20b48c2b4681df043227"
+    },
+    {
+      "bytes": 14933,
+      "path": "Shared/WholeHomePackage.swift",
+      "sha256": "ca5432befe109abb48c2a1717f74e840ec08a8e48204847ed3948b1dc40dfcba"
+    },
+    {
+      "bytes": 11082,
+      "path": "Shared/WholeHomeStore.swift",
+      "sha256": "20cbc551d09231eb2fcd65f00300ab4326f175616004adb13f0dd837e9d21bf8"
+    },
+    {
+      "bytes": 9734,
+      "path": "Shared/WholeHomeTransfer.swift",
+      "sha256": "00093cd30f089a32d47ca9bd803364174daf5f2a8e2d53405e60766754c4b9e0"
+    },
+    {
+      "bytes": 20745,
+      "path": "Shared/WholeHomeView.swift",
+      "sha256": "bfbcdc8fa36c9186b617cec40cb3acaa3af9174d92e894a7930cbabcc9755351"
+    },
+    {
+      "bytes": 12823,
+      "path": "Specifications/App内AI生成接入方案.zh-CN.md",
+      "sha256": "4798fab14a716a798a1683af9fde63472b3a267793ce2f8a3aefd37ef44b1f0b"
+    },
+    {
+      "bytes": 4826,
+      "path": "Specifications/Blender后台建模协议-v1.zh-CN.md",
+      "sha256": "2892ebeec908d73afaf73496c2fa3111d434947789bf44189382c583d70501a3"
+    },
+    {
+      "bytes": 6840,
+      "path": "Specifications/Blender技能调研与建模路线-2026-10-28.zh-CN.md",
+      "sha256": "0baa33c68234363830ec8db0cfe7ea61f1d31f711ba18b22474a1349dc5fe0fa"
+    },
+    {
+      "bytes": 10592,
+      "path": "Specifications/Habitat首页拆解与HomeScene落地.zh-CN.md",
+      "sha256": "a83d199713b9fb8b871b5317b0d3f2aeea3fd2f4e8125b267740b67dc177fcec"
+    },
+    {
+      "bytes": 53906,
+      "path": "Specifications/HomeKit_3D_Digital_Twin_Development_Spec_V1.3.docx",
+      "sha256": "ec46abe26784264ca4c5a1d4592ef55978e436212b6de47f83d53653e02f272d"
+    },
+    {
+      "bytes": 64147,
+      "path": "Specifications/HomeScene-新方案统一开发基线-2026-10-26.zh-CN.md",
+      "sha256": "b95bc216fb2ac6d00a890007071c4b065bcd00108cd3000b0a21d2a686b2c786"
+    },
+    {
+      "bytes": 2475,
+      "path": "Specifications/README.zh-CN.md",
+      "sha256": "8f77526f1799a98203b872d2eab1dc29fde8dde09b4e8c10cd3001b973843746"
+    },
+    {
+      "bytes": 9513,
+      "path": "Specifications/UI重设计与旧代码退役方案.zh-CN.md",
+      "sha256": "0a1ced87ea3292d38fd96d693263ddb8001e23ad7de9eb202bd93113c9fd5c87"
+    },
+    {
+      "bytes": 4977,
+      "path": "Specifications/V1.3-实景还原与墙面装饰补充.zh-CN.md",
+      "sha256": "239ce94372a0e4756dcb2adeca4f0f0a759ecc042a52789e1d908fe03d943de6"
+    },
+    {
+      "bytes": 6134,
+      "path": "Specifications/三维生成成本核验-2026-10-28.zh-CN.md",
+      "sha256": "093e8be9a7d7843896fb32bde00fe738371aaa9600edc1aff497b8ba407be75d"
+    },
+    {
+      "bytes": 4883,
+      "path": "Specifications/二维预览与Blender主线衔接-2026-10-28.zh-CN.md",
+      "sha256": "569220706d1fb486914e42a63d9cd8c02bf590f4ced892030a800205c63b1c94"
+    },
+    {
+      "bytes": 9035,
+      "path": "Specifications/产品架构与Demo验收基线-2026-10-31.zh-CN.md",
+      "sha256": "5bea35f5e3a7ab115811c2a64de160c1f335fdf77d6554e9aa3962dc53477f73"
+    },
+    {
+      "bytes": 10995,
+      "path": "Specifications/全屋采集拼接与首次使用引导.zh-CN.md",
+      "sha256": "b0f7c80b09197759581a45e31b82aa614ce5d4b468fe56fda273da1a3ad1db97"
+    },
+    {
+      "bytes": 21783,
+      "path": "Specifications/原生区域实景重建接入计划.zh-CN.md",
+      "sha256": "a1413655eba439ee3967a649c80704998becadb1a54ce61f2667af068b7952fd"
+    },
+    {
+      "bytes": 8355,
+      "path": "Specifications/成本纠偏与服务选型-2026-10-27.zh-CN.md",
+      "sha256": "d672514006972bf293a984adc27eefc465acc22e934ea8acd0ff5cc03a538387"
+    },
+    {
+      "bytes": 5863,
+      "path": "Specifications/扫描结构约束与外观创作分离-2026-10-29.zh-CN.md",
+      "sha256": "0ce2e8344e968bdd6e07a7ef0518e33e4acee2fae72e4e7ad7c22f17cf5901cf"
+    },
+    {
+      "bytes": 7204,
+      "path": "Specifications/整体小屋二维创作协议-2026-10-28.zh-CN.md",
+      "sha256": "1d011910c1b0828a74e48fdcc02b3e27a81f0838beb3f8710782a07c1626a599"
+    },
+    {
+      "bytes": 4447,
+      "path": "Specifications/整房整体生成主线-2026-10-28.zh-CN.md",
+      "sha256": "f26a93c67a52f09151d7d19138be37d609984e142e8c452c9abb58adda5943b8"
+    },
+    {
+      "bytes": 14856,
+      "path": "Specifications/方案变更-扫描定位与AI创作.zh-CN.md",
+      "sha256": "768f3add434451dffe03cd8ceacd0d4690140ccdd647705751414798176d4db2"
+    },
+    {
+      "bytes": 7377,
+      "path": "Specifications/视觉基准-轻漫画小屋.zh-CN.md",
+      "sha256": "c370db46e63683298d49a0e6391894e022b3b3744fe071edb7e99b81ac05069c"
+    },
+    {
+      "bytes": 8302,
+      "path": "Specifications/视觉纠偏-2026-10-28.zh-CN.md",
+      "sha256": "cf7ba588cccb4fa2d162360078c3cc7264c8ad9d857917596399d99564a58bf5"
+    },
+    {
+      "bytes": 8291,
+      "path": "Tests/AddedObjectReferenceTests.swift",
+      "sha256": "773036d2a742c1fcdc4de7ef5f3949ed8b20bb26f0c8e622bb9143e4acd16815"
+    },
+    {
+      "bytes": 19648,
+      "path": "Tests/AddedObjectsPackageTests.swift",
+      "sha256": "883b48eccdceb910f53a46b9632cb312c3265ed1bd87088f3df4d922fea57fa7"
+    },
+    {
+      "bytes": 22950,
+      "path": "Tests/AddedRoomObjectsTests.swift",
+      "sha256": "fd0cc9be7ab5a1dafc1cec707d36516f758324905c0db02cd62cc9d299ced1ed"
+    },
+    {
+      "bytes": 5318,
+      "path": "Tests/AppearanceDraftTests.swift",
+      "sha256": "33a57d37bb5e0146db66c59559b8e5980d8d61755bdf60084222380097acb89a"
+    },
+    {
+      "bytes": 11134,
+      "path": "Tests/BedAppearanceRecipeTests.swift",
+      "sha256": "ce1ccb170bc04d8a0ce0d896da2556908bfb0cbf09778bbe6ebe14390aa9c76e"
+    },
+    {
+      "bytes": 6175,
+      "path": "Tests/BedHeadboardStyleTests.swift",
+      "sha256": "0b3a18e03b7ceabdc61bb23311761742aa323ece63a750c23631623d7b77bac0"
+    },
+    {
+      "bytes": 7598,
+      "path": "Tests/BedPhotoAppearanceTests.swift",
+      "sha256": "2f15518f0101cf91a073892d09d2f470d0e365761550c868ef23d4a9ca5760e6"
+    },
+    {
+      "bytes": 9485,
+      "path": "Tests/BedStylePackageTests.swift",
+      "sha256": "d1c8a291f1e83131789976e80e0a0cefb1fd27cc7586330f7702297a1607ad55"
+    },
+    {
+      "bytes": 3548,
+      "path": "Tests/BindingLayoutTests.swift",
+      "sha256": "3a85ec8a645ee4d4f9fd363d774113e33496193b7fc9089fc0b3b544124ac109"
+    },
+    {
+      "bytes": 7727,
+      "path": "Tests/CartoonReferenceColorTests.swift",
+      "sha256": "c62a5593023801a509964aac26ef68e787c35d7f8bcedba7f993ab75d9024763"
+    },
+    {
+      "bytes": 9610,
+      "path": "Tests/CartoonWindowsTests.swift",
+      "sha256": "7c9ee72e8acf43f4241e49819992f7489de7994c191bb760084adef1973648d2"
+    },
+    {
+      "bytes": 16413,
+      "path": "Tests/CatalogModelRecognitionTests.swift",
+      "sha256": "9f979af0a806518dbd4b471c2c76dbccd70d52ff93a93df79f242eb1f9fb8c4a"
+    },
+    {
+      "bytes": 9325,
+      "path": "Tests/ControlCommandExecutorTests.swift",
+      "sha256": "5aaf35cf3cd26178d8243d3f271f52be41d0c643c08dc2ad5b95adf6814bb6ac"
+    },
+    {
+      "bytes": 19090,
+      "path": "Tests/CuteHomeAppearanceTests.swift",
+      "sha256": "84580c69ba1e9019ccf60f2de1bbf3d50c2f4da616eadd2cd6e9c323497453f9"
+    },
+    {
+      "bytes": 12770,
+      "path": "Tests/CuteHomeBedReferenceTests.swift",
+      "sha256": "03ef7d01b220c9e65f7e5d62f5944047f649aa5a47914999aa04499de4eddc88"
+    },
+    {
+      "bytes": 11723,
+      "path": "Tests/CuteHomeModelingTests.swift",
+      "sha256": "1017f6bd3ba4378246e6b4ea16db6afcb74a4523e3c292cd4922affc672548b7"
+    },
+    {
+      "bytes": 6212,
+      "path": "Tests/CuteHomeReferencePlanTests.swift",
+      "sha256": "baaef01816f3fdbc3a61b88239324ef71a852aad70bb7f49839d64bc47b10981"
+    },
+    {
+      "bytes": 8819,
+      "path": "Tests/CuteHomeSeatingReferenceTests.swift",
+      "sha256": "dccdd19cf58a27eeb01f1a508d69dec81cf17667341f2d913727adc935f7f78e"
+    },
+    {
+      "bytes": 4539,
+      "path": "Tests/FeatureAccessTests.swift",
+      "sha256": "2fe52ea1178777b3478bafb71b6b8ed649aef56e4aea522ef328a1672539387d"
+    },
+    {
+      "bytes": 4740,
+      "path": "Tests/Fixtures/FreeImport-CentimeterLying.usdz",
+      "sha256": "7527ad950f96765f2b942009ea78af16aef3af0cecf310599a0f51515b3f89aa"
+    },
+    {
+      "bytes": 5204,
+      "path": "Tests/Fixtures/FreeImport-Upright.usdz",
+      "sha256": "162dfaeb9caf58f5d2c54cd5c93f938f56f9a596b9d1be26d737b8d3d0205d23"
+    },
+    {
+      "bytes": 15490,
+      "path": "Tests/FloorPlanTracingTests.swift",
+      "sha256": "291345f69ffb95679a4a3a627d381f2e21c57a56894c98068c5674d76dbc5522"
+    },
+    {
+      "bytes": 20078,
+      "path": "Tests/FreeFurnitureImportTests.swift",
+      "sha256": "bf3e0969f49944daf5cad96dd09f1831001787d00e90d17b242b402f21ef6ba3"
+    },
+    {
+      "bytes": 9383,
+      "path": "Tests/FurnitureBatchToolsTests.swift",
+      "sha256": "b7c5f690876362bb814a8ea978b158d2ee00e82d192794ac9007b31a112da361"
+    },
+    {
+      "bytes": 9611,
+      "path": "Tests/FurnitureBoundaryRepairTests.swift",
+      "sha256": "ded58784e9fdbeca29e58b23da34d084d49dc94bab28ae55e02e078dff5f0b86"
+    },
+    {
+      "bytes": 9623,
+      "path": "Tests/FurnitureCatalogSilhouetteTests.swift",
+      "sha256": "17bb56139a73da44224193c9c3d19c41ff53d502b1cadb516bbb6bc33b73be35"
+    },
+    {
+      "bytes": 13025,
+      "path": "Tests/FurnitureCatalogTests.swift",
+      "sha256": "3794437ebe662329bfdda2c893410caf05a37cb7e43d797fda5e91fa09d0f62a"
+    },
+    {
+      "bytes": 13439,
+      "path": "Tests/FurnitureCleanupTests.swift",
+      "sha256": "511ecef61acfcc1b31b825f663558466b65b076b3043b860ed933709855c5f91"
+    },
+    {
+      "bytes": 11783,
+      "path": "Tests/FurnitureColorProposalTests.swift",
+      "sha256": "9a79c8e2c08c72db558c0c62d3c0fe611422a20e3fa80a73fa3dbf80ddf71a66"
+    },
+    {
+      "bytes": 4462,
+      "path": "Tests/FurnitureCropGeometryTests.swift",
+      "sha256": "fc7c15aed3668dfaa066c1e4bff64d428b106148db3e09f212ff738485da71e7"
+    },
+    {
+      "bytes": 9415,
+      "path": "Tests/FurnitureGroupLayoutTests.swift",
+      "sha256": "b56731fb70a9fb8de24cb8c8924cfa3b01cae49a7cc274c97cf4c22b2c193675"
+    },
+    {
+      "bytes": 20253,
+      "path": "Tests/FurnitureLampTests.swift",
+      "sha256": "fd2c85bcdddd7575c5f21991b39f8a2aab4e278ce7be0889e072daa7e8a03b74"
+    },
+    {
+      "bytes": 26323,
+      "path": "Tests/FurnitureModelTests.swift",
+      "sha256": "1473dc74d57b53aa732292a06c930a90566ce3bd9054a9c5c5a0f2b26bfa546a"
+    },
+    {
+      "bytes": 11005,
+      "path": "Tests/FurniturePlacementSafetyTests.swift",
+      "sha256": "cffc2c621aa4d8527fc597e0854b9ff500c4e21cfee398eb1e1fe20c10afff9b"
+    },
+    {
+      "bytes": 6650,
+      "path": "Tests/FurniturePlacementTests.swift",
+      "sha256": "9a4a0d8560bf7432d2608f7325f9a6b1a4e5230c70e354edbdc69502bc5b12a1"
+    },
+    {
+      "bytes": 9325,
+      "path": "Tests/FurniturePrecisionToolsTests.swift",
+      "sha256": "c0fb108c4efb818cf25c5dafdf439a82fdda5f20b4b7eea7a247726d6a7dd96b"
+    },
+    {
+      "bytes": 21717,
+      "path": "Tests/FurnitureQuickLayoutTests.swift",
+      "sha256": "ed7a62dd62dc2b75d13247eab3f16a05c1e7e82f5e133c9a2ecb50ee5a28b650"
+    },
+    {
+      "bytes": 27478,
+      "path": "Tests/FurnitureQuickModelingTests.swift",
+      "sha256": "4fcdcf8ee4d2c90d01af6424b41430de50b295284f19748266ee977ee3fad246"
+    },
+    {
+      "bytes": 13272,
+      "path": "Tests/FurnitureSafetySceneTests.swift",
+      "sha256": "0edbecb70713c0c6019de64c09085b5ab54d4e6ba83a2c7018014051f13c81fb"
+    },
+    {
+      "bytes": 9143,
+      "path": "Tests/FurnitureVisibleGeometryTests.swift",
+      "sha256": "d45f5dcb51def0e7a9c61a39218d28d03c78ac6067511c8fd0e64882349b0d9f"
+    },
+    {
+      "bytes": 1806,
+      "path": "Tests/HomeBuiltInGroupingTests.swift",
+      "sha256": "a28ea369e29f4e5c4fc699ee5c6d1088c1fe8560f915f10b6329be182d72bb25"
+    },
+    {
+      "bytes": 11329,
+      "path": "Tests/HomeCaptureCheckpointTests.swift",
+      "sha256": "087b306217499a85849bd4135c5fb0c379a51540bc17746f6cc83b0db5870ab8"
+    },
+    {
+      "bytes": 13399,
+      "path": "Tests/HomeControlCenterTests.swift",
+      "sha256": "2ba9f0a47279896e87dd992d072f0a45a4a5e5d8db48e49c9fe95ea60ab11270"
+    },
+    {
+      "bytes": 84856,
+      "path": "Tests/HomeDesignServiceTests.swift",
+      "sha256": "af02d893b31880ae30884cf35cf6466666ca3b8592f68c9300c37cf8e032872d"
+    },
+    {
+      "bytes": 4584,
+      "path": "Tests/HomeDesignWorkflowTests.swift",
+      "sha256": "9ff3ac577aa386ab33b9f7a9a2332f7a49854b25add1a5dc09a35364ddd533c3"
+    },
+    {
+      "bytes": 45436,
+      "path": "Tests/HomeFloorPlanTests.swift",
+      "sha256": "a56cb0685daf712715bc18523ddbf552d6e64c9f9f3d400a3a470ba437b78ec1"
+    },
+    {
+      "bytes": 8339,
+      "path": "Tests/HomeGeneratedModelTests.swift",
+      "sha256": "d18199cbd1058c5a02e19e71c71993963441db8b5ccdae69d3766d3c425c6cd6"
+    },
+    {
+      "bytes": 9633,
+      "path": "Tests/HomeLocalMiniatureTests.swift",
+      "sha256": "ee187574bac75b301d2b106dc6088ecec5aad545528f1a4fff26f2fb97919a89"
+    },
+    {
+      "bytes": 10554,
+      "path": "Tests/HomeMaterialDecorTests.swift",
+      "sha256": "54324344c53e8926370cb932371f26372c43148d451693cce8baca66087b60f0"
+    },
+    {
+      "bytes": 5580,
+      "path": "Tests/HomeMiniatureQualityTests.swift",
+      "sha256": "89860bcb5f652f6480a9a91071beed39c0b398d8c76a35ea953a332e5ea5952c"
+    },
+    {
+      "bytes": 4835,
+      "path": "Tests/HomeShellContextTests.swift",
+      "sha256": "7530c5ad53670fd9bf7bc340a2099d8a3a24223a60694858d87b01274736ec07"
+    },
+    {
+      "bytes": 5099,
+      "path": "Tests/HomeStructureDraftTests.swift",
+      "sha256": "43734272136065707b6fd4d0ac5cd510f1a13cfec974c25dd8c40eb9fe0257af"
+    },
+    {
+      "bytes": 7113,
+      "path": "Tests/HomeWindowDetailsTests.swift",
+      "sha256": "a6beec3a4ca73fc1a56ed74e86c0fe7fb914baf9499a08697252dda9ec782cd8"
+    },
+    {
+      "bytes": 9366,
+      "path": "Tests/InteriorWallTests.swift",
+      "sha256": "6ab8bdf11af511303373c518ccdb8e3f6b53402ad52df5a5371ba7d1439bfef2"
+    },
+    {
+      "bytes": 15245,
+      "path": "Tests/LampParametersTests.swift",
+      "sha256": "a42da0b29a76442a9e7ce9168196584bb71a9f6385bf129c94c6807ec00ecffc"
+    },
+    {
+      "bytes": 15576,
+      "path": "Tests/LampPresetTests.swift",
+      "sha256": "6fbaf5eb829d6272ec2d0fb1f8ec07d40d54c8f73483b9ac4fbbe4954cfd7d99"
+    },
+    {
+      "bytes": 17902,
+      "path": "Tests/ManualRoomPlanTests.swift",
+      "sha256": "ec12ac1b5a689436adfd66685d50afd7ad5255130c8cbef12b54fb58455db87b"
+    },
+    {
+      "bytes": 19965,
+      "path": "Tests/ManualRoomStructureTests.swift",
+      "sha256": "ed7ccbf291734b1fc5e3e96e16c4c86aaa462e37df05b0b1eafcd091dce1031d"
+    },
+    {
+      "bytes": 5441,
+      "path": "Tests/ManualRoomTests.swift",
+      "sha256": "edf7fdc3801881d90dcff4d6a86b07e2323d9c814cdc5f65a3b12701ed52c199"
+    },
+    {
+      "bytes": 8519,
+      "path": "Tests/MiniatureStageTests.swift",
+      "sha256": "03db23ef9d42100ae1665e5da2996c74bce2d8f9a21264c08aca1298f50a5e6a"
+    },
+    {
+      "bytes": 7937,
+      "path": "Tests/ModelCorrectionStyleTests.swift",
+      "sha256": "1c2f6506205988f47e68eb1b2102658facfceff94c437eb70d565b60b8ac92b6"
+    },
+    {
+      "bytes": 8851,
+      "path": "Tests/ModelingWorkspaceTests.swift",
+      "sha256": "de60aa93ee696931d758c548c1e69f5af76becc91f778bb51dcfbd00d0a07b25"
+    },
+    {
+      "bytes": 17620,
+      "path": "Tests/NativeAreaCaptureTests.swift",
+      "sha256": "7cf6efd896615f17df575e7201471099dd8ad80f602e1d18516141c503e06e8c"
+    },
+    {
+      "bytes": 15458,
+      "path": "Tests/NativeAreaRuntimeFixtureTests.swift",
+      "sha256": "3ab64afc001203d573d0cfe1758a8ce03f30c6860cb85b2f9a8343831f642308"
+    },
+    {
+      "bytes": 8927,
+      "path": "Tests/NativeAreaSensorArchiveTests.swift",
+      "sha256": "8d4ebc4a97a7ffefdfb9c2937e6f96cb66c549dcb3f72046669263153b2488f9"
+    },
+    {
+      "bytes": 5037,
+      "path": "Tests/NativeAreaStartupTests.swift",
+      "sha256": "aa5a0635cce0c07471a98a435c4172e0516dfa45038a8e2bf9a4011797e4696a"
+    },
+    {
+      "bytes": 19708,
+      "path": "Tests/NativeAreaSupplementTests.swift",
+      "sha256": "0bceba67e6917ff84be5890355a3f147472a6c8f848bcdf0356593dfa108050b"
+    },
+    {
+      "bytes": 6369,
+      "path": "Tests/NativeAreaViewpointTests.swift",
+      "sha256": "1339ecacf0cf1ccae900171d1cae42852d74867656803c38acae066990f76cd1"
+    },
+    {
+      "bytes": 3060,
+      "path": "Tests/NativeRoomBoundaryTests.swift",
+      "sha256": "9b4a1262a568cac1e0f7571365e7f147837fe5dd2df219130380648cb6048232"
+    },
+    {
+      "bytes": 14039,
+      "path": "Tests/NativeRoomTests.swift",
+      "sha256": "53f019f16b1960315f1f96811c219cfed651519bbcae830448ec39481df8efd0"
+    },
+    {
+      "bytes": 6410,
+      "path": "Tests/NativeRoomTextureTests.swift",
+      "sha256": "052ae31ee8a5490f6871d0cd41d622916078bc6fad4fd735460eb5142b8bd640"
+    },
+    {
+      "bytes": 7610,
+      "path": "Tests/NativeRoomTileTests.swift",
+      "sha256": "34d24b6c2f7ce2dd01bc8a508869166af26eb2d3585ba221a2fda3ad4ac37eaf"
+    },
+    {
+      "bytes": 18292,
+      "path": "Tests/ObjectReferenceTests.swift",
+      "sha256": "8aaf594b8abfec2fe288e7284dbe1dbdc976407a5f9ab3a54521f752d7529d5f"
+    },
+    {
+      "bytes": 9837,
+      "path": "Tests/OpeningFixtureCompatibilityTests.swift",
+      "sha256": "4a9c0b65656ef6088f9e7b798ff1b8f2eacdab6cfb3d4ae144f810bd0cd9ca44"
+    },
+    {
+      "bytes": 11068,
+      "path": "Tests/OpeningFixtureTests.swift",
+      "sha256": "d979816aa35a19352819c8d0e18c94aa53684d12d5bc17109eebf4723a40fc68"
+    },
+    {
+      "bytes": 2190,
+      "path": "Tests/OptionalCalibrationTests.swift",
+      "sha256": "cc45caee9375be82a1ce1ae619105298fb6c866b12976540fcea2cafa039518f"
+    },
+    {
+      "bytes": 6767,
+      "path": "Tests/PresentationPackageTests.swift",
+      "sha256": "6377c369e29756a5003addc607aacf88ba993a8d7a3fae098acd3f00e0030f6b"
+    },
+    {
+      "bytes": 5728,
+      "path": "Tests/RealityFirstPresentationTests.swift",
+      "sha256": "2126b6f313ef36fd132cf7df57ef70f939cce2470c1b977c752535b28087ee9c"
+    },
+    {
+      "bytes": 4575,
+      "path": "Tests/ReferencePaletteTests.swift",
+      "sha256": "6113566b779f5172f5babbb08f5d05c7519568b5cf4bb1b65949285c5bd80fea"
+    },
+    {
+      "bytes": 17673,
+      "path": "Tests/ReferenceTexturePackageTests.swift",
+      "sha256": "03ce18c18f3c545b25fa1fbb0bdaed9409b632964784270d03e15d38ba3e55cb"
+    },
+    {
+      "bytes": 3316,
+      "path": "Tests/RescanTests.swift",
+      "sha256": "16160d6fa8dc24c2c68bbb81b599408ebb2c3f734bab7903f893784d43ec0ed4"
+    },
+    {
+      "bytes": 3463,
+      "path": "Tests/RoomModelCacheTests.swift",
+      "sha256": "f1e90429d7103d77cca6a91a567a8317bfbbfe410e0accb6305e97108d2e338d"
+    },
+    {
+      "bytes": 8526,
+      "path": "Tests/RoomModelingWorkflowTests.swift",
+      "sha256": "e1a768774485001d3abad587cb54e4b02f6f2b14aac0749e621deed5110a4567"
+    },
+    {
+      "bytes": 11482,
+      "path": "Tests/RoomPhotoAnalysisCacheTests.swift",
+      "sha256": "3f056b7668648e5ee5897c0325e9202151c3d255b8fd1907d10c61fa5c6498c8"
+    },
+    {
+      "bytes": 12503,
+      "path": "Tests/ScanAppearanceCaptureTests.swift",
+      "sha256": "a73a265dcf9e9900895d4b1765f7a9e4d50e8863f02c6c7de2b076ee9c6729df"
+    },
+    {
+      "bytes": 6312,
+      "path": "Tests/ScanGuidanceTests.swift",
+      "sha256": "20fea0f3eb82815cc254ddc9c01af88519a6461e52ab2b0aedb613a5dbd60302"
+    },
+    {
+      "bytes": 4104,
+      "path": "Tests/ScanLifecycleTests.swift",
+      "sha256": "71dceabd3818a6dd98df3165af7ce49ee33dca5e23519925e7bb1c7809bcad39"
+    },
+    {
+      "bytes": 16768,
+      "path": "Tests/ScanPhotoColorTests.swift",
+      "sha256": "df79dd235d9b982da8b5e4ed5a929d69a3d5463a43dfabe933651db08d125979"
+    },
+    {
+      "bytes": 43407,
+      "path": "Tests/ScanRoomStructureTests.swift",
+      "sha256": "b10033456b65c532ea6928b0bbf861af3f72d5a8f003cddf03029830010f8767"
+    },
+    {
+      "bytes": 8122,
+      "path": "Tests/SceneDoorwayTests.swift",
+      "sha256": "e596815aa7cab1073a62ec5865c27a2a4e964304b90d862ebc71dd3760907a61"
+    },
+    {
+      "bytes": 1769,
+      "path": "Tests/SceneMaterialMatchingTests.swift",
+      "sha256": "52851d8ff03ae7f031526cc9a7e23ee6cbee94ccb9003952bba960a42260141c"
+    },
+    {
+      "bytes": 7143,
+      "path": "Tests/SceneObjectTests.swift",
+      "sha256": "454adce9275c904f6eff725fffe57e9644ffd367f2be18c43b1cb4241c9d135c"
+    },
+    {
+      "bytes": 3698,
+      "path": "Tests/ScenePackageTests.swift",
+      "sha256": "e7f7b2a6549a4266a1fb349fa366ebb7dd9d6261343491418065876baf80a92a"
+    },
+    {
+      "bytes": 6684,
+      "path": "Tests/ScenePresentationTests.swift",
+      "sha256": "dbb3307f2f5fba14ef096b915882fad0a6d601b3fdda8e6376f0435da2c9a769"
+    },
+    {
+      "bytes": 2340,
+      "path": "Tests/SceneQRTransferTests.swift",
+      "sha256": "c27732f105a959ee116f198fdc2db18bae9faba32d5bb48a2e8fd5d4562fd67f"
+    },
+    {
+      "bytes": 3771,
+      "path": "Tests/SceneShowcaseImageTests.swift",
+      "sha256": "13c44586a9dcf997783cd2ec1933b37bac61c2a6c61482b5c448e7c418c62e22"
+    },
+    {
+      "bytes": 9294,
+      "path": "Tests/SceneStoreTests.swift",
+      "sha256": "b6e2d68c9ebba4f7081cfab1d7a2a0322c247f35e32f686bfa7f1aa215eb2298"
+    },
+    {
+      "bytes": 8122,
+      "path": "Tests/SceneTransferTests.swift",
+      "sha256": "9b31f930d51ac61702c47649cc317db8764d36fcca559897ef793f323ac1830f"
+    },
+    {
+      "bytes": 9803,
+      "path": "Tests/SeatingPhotoAppearanceTests.swift",
+      "sha256": "ab4b91c209884bd724bc192b83be9489617a73a408004c097fd7de7f3af1db1c"
+    },
+    {
+      "bytes": 3024,
+      "path": "Tests/SolidScanColorSamplingTests.swift",
+      "sha256": "ff583ea29cbc103dfd223d3e3da4438c78739a244bce9851e8637c5ab73624a7"
+    },
+    {
+      "bytes": 14336,
+      "path": "Tests/SolidScanDepthFilterTests.swift",
+      "sha256": "aa8edbee25c7ac69cabff0cbe2ebc6b292f5361c5b5d0ef85dd3582a830fdd42"
+    },
+    {
+      "bytes": 10080,
+      "path": "Tests/SolidScanDepthSurfaceTests.swift",
+      "sha256": "2161300e9bb2f929f769c52d9b1cc544a6f025664ff2eed6abb8768d59855bd2"
+    },
+    {
+      "bytes": 7589,
+      "path": "Tests/SolidScanDevicePlacementTests.swift",
+      "sha256": "0fddaa772671e8737de28c38998cc05b3bdd26c7e358d40415e3391d48143ae4"
+    },
+    {
+      "bytes": 4915,
+      "path": "Tests/SolidScanDisplayTests.swift",
+      "sha256": "0aee0caef34b566d1d3dee806ccea9c0713b9dfa3cc2c4f5780b20c91c2a87b3"
+    },
+    {
+      "bytes": 10479,
+      "path": "Tests/SolidScanFallbackTests.swift",
+      "sha256": "e8332512dd193df3fa8d195b5b77b3dee2d6615d37caee262679c6995dc080c0"
+    },
+    {
+      "bytes": 10080,
+      "path": "Tests/SolidScanFurnitureCandidateTests.swift",
+      "sha256": "d45ab028a7f7c29ee8e0e9bde55ab1877f4e31f11f2b141dc6cecada05183cc1"
+    },
+    {
+      "bytes": 11129,
+      "path": "Tests/SolidScanMeshTests.swift",
+      "sha256": "ec366c6df1101ecf5348efbf901ef1cee2d6cc008ce08c34387d22c27ffb92a0"
+    },
+    {
+      "bytes": 13690,
+      "path": "Tests/SolidScanObjectEvidenceTests.swift",
+      "sha256": "9da0b4ac9e4985064430da71970541a6b34395e9aebb37a23c11c557b90c417a"
+    },
+    {
+      "bytes": 9559,
+      "path": "Tests/SolidScanPackageTests.swift",
+      "sha256": "f2ebd033cd5e24badc8161cc39d6b73e16f6fc482745ab3479de4583a743d4d1"
+    },
+    {
+      "bytes": 15986,
+      "path": "Tests/SolidScanPhotoEvidenceTests.swift",
+      "sha256": "b483cc45c0cea6d38aff51e2937f8bf8890aa1c9600ad24f4740da70c84eda49"
+    },
+    {
+      "bytes": 47431,
+      "path": "Tests/SolidScanPhotoTextureTests.swift",
+      "sha256": "09c28e54c7256003af12cef0a2fffa2cb42a19c92e3d9b5fbf63d1f24134c720"
+    },
+    {
+      "bytes": 11823,
+      "path": "Tests/SolidScanRecoveryTests.swift",
+      "sha256": "32afe71375869638245f2dd9e84f50090dc3394a201386e1ae0b111fda7fc363"
+    },
+    {
+      "bytes": 10390,
+      "path": "Tests/SolidScanRefinementTests.swift",
+      "sha256": "4a2372f055437f6d3fedd32c71ef03157d0190c24e507705ff3039bff36c3846"
+    },
+    {
+      "bytes": 4234,
+      "path": "Tests/SolidScanWorkflowTests.swift",
+      "sha256": "847ee3aac5f73dba7eeb8db8ff9c0012a9b37527b5d8101af0fd88d4ab8e490d"
+    },
+    {
+      "bytes": 13568,
+      "path": "Tests/SurfaceTextureTests.swift",
+      "sha256": "6373f11d431dbe4e3d1ca9e3aaa2f59e6ae7a43ed6279896dd1b2f3849aefe61"
+    },
+    {
+      "bytes": 8227,
+      "path": "Tests/ToonMaterialTests.swift",
+      "sha256": "8426060e6aec11a7bec0f599864a2e85c3bc06f27914b89ca32b693ea67f6295"
+    },
+    {
+      "bytes": 4742,
+      "path": "Tests/ToonOutlineTests.swift",
+      "sha256": "753af754df98da5120a20f7f3517ff1e957a8c645f921631603cc48fbd4484dc"
+    },
+    {
+      "bytes": 11539,
+      "path": "Tests/ToonPackageTests.swift",
+      "sha256": "c864924a4f836751cb53b3b77e4191a85864a5558770f7af09e57464fc5cc4e1"
+    },
+    {
+      "bytes": 3583,
+      "path": "Tests/ViewerFramingTests.swift",
+      "sha256": "a8d3097b8525ade1861baf883d0986a856f3445c3f17174f398fed31bce0ea63"
+    },
+    {
+      "bytes": 7303,
+      "path": "Tests/WallVisibilityTests.swift",
+      "sha256": "bd4971845c7413b92fce3a3798fcbdd6b5c01200a904405879842e5d96a42959"
+    },
+    {
+      "bytes": 9969,
+      "path": "Tests/WholeHomeLayoutTests.swift",
+      "sha256": "23fbd30ee042e72f1ab812f1a55d220f4e430fa91b133df8faa073ef7e69b388"
+    },
+    {
+      "bytes": 4850,
+      "path": "Tests/WholeHomeOverviewTests.swift",
+      "sha256": "4b7061803a2033934a9ee091cb55acca95f46f277096f68d29a2f3a80b45354a"
+    },
+    {
+      "bytes": 6372,
+      "path": "Tests/WholeHomePackageTests.swift",
+      "sha256": "f080644902132a078806ac3345702560063e3cbca7b150fa3270c20161a88ed9"
+    },
+    {
+      "bytes": 6082,
+      "path": "Tests/WholeHomeStoreTests.swift",
+      "sha256": "409b3e12a5d06a206439ee7a2728d7ac830bf7b7c5da5dc44560cffb022a976b"
+    },
+    {
+      "bytes": 430796,
+      "path": "VALIDATION.zh-CN.md",
+      "sha256": "b37d6e8cae54d985fa917332cd6b4d05e9688a8321850b3210b1459e392f5c6a"
+    },
+    {
+      "bytes": 867,
+      "path": "Verification/README.zh-CN.md",
+      "sha256": "42f5d33e3fee2995d9f7bdc0c3148b7439aa08bd5037d6d63bf855db942e85e4"
+    },
+    {
+      "bytes": 5958,
+      "path": "Verification/analysis-reuse-2026-10-28/README.zh-CN.md",
+      "sha256": "d516cfeff60acfae73a78826e81fc033ffd8aaa30f9f96c0993e0fc16e84d0c5"
+    },
+    {
+      "bytes": 8111,
+      "path": "Verification/appearance-atlas-2026-10-27/README.zh-CN.md",
+      "sha256": "033d8eef6f3aeeb271032f24421d80298c10404715a8d82d46f3a08e41ae1387"
+    },
+    {
+      "bytes": 5603,
+      "path": "Verification/appearance-recovery-2026-10-27/README.zh-CN.md",
+      "sha256": "d745cba4c3ed989ec53551b158184467ab57399aed3daf28253c429c50693984"
+    },
+    {
+      "bytes": 3261,
+      "path": "Verification/automatic-photo-metadata-2026-10-29/README.zh-CN.md",
+      "sha256": "ca8290aeba4aa209d00b4aad442717f2294a891f2716bebed3c15e5ad79df947"
+    },
+    {
+      "bytes": 7594,
+      "path": "Verification/automatic-scan-photos-2026-10-28/README.zh-CN.md",
+      "sha256": "f09370e0818b778673425f7006bc4a497876c6f650641032b592783041cf8710"
+    },
+    {
+      "bytes": 4082,
+      "path": "Verification/bed-shape-reference-README.md",
+      "sha256": "2e4e2a332a7b1496bad2c07d83317048a9ff81da7e9aebf2f270847295298ee6"
+    },
+    {
+      "bytes": 4407,
+      "path": "Verification/blender-reference-pair-2026-10-28/README.zh-CN.md",
+      "sha256": "85d2da2223cd843b351579e23897fe6a114894bc1e5a7a0adc4be31f9e2ac045"
+    },
+    {
+      "bytes": 5396,
+      "path": "Verification/blender-worker-2026-10-28/README.zh-CN.md",
+      "sha256": "d9eefc03827cd88dfe4a0d6b513b5f9cf3a5cd5e4ef1a7da5732ca3ee8d6352f"
+    },
+    {
+      "bytes": 6932,
+      "path": "Verification/camera-batches-2026-10-28/README.zh-CN.md",
+      "sha256": "e3bf53dc2732d89f7320b7892a12d9505f2dc738efc909b6aa3c060479be6f7f"
+    },
+    {
+      "bytes": 4647,
+      "path": "Verification/chair-appearance-and-cost-2026-10-28/README.zh-CN.md",
+      "sha256": "8903d3c32b1c047aa6177db0adb2badbdbb1af57a84d5321084776b9fd15686f"
+    },
+    {
+      "bytes": 4794,
+      "path": "Verification/design-comparison-2026-10-27/README.zh-CN.md",
+      "sha256": "457721df496bb293c870a974a216b4893c59fe902b5c6e0c3288bbf86c86fa65"
+    },
+    {
+      "bytes": 6744,
+      "path": "Verification/design-preview-service-2026-10-27/README.zh-CN.md",
+      "sha256": "e760368c66af74bcd645f75e106f64cccd80c6ecb09f809b07a48c405b29ee93"
+    },
+    {
+      "bytes": 6589,
+      "path": "Verification/fixed-layout-preview-2026-10-28/README.zh-CN.md",
+      "sha256": "3f1788350e0403f214cfdbea8266c58c42d03d6bdf9ab16f00c94d5d133e0687"
+    },
+    {
+      "bytes": 2692,
+      "path": "Verification/fresh-scan-2026-10-29/README.zh-CN.md",
+      "sha256": "f89cb5e46409901cb4eda898dd58cf13e3503871b02449d3cc2c7e5fe8fbcac4"
+    },
+    {
+      "bytes": 5875,
+      "path": "Verification/generated-asset-pilot-2026-10-28/README.zh-CN.md",
+      "sha256": "e0367689a2c4270864e8002a4d4e590b4d35c7a56315825c181566e3310b9984"
+    },
+    {
+      "bytes": 6844,
+      "path": "Verification/home-layout-review-2026-10-27/README.zh-CN.md",
+      "sha256": "ed7555a17646a7bb2ee033da86812a50be84c5ec9d0d7775e7c6e51d15fd5e5f"
+    },
+    {
+      "bytes": 2340,
+      "path": "Verification/home-resume-2026-10-29/README.zh-CN.md",
+      "sha256": "9a8e9633aac6ccdddc2fa69f10c654cfb263d486f0128c50030e84bd3cd6180b"
+    },
+    {
+      "bytes": 6619,
+      "path": "Verification/interior-structure-2026-10-29/README.zh-CN.md",
+      "sha256": "4d2012d0a9b26f9b1c9c362b0d6879d677f4a010a8f06a662246e25115ff8dc0"
+    },
+    {
+      "bytes": 4898,
+      "path": "Verification/layout-drift-2026-10-27/README.zh-CN.md",
+      "sha256": "9f3c5f412fe6dbdcf1569813a2a07e2d7085e2ae33b09e73f3334ab6b5932dce"
+    },
+    {
+      "bytes": 2131,
+      "path": "Verification/local-grounding-2026-10-28/README.zh-CN.md",
+      "sha256": "831df971a686b84841c7cde773ae701467ce3f0cf0aae82e8da832ab94f45ba2"
+    },
+    {
+      "bytes": 2630,
+      "path": "Verification/local-layout-2026-10-31/README.zh-CN.md",
+      "sha256": "7ebcea18dda2fb69a3aa37d117410defcf9eca5ab9cc6ed45b2ec581d486092f"
+    },
+    {
+      "bytes": 5570,
+      "path": "Verification/local-miniature-2026-11-02/README.zh-CN.md",
+      "sha256": "76f0dc9971cf79db1dea6b85f0103e9ff650f3339a8606634517ab6c5768cc41"
+    },
+    {
+      "bytes": 53042,
+      "path": "Verification/local-miniature-2026-11-02/local-oblique.png",
+      "sha256": "ae2e58bf4a85a3323656f34f63ffd5a14951fb4f30418d9b515ed4fa005c4487"
+    },
+    {
+      "bytes": 6561,
+      "path": "Verification/material-decor-2026-11-03/README.zh-CN.md",
+      "sha256": "5eaab32162393d02e59781471c7974f87fda7b7d109de820d297945a07f8b522"
+    },
+    {
+      "bytes": 135793,
+      "path": "Verification/material-decor-2026-11-03/art-detail.png",
+      "sha256": "5887c67159d25f12e42f8166ef1e0c014be35fd7d51ca36d68c5ac30b692c514"
+    },
+    {
+      "bytes": 317452,
+      "path": "Verification/material-decor-2026-11-03/desk-detail.png",
+      "sha256": "3a1d0ea0dbffffa2686c035247e202244a9ec417cc0458b635220f7c50dc821b"
+    },
+    {
+      "bytes": 162855,
+      "path": "Verification/material-decor-2026-11-03/local-oblique.png",
+      "sha256": "d5203d858a244281319f8642c6fe4aa157365cc00f0670fdeda3a52da2e11557"
+    },
+    {
+      "bytes": 150318,
+      "path": "Verification/material-decor-2026-11-03/local-reverse.png",
+      "sha256": "0a56eaf03574cf3ce695d6b0e255ad5693f8e4eb2c7910e645a1b7c8e11cee0a"
+    },
+    {
+      "bytes": 211794,
+      "path": "Verification/material-decor-2026-11-03/local-top.png",
+      "sha256": "19d242c04e491b28df2cc259864ef46d568de04eba544dc6777b3fe5c2533bad"
+    },
+    {
+      "bytes": 210322,
+      "path": "Verification/material-decor-2026-11-03/window-detail.png",
+      "sha256": "de9018068a56cace53bf9aaae974d336e7a5e0394f92a994d22f854b42ae0ef9"
+    },
+    {
+      "bytes": 2502,
+      "path": "Verification/miniature-local-edit-2026-10-28/README.zh-CN.md",
+      "sha256": "546d94303e2d9af9c3d3083ff5f9f9536887eedc06df57f1590a538158f1d2d0"
+    },
+    {
+      "bytes": 1907,
+      "path": "Verification/miniature-local-edit-2026-10-29/README.zh-CN.md",
+      "sha256": "2a519391f3a96272abbabcea4e34eda7fded34b625808eb6e46744f1bb73f0d9"
+    },
+    {
+      "bytes": 6496,
+      "path": "Verification/miniature-orientation-2026-10-28/README.zh-CN.md",
+      "sha256": "ea3d2cecea98cebec0d53f74323c0caf4e523a6cb8b994770281dfc236142a96"
+    },
+    {
+      "bytes": 5357,
+      "path": "Verification/miniature-preview-2026-10-28/README.zh-CN.md",
+      "sha256": "580ecf3fe39468e6d146e53b30b04127214af8398a730ae8e2428a1a55c6768b"
+    },
+    {
+      "bytes": 4348,
+      "path": "Verification/miniature-scene-2026-10-28/README.zh-CN.md",
+      "sha256": "11215ab38d0a42ba0914106bc0c335f608b7ee539eb5f9f06a75a73e4debccd5"
+    },
+    {
+      "bytes": 5523,
+      "path": "Verification/new-home-shell-2026-10-27/README.zh-CN.md",
+      "sha256": "75680a5cfe232363d02854ca6a609818c55c0a0bd2ba3fd8e05d82efa8d1c319"
+    },
+    {
+      "bytes": 3606,
+      "path": "Verification/object-reference-preparation-2026-10-28/README.zh-CN.md",
+      "sha256": "f3a6d7dd030092315e63a4fbd39a148cf416b2b902cf3066ba4a8cb77bdccad9"
+    },
+    {
+      "bytes": 6461,
+      "path": "Verification/photo-coverage-2026-10-27/README.zh-CN.md",
+      "sha256": "91ce40ce4770031b64b482d4bedb451e335251b5bbeec02c6cef988ef8ed805f"
+    },
+    {
+      "bytes": 3679,
+      "path": "Verification/photo-material-visual-correction-2026-10-28/README.zh-CN.md",
+      "sha256": "18b2b81b3b655a53825aaaaa1b51f4d151e5630e65f37aa8faf199039b0fbeff"
+    },
+    {
+      "bytes": 6486,
+      "path": "Verification/photo-positioning-2026-10-27/README.zh-CN.md",
+      "sha256": "169efe9304d84c5f67d5002e00e166045a7bd7d5b690c97d54e169132b587c6c"
+    },
+    {
+      "bytes": 4902,
+      "path": "Verification/plan-audit-2026-10-26/README.zh-CN.md",
+      "sha256": "976a0ce15fa970b5ad063d7639b394b3c8627c14e140832b7dd26366b21cc9e3"
+    },
+    {
+      "bytes": 6592,
+      "path": "Verification/provider-quota-2026-10-27/README.zh-CN.md",
+      "sha256": "dfbbe213a241ed9f72a2165d0275dce2adb33026d869d71d79b908936a6fe879"
+    },
+    {
+      "bytes": 855,
+      "path": "Verification/reference-colors-result.md",
+      "sha256": "d205c84ee20ae8a0c0b7491d9a702898c7f33345189e7af2fb542dae31818088"
+    },
+    {
+      "bytes": 6023,
+      "path": "Verification/room-appearance-2026-10-29/README.zh-CN.md",
+      "sha256": "3eae310805e5f6c22a59f9219bf55813d30efa9daf7d7904503d5f4ab508126d"
+    },
+    {
+      "bytes": 5792,
+      "path": "Verification/room-appearance-integration-2026-10-30/README.zh-CN.md",
+      "sha256": "1e16c9642afb09a6b9c70737ff2125ee52c1465338d548a3510be232b33d2bce"
+    },
+    {
+      "bytes": 5996,
+      "path": "Verification/room-batch-preview-2026-10-27/README.zh-CN.md",
+      "sha256": "7d3cb5687307b496935266e20ae7ac429addb1f72f810ffed2f7ab935cb40347"
+    },
+    {
+      "bytes": 5508,
+      "path": "Verification/room-finishes-2026-10-30/README.zh-CN.md",
+      "sha256": "7ca40269e3b39c53c92aa11f1e1cca23479a03024df1c783b8006c72080baf98"
+    },
+    {
+      "bytes": 3110,
+      "path": "Verification/room-image-gateway-2026-10-27/README.zh-CN.md",
+      "sha256": "91355a62f2172a896303622bb610ce2be21131f2a7830f15f3ce83dcf8e9ffc7"
+    },
+    {
+      "bytes": 2066,
+      "path": "Verification/scan-preview-consistency-2026-10-29/README.zh-CN.md",
+      "sha256": "db665bad8482a2dfdbedc2351b47eff74ed617c38588a27af19e715ae4a26c18"
+    },
+    {
+      "bytes": 5183,
+      "path": "Verification/scene-preview-2026-10-30/README.zh-CN.md",
+      "sha256": "3c05f9772c1a368af850a23251cf4af9f6df712978bc6a55e8aff378e93aee65"
+    },
+    {
+      "bytes": 8651,
+      "path": "Verification/source-context-2026-10-27/README.zh-CN.md",
+      "sha256": "8adf4998e7657e6e65e0834b906f8557044cc501e18b0ced04a577f45e7cf990"
+    },
+    {
+      "bytes": 8690,
+      "path": "Verification/structure-resume-2026-10-27/README.zh-CN.md",
+      "sha256": "c02c19106b8010728626f551b9054fb35dfe5b3ffa449cdb10ae6f8806305b21"
+    },
+    {
+      "bytes": 6521,
+      "path": "Verification/surface-aware-atlas-2026-10-27/README.zh-CN.md",
+      "sha256": "fb60ddfc9f68d0974fe6727262bc782dd7d1732c08e7992f1365f4a60650ae63"
+    },
+    {
+      "bytes": 1941,
+      "path": "Verification/v13-area-crash/REPRODUCTION.zh-CN.md",
+      "sha256": "e515cbb6f63939778a5cb0ee6a58f9c7252cf3eb9471e4ec8fff1b300fd29d19"
+    },
+    {
+      "bytes": 2102,
+      "path": "Verification/v13-live-guidance-v2/README.zh-CN.md",
+      "sha256": "64b28216d71619a1e9b626f7f6b1ab600a92ef3828b1a008ed76157273c9e85a"
+    },
+    {
+      "bytes": 961,
+      "path": "Verification/v13-live-guidance/README.zh-CN.md",
+      "sha256": "bb0c04f43c950682a071ed7c6898417f795f41e0fc44cfe9e0dbf5ae5a97d1c0"
+    },
+    {
+      "bytes": 1201,
+      "path": "Verification/v13-model-clarity/README.zh-CN.md",
+      "sha256": "849e7bac431f107a2c34bdb302fa7555788aff130fe0ee7d5381518192bdd106"
+    },
+    {
+      "bytes": 982,
+      "path": "Verification/v13-native-area/REPRODUCTION.zh-CN.md",
+      "sha256": "356f2db917b61d64590a17090457467066c9f854927d7561ed63cdf17168a746"
+    },
+    {
+      "bytes": 5849,
+      "path": "Verification/v13-native-artifacts/README.zh-CN.md",
+      "sha256": "a47a7026c70e16c9dda9b41abe29cafc4b86e6a4a71c08801e300d27fda35362"
+    },
+    {
+      "bytes": 1157,
+      "path": "Verification/v13-native-room/REPRODUCTION.zh-CN.md",
+      "sha256": "dafec68824402dd27abdaf614cb70e2bc4877abc3907ae3f057487b525723102"
+    },
+    {
+      "bytes": 7677,
+      "path": "Verification/v13-native-supplement/README.zh-CN.md",
+      "sha256": "21a1574273bf27052faaa5c295bcb252e69a9680eaa7460630c3243e5cd853f4"
+    },
+    {
+      "bytes": 5956,
+      "path": "Verification/v13-native-surface/README.zh-CN.md",
+      "sha256": "ff90923204e344555fd7d62d156ca34c5bbb9dacdc1430b1b42822a22ee7a9ae"
+    },
+    {
+      "bytes": 4796,
+      "path": "Verification/v13-native-texture/README.zh-CN.md",
+      "sha256": "4278f708411a3b5d41c0e3552bc295d8cd3910ee5fb85c9a369a0ab612a94746"
+    },
+    {
+      "bytes": 1960,
+      "path": "Verification/v13-native-tiles/REPRODUCTION.zh-CN.md",
+      "sha256": "12eb2f9cf7a9593431dd482eb3d2d988e4e91062f5a6bf68786fb96210190b41"
+    },
+    {
+      "bytes": 819,
+      "path": "Verification/v13-photo-textures/README.zh-CN.md",
+      "sha256": "40f80ae47ccd42f6007e5ec941457d46cd11632b5a48d2ada6415f3a3f83216e"
+    },
+    {
+      "bytes": 1944,
+      "path": "Verification/v13-room-capture-budget/REPRODUCTION.zh-CN.md",
+      "sha256": "70d664319a51f114366133fc1f770845a56d250c78b3e7a62a65d11ea950e295"
+    },
+    {
+      "bytes": 907,
+      "path": "Verification/v13-texture-coverage/README.zh-CN.md",
+      "sha256": "fc80ec6f90002ec59bfcc85fd3ada3f0cd0d482f47acbbb3051df436dc274776"
+    },
+    {
+      "bytes": 4982,
+      "path": "Verification/visual-quality-2026-11-02/README.zh-CN.md",
+      "sha256": "ff77d0fa662e7404d346b4cc68469346a68b2f62f2e3c7dad1033f71e9031c98"
+    },
+    {
+      "bytes": 122903,
+      "path": "Verification/visual-quality-2026-11-02/local-oblique.png",
+      "sha256": "8b85e3b977ebcbc031a93b57e5b61d30325559d3eff2721956e8d93948ac83ed"
+    },
+    {
+      "bytes": 4599,
+      "path": "Verification/whole-home-delivery-2026-10-28/README.zh-CN.md",
+      "sha256": "4769dc6fd7299d95af53efba86aff5ce94da029ef63817865a220c90d0461d72"
+    },
+    {
+      "bytes": 6626,
+      "path": "Verification/window-details-2026-11-03/README.zh-CN.md",
+      "sha256": "def7956f61b8f57849a5582d80d8ecb2bd46b7215d9d027d2114f32bebf59a37"
+    },
+    {
+      "bytes": 232487,
+      "path": "Verification/window-details-2026-11-03/desk-detail.png",
+      "sha256": "f87aeb19be42d8055b2cb79b82108cdd70298296cec89ada181033a5147928d6"
+    },
+    {
+      "bytes": 152504,
+      "path": "Verification/window-details-2026-11-03/local-oblique.png",
+      "sha256": "dfd71b7835cf0c26eeff73c00269c1f477bcf0794b791887df0a87bc64bd8c0c"
+    },
+    {
+      "bytes": 279354,
+      "path": "Verification/window-details-2026-11-03/window-detail.png",
+      "sha256": "c491858467b237ff087f26753ff535f8445caa843972f47430f1aed050291420"
+    },
+    {
+      "bytes": 14519,
+      "path": "iOS/FurnitureCaptureView.swift",
+      "sha256": "4f77835c3318e202213bab03a5f6c49d097c99fcf0ab514b1073eb5af6dc9dfb"
+    },
+    {
+      "bytes": 2379,
+      "path": "iOS/HomeLiveFrameView.swift",
+      "sha256": "f0a131887cf09dad32800418052ec68ca0006cc53c0d80b19fcbf2eeedd1e146"
+    },
+    {
+      "bytes": 23942,
+      "path": "iOS/HomePositionedPhotoCapture.swift",
+      "sha256": "d8a651fc40a293e6a805d140df3cdb9d92cdec914bb7690ba39ea05c511b13ae"
+    },
+    {
+      "bytes": 38722,
+      "path": "iOS/HomeStructureCapture.swift",
+      "sha256": "5ff7c1d397375547d2ad3529642c391f6a1b2ab84d83648d178a1e11f34aeaea"
+    },
+    {
+      "bytes": 32109,
+      "path": "iOS/LiveSolidSceneCapture.swift",
+      "sha256": "7e6636c740e96eceeea32f0a7cf57d36e9723b19e632242d7dfa2978d8651d0d"
+    },
+    {
+      "bytes": 29550,
+      "path": "iOS/NativeAreaRoomCapture.swift",
+      "sha256": "38096992b9a2c21e109e37f080a6e29dd3542a0a69c8bfb451548a7158cf6180"
+    },
+    {
+      "bytes": 27046,
+      "path": "iOS/RoomScanner.swift",
+      "sha256": "06f1d17694319b616998851ae131e92250407d32009b4b6b6d7ca19233800c57"
+    },
+    {
+      "bytes": 1578,
+      "path": "iOS/ScanGeometryCapture.swift",
+      "sha256": "6248734698f4fc2bb6f41f6324899cfa26851f0a60d0ce512ac7ce7cab612f6c"
+    },
+    {
+      "bytes": 3430,
+      "path": "iOS/SceneQRScanner.swift",
+      "sha256": "0611846fafe3fe931ab13fe20b661c7ebb97f9d0bc9d4821ee10680c9ad21b5b"
+    },
+    {
+      "bytes": 9871,
+      "path": "project.yml",
+      "sha256": "ef786c966e5434dcea31ef349779df0cceba7ec2669ec59a3b31538699728e74"
+    }
+  ],
+  "includes": 583,
+  "repository": "isbank999/HomeScene",
+  "sourceLocation": "project root (original workspace outputs/HomeScene)",
+  "visibility": "private"
+}
