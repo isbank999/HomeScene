@@ -45,7 +45,11 @@ final class FurnitureCropGeometryTests:XCTestCase {
         XCTAssertNil(frame.fraction(on:.xEnd,options:options,origin:[0,0,10],direction:.zero))
     }
     func testSmallModelHandleLabelsAreSeparatedInsideViewportAndKeepFaceAnchors() {
-        let corners:[CGPoint]=(0..<8).map { i in CGPoint(x:Double(180+(i%2)*20),y:Double(140+(i/2)*10)) }
+        let corners:[CGPoint]=(0..<8).map { i in
+            let x=Double(180+(i%2)*20)
+            let y=Double(140+(i/2)*10)
+            return CGPoint(x:x,y:y)
+        }
         let handles=FurnitureCropFace.allCases.map { face in FurnitureCropProjection.Handle(face:face,point:CGPoint(x:190,y:155),anchor:CGPoint(x:190,y:155),draggable:true) }
         let projection=FurnitureCropProjection(corners:corners,handles:handles).spaced(in:CGRect(x:0,y:0,width:390,height:320))
         for (i,a) in projection.handles.enumerated() {

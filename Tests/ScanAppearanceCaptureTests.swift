@@ -150,4 +150,77 @@ final class ScanAppearanceCaptureTests:XCTestCase {
   XCTAssertNil(try SolidScanPhotoTextures.prepare(snapshot:hidden,frames:[detail]),"Foreground depth must still reject the wall behind it")
  }
 
+ func testKeyframeSamplerPoseDrivenRequiresDepthAndThinsAt120() throws {
+  var sampler=HomeKeyframeSampler()
+  XCTAssertFalse(sampler.shouldSample(timestamp:0,transform:identity,hasDepth:false))
+  XCTAssertTrue(sampler.shouldSample(timestamp:0,transform:identity,hasDepth:true))
+  sampler.append(id:UUID(),timestamp:0,transform:identity)
+  var moved=identity;moved[12]=0.2
+  XCTAssertFalse(sampler.shouldSample(timestamp:0.1,transform:moved,hasDepth:true))
+  XCTAssertTrue(sampler.shouldSample(timestamp:0.35,transform:moved,hasDepth:true))
+  XCTAssertFalse(sampler.shouldSample(timestamp:0.5,transform:identity,hasDepth:true))
+  XCTAssertTrue(sampler.shouldSample(timestamp:2.1,transform:identity,hasDepth:true))
+  var rotated=identity;let a=10.0 * Double.pi/180
+  rotated[0]=cos(a);rotated[2] = -sin(a);rotated[8]=sin(a);rotated[10]=cos(a)
+  XCTAssertTrue(sampler.shouldSample(timestamp:0.35,transform:rotated,hasDepth:true))
+  var evictedTotal=0
+  for i in 1...140 {
+   var t=identity;t[12]=Double(i)*0.15
+   evictedTotal += sampler.append(id:UUID(),timestamp:Double(i)*0.4,transform:t).count
+  }
+  XCTAssertEqual(sampler.entries.count,120)
+  XCTAssertEqual(evictedTotal,21)
+  XCTAssertEqual(sampler.entries.first?.timestamp,0)
+  XCTAssertEqual(try XCTUnwrap(sampler.entries.last?.timestamp),56,accuracy:0.001)
+  XCTAssertTrue(zip(sampler.entries,sampler.entries.dropFirst()).allSatisfy { $0.0.timestamp < $0.1.timestamp })
+ }
+
+ func testKeyframeRecorderStreamsCommitsVerifiesAndRejectsTampering() async throws {
+  func pixel(_ w:Int,_ h:Int,_ format:OSType)throws->CVPixelBuffer {
+   var value:CVPixelBuffer?;XCTAssertEqual(CVPixelBufferCreate(nil,w,h,format,nil,&value),kCVReturnSuccess);return try XCTUnwrap(value)
+  }
+  let rgb=try pixel(1920,1440,kCVPixelFormatType_32BGRA),depth=try pixel(256,192,kCVPixelFormatType_DepthFloat32),conf=try pixel(256,192,kCVPixelFormatType_OneComponent8)
+  CVPixelBufferLockBaseAddress(rgb,[]);memset(CVPixelBufferGetBaseAddress(rgb),140,CVPixelBufferGetBytesPerRow(rgb)*1440);CVPixelBufferUnlockBaseAddress(rgb,[])
+  CVPixelBufferLockBaseAddress(depth,[]);CVPixelBufferLockBaseAddress(conf,[])
+  for y in 0..<192 { for x in 0..<256 {
+   CVPixelBufferGetBaseAddress(depth)!.advanced(by:y*CVPixelBufferGetBytesPerRow(depth)+x*4).storeBytes(of:Float(1.8),as:Float.self)
+   CVPixelBufferGetBaseAddress(conf)!.advanced(by:y*CVPixelBufferGetBytesPerRow(conf)+x).storeBytes(of:UInt8(x<128 ? 2:1),as:UInt8.self)
+  } }
+  CVPixelBufferUnlockBaseAddress(depth,[]);CVPixelBufferUnlockBaseAddress(conf,[])
+  let root=FileManager.default.temporaryDirectory.resolvingSymlinksInPath().appendingPathComponent("KeyframeTest-"+UUID().uuidString)
+  let draftsDir=root.appendingPathComponent("drafts")
+  try FileManager.default.createDirectory(at:draftsDir,withIntermediateDirectories:true)
+  defer { try? FileManager.default.removeItem(at:root) }
+  let draftFiles=HomeStructureDraftFiles(root:draftsDir)
+  let draft=try draftFiles.append(data:Data("{\"walls\":[]}".utf8),to:nil,id:UUID(),sessionID:UUID(),name:"房间 1")
+  let room=try XCTUnwrap(draft.rooms.first)
+  var sampler=HomeKeyframeSampler();sampler.maximumFrames=3
+  let recorder=try HomeKeyframeRecorder(stagingRoot:root,sampler:sampler)
+  for i in 0..<4 {
+   var t=identity;t[12]=Double(i)*0.25
+   let input=ScanFrameInput(buffer:rgb,timestamp:Double(i)*0.5,transform:t,intrinsics:[960,0,0,0,960,0,960,720,1],rotation:90,temperature:5200,depth:depth,confidence:conf)
+   XCTAssertTrue(recorder.submit(input))
+   try await Task.sleep(nanoseconds:120_000_000)
+  }
+  let records=try await recorder.finish()
+  XCTAssertEqual(records.count,3,"Recorder should thin to maximumFrames and drop evicted temp files")
+  let keyframeFiles=HomeKeyframeFiles(capture:draftFiles)
+  let manifest=try keyframeFiles.commit(stagingDirectory:recorder.stagingDirectory,records:records,room:room,draft:draft)
+  XCTAssertEqual(manifest.frames.count,3)
+  XCTAssertEqual(manifest.frames[0].depthWidth,256)
+  XCTAssertEqual(manifest.frames[0].depthHeight,192)
+  let loaded=try keyframeFiles.load(draft:draft)
+  XCTAssertEqual(loaded.count,1)
+  XCTAssertEqual(loaded[0],manifest)
+  // Verify raw confidence preserves medium (1) and high (2) values separately
+  let confURL=keyframeFiles.roomDirectory(draftID:draft.id,roomID:room.id).appendingPathComponent(manifest.frames[0].confidenceFile)
+  let confBytes=try Data(contentsOf:confURL)
+  XCTAssertEqual(confBytes.count,256*192)
+  XCTAssertEqual(confBytes[0],2)
+  XCTAssertEqual(confBytes[200],1)
+  // Verify tampering fails integrity check
+  try Data([0,1,2]).write(to:confURL,options:.atomic)
+  XCTAssertThrowsError(try keyframeFiles.load(draft:draft))
+ }
+
 }

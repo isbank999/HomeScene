@@ -79,7 +79,9 @@ struct DebugHomeStructureGeometryProbe:View {
     @Published private(set) var checkpoint:HomeCaptureCheckpoint?
     @Published private(set) var checkpointHint:String?
     @Published private(set) var automaticPhotoCount=0
-    @Published private(set) var photoHint="扫描时会自动留下不同方向的照片。"
+    @Published private(set) var keyframeCount=0
+    @Published private(set) var startupHint="正在启动相机并建立空间追踪…"
+    @Published private(set) var photoHint="扫描时会自动留下不同方向的关键帧与深度。"
     @Published private(set) var photoCoverage=[HomeScanCoverageTile]()
     private var id=UUID(),coordinateID=UUID(),session=ARSession()
     private var rooms=[CapturedRoom]()
@@ -88,21 +90,31 @@ struct DebugHomeStructureGeometryProbe:View {
     private var deadline:Task<Void,Never>?
     private var attempt:UUID?
     private var trackingActive=false
+    private var livePreviewActive=false
+    private var captureViewMounted=false
+    private var roomCaptureRunning=false
     private var recoveryTask:Task<Void,Never>?
     private var mapJob:Task<Void,Never>?
     private var mapRetry:Task<Void,Never>?
     private var mapToken:UUID?
     private var photoSampling:Task<Void,Never>?
+    private var coverageSampling:Task<Void,Never>?
     private var automaticPhotos=HomeAutomaticPhotoBuffer()
+    private var keyframeRecorder:HomeKeyframeRecorder?
     private var holdsScreen=false,previousIdleTimer=false
     let files=HomeStructureDraftFiles(root:FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("HomeScene/CreationDrafts"))
     var busy:Bool { phase == .starting || phase == .processing }
     var canPreview:Bool { !rooms.isEmpty && draft?.id==id && draft?.coordinateSessionID==coordinateID }
+    var livePreviewSession:ARSession? {
+        if phase == .starting && livePreviewActive { return session }
+        if phase == .scanning && !roomCaptureRunning && livePreviewActive { return session }
+        return nil
+    }
     var recoverySession:ARSession? { phase == .recovering || (phase == .betweenRooms && captureView==nil && trackingActive) ? session:nil }
     var canRecover:Bool { !trackingActive && checkpoint != nil && (phase == .review || phase == .ended) }
     var checkpointFiles:HomeCaptureCheckpointFiles { .init(capture:files) }
     var sessionForPhotos:ARSession? { trackingActive && phase == .review && draft?.id==id ? session:nil }
-    deinit { job?.cancel();deadline?.cancel();recoveryTask?.cancel();mapJob?.cancel();mapRetry?.cancel();photoSampling?.cancel();session.pause() }
+    deinit { job?.cancel();deadline?.cancel();recoveryTask?.cancel();mapJob?.cancel();mapRetry?.cancel();photoSampling?.cancel();coverageSampling?.cancel();keyframeRecorder?.discard();session.pause() }
     func stopPhotoTracking() { trackingActive=false;mapRetry?.cancel();session.pause() }
     func readRecent() { do { recent=try files.recent() } catch { self.error=error.localizedDescription } }
     func start() {
@@ -114,30 +126,79 @@ struct DebugHomeStructureGeometryProbe:View {
                 error="请保持相机朝向刚扫过的门口，等待定位稳定后再继续。";return
             }
         }
-        holdScreen();phase = .starting;error=nil;modelURL=nil
+        holdScreen();phase = .starting;error=nil;modelURL=nil;startupHint="正在启动相机并建立空间追踪…"
+        let isFirstRoom=rooms.isEmpty
         job=Task { [weak self] in
             let allowed=await AVCaptureDevice.requestAccess(for:.video)
             guard let self,!Task.isCancelled,self.phase == .starting else { return }
-            guard allowed else { self.error="请在系统设置中允许相机访问。";self.phase = self.rooms.isEmpty ? .idle:.betweenRooms;self.releaseScreen();return }
+            guard allowed else { self.error="请在系统设置中允许相机访问。";self.phase = isFirstRoom ? .idle:.betweenRooms;self.releaseScreen();return }
             guard UIApplication.shared.applicationState != .background else { self.endSession();return }
-            let view:RoomCaptureView
-            if let previous=self.captureView { view=previous }
-            else {
-                view=RoomCaptureView(frame:.zero,arSession:self.session)
-                self.captureView=view
+            // ARKit-first startup: establish live camera frames and normal tracking
+            // with .sceneDepth before creating or running RoomCaptureView so the
+            // viewfinder never stalls on a black screen.
+            if isFirstRoom {
+                let configuration=ARWorldTrackingConfiguration()
+                if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) {
+                    configuration.frameSemantics.insert(.sceneDepth)
+                }
+                self.session.run(configuration)
+                self.livePreviewActive=true
+                let startedAt=ProcessInfo.processInfo.systemUptime
+                var sawFrame=false
+                while !Task.isCancelled,self.phase == .starting {
+                    if let frame=self.session.currentFrame {
+                        if !sawFrame {
+                            sawFrame=true
+                            self.startupHint="相机已有画面，正在建立空间追踪。请对准光线充足、有纹理的区域并缓慢移动。"
+                        }
+                        if case .normal=frame.camera.trackingState { break }
+                    }
+                    if ProcessInfo.processInfo.systemUptime-startedAt >= 20 {
+                        self.session.pause()
+                        self.livePreviewActive=false
+                        self.error = sawFrame
+                            ? "未取得可扫描的空间追踪。请对准光线充足、有纹理的区域，缓慢移动后重试。"
+                            : "相机没有返回画面。请结束占用相机的操作后重试。"
+                        self.phase = .idle
+                        self.releaseScreen()
+                        return
+                    }
+                    do { try await Task.sleep(nanoseconds:100_000_000) } catch { return }
+                }
+                guard !Task.isCancelled,self.phase == .starting else { return }
             }
             let attempt=UUID()
             self.attempt=attempt
             let current=HomeStructureCaptureDelegate(owner:self,attempt:attempt);self.delegate=current
+            let view:RoomCaptureView
+            let alreadyMounted:Bool
+            if let previous=self.captureView {
+                view=previous
+                alreadyMounted=self.captureViewMounted
+            } else {
+                view=RoomCaptureView(frame:.zero,arSession:self.session)
+                self.captureView=view
+                self.captureViewMounted=false
+                alreadyMounted=false
+            }
             // The live camera and coverage grid need the whole viewport. The
             // default floating miniature obscures furniture while walking.
             view.isModelEnabled=false
             view.captureSession.delegate=current
             self.trackingActive=true
+            self.roomCaptureRunning=false
             self.phase = .scanning
-            view.captureSession.run(configuration:RoomCaptureSession.Configuration())
-            self.startAutomaticPhotos(attempt:attempt)
+            if alreadyMounted {
+                self.runMountedRoomCapture(view)
+            }
         }
+    }
+    func runMountedRoomCapture(_ mountedView:RoomCaptureView) {
+        guard phase == .scanning,captureView === mountedView,!roomCaptureRunning,let attempt else { return }
+        captureViewMounted=true
+        roomCaptureRunning=true
+        mountedView.captureSession.run(configuration:RoomCaptureSession.Configuration())
+        startKeyframeSampling(attempt:attempt)
     }
     func startFreshAfterInterruption() {
         guard phase == .ended,rooms.isEmpty,draft==nil else { return }
@@ -145,7 +206,10 @@ struct DebugHomeStructureGeometryProbe:View {
     }
     func finishRoom() {
         guard phase == .scanning else { return }
-        phase = .processing;photoSampling?.cancel()
+        phase = .processing
+        photoSampling?.cancel();photoSampling=nil
+        coverageSampling?.cancel();coverageSampling=nil
+        roomCaptureRunning=false
         captureView?.captureSession.stop(pauseARSession:false)
         deadline=Task { [weak self] in
             do { try await Task.sleep(nanoseconds:60_000_000_000) } catch { return }
@@ -159,48 +223,98 @@ struct DebugHomeStructureGeometryProbe:View {
             if phase == .scanning { self.error=error?.localizedDescription ?? "扫描已中断，已保存的房间仍可查看。";endSession() };return
         }
         if let error { self.error=error.localizedDescription;endSession();return }
+        let recorder=self.keyframeRecorder;self.keyframeRecorder=nil
         job=Task { [weak self] in
             do {
                 let room=try await RoomBuilder(options:.beautifyObjects).capturedRoom(from:data)
-                guard let self,!Task.isCancelled,self.phase == .processing else { return }
-                guard !room.walls.isEmpty else { throw HomeStructureDraftFiles.Failure.invalid }
+                guard let self,!Task.isCancelled,self.phase == .processing else { recorder?.discard();return }
+                guard !room.walls.isEmpty else { recorder?.discard();throw HomeStructureDraftFiles.Failure.invalid }
                 let bytes=try JSONEncoder().encode(room)
                 self.draft=try self.files.append(data:bytes,to:self.draft,id:self.id,sessionID:self.coordinateID,name:"房间 \(self.rooms.count+1)")
                 if let draft=self.draft,let record=draft.rooms.last {
+                    let files=self.files
+                    if let recorder {
+                        do {
+                            let records=try await recorder.finish()
+                            if !records.isEmpty {
+                                _=try await Task.detached(priority:.utility) {
+                                    try HomeKeyframeFiles(capture:files).commit(stagingDirectory:recorder.stagingDirectory,records:records,room:record,draft:draft)
+                                }.value
+                            } else { recorder.discard() }
+                        } catch {
+                            recorder.discard()
+                            self.photoHint="户型已保存，深度关键帧保存未完成；可继续查看原资料。"
+                        }
+                    }
                     do {
-                        let frames=self.automaticPhotos.frames,files=self.files
+                        let frames=self.automaticPhotos.frames
                         try await Task.detached(priority:.utility) { try HomeAutomaticPhotoFiles(capture:files).save(frames,room:record,draft:draft) }.value
                     } catch { self.photoHint="户型已保存，自动照片保存未完成；可继续查看原资料。" }
                     guard !Task.isCancelled,self.phase == .processing else { return }
+                } else {
+                    recorder?.discard()
                 }
                 self.rooms.append(room);self.deadline?.cancel();self.phase = .betweenRooms;self.readRecent();self.scheduleCheckpoint()
             } catch {
+                recorder?.discard()
                 guard let self,!Task.isCancelled else { return }
                 self.error=error.localizedDescription;self.endSession()
             }
         }
     }
-    private func startAutomaticPhotos(attempt:UUID) {
-        photoSampling?.cancel();automaticPhotos=HomeAutomaticPhotoBuffer();automaticPhotoCount=0;photoCoverage=[]
+    private func startKeyframeSampling(attempt:UUID) {
+        photoSampling?.cancel();coverageSampling?.cancel()
+        keyframeRecorder?.discard()
+        automaticPhotos=HomeAutomaticPhotoBuffer();automaticPhotoCount=0;keyframeCount=0;photoCoverage=[]
         photoHint="慢慢走动，带过门窗、家具和墙画。"
+        let recorder=try? HomeKeyframeRecorder()
+        self.keyframeRecorder=recorder
         photoSampling=Task { [weak self] in
             while !Task.isCancelled {
                 guard let self,self.phase == .scanning,self.attempt==attempt else { return }
                 if let frame=self.session.currentFrame,case .normal=frame.camera.trackingState {
                     let t=frame.camera.transform,k=frame.camera.intrinsics
                     let transform=(0..<4).flatMap { c in (0..<4).map { Double(t[c][$0]) } }
-                    if self.automaticPhotos.shouldSample(timestamp:frame.timestamp,transform:transform) {
-                        let orientation=(UIApplication.shared.connectedScenes.first as? UIWindowScene)?.interfaceOrientation
-                        let rotation=orientation == .portrait ? 90:orientation == .portraitUpsideDown ? 270:orientation == .landscapeLeft ? 180:0
+                    let hasDepth = frame.sceneDepth?.depthMap != nil && frame.sceneDepth?.confidenceMap != nil
+                    let orientation=(UIApplication.shared.connectedScenes.first as? UIWindowScene)?.interfaceOrientation
+                    let rotation=orientation == .portrait ? 90:orientation == .portraitUpsideDown ? 270:orientation == .landscapeLeft ? 180:0
+                    let intrinsics=(0..<3).flatMap { c in (0..<3).map { Double(k[c][$0]) } }
+                    if let recorder,recorder.shouldSample(timestamp:frame.timestamp,transform:transform,hasDepth:hasDepth) {
                         let input=ScanFrameInput(buffer:frame.capturedImage,timestamp:frame.timestamp,transform:transform,
-                            intrinsics:(0..<3).flatMap { c in (0..<3).map { Double(k[c][$0]) } },rotation:rotation,
-                            temperature:frame.lightEstimate.map { Double($0.ambientColorTemperature) },depth:frame.sceneDepth?.depthMap,confidence:frame.sceneDepth?.confidenceMap)
+                            intrinsics:intrinsics,rotation:rotation,
+                            temperature:frame.lightEstimate.map { Double($0.ambientColorTemperature) },
+                            depth:frame.sceneDepth?.depthMap,confidence:frame.sceneDepth?.confidenceMap)
+                        recorder.submit(input) { [weak self] total,encodedFrame in
+                            Task { @MainActor [weak self] in
+                                guard let self,self.phase == .scanning,self.attempt==attempt else { return }
+                                self.keyframeCount=total
+                                if self.automaticPhotos.shouldSample(timestamp:encodedFrame.timestamp,transform:encodedFrame.cameraTransform) {
+                                    self.automaticPhotos.append(encodedFrame)
+                                    self.automaticPhotoCount=self.automaticPhotos.frames.count
+                                }
+                            }
+                        }
+                    } else if !hasDepth,self.automaticPhotos.shouldSample(timestamp:frame.timestamp,transform:transform) {
+                        let input=ScanFrameInput(buffer:frame.capturedImage,timestamp:frame.timestamp,transform:transform,
+                            intrinsics:intrinsics,rotation:rotation,
+                            temperature:frame.lightEstimate.map { Double($0.ambientColorTemperature) },
+                            depth:frame.sceneDepth?.depthMap,confidence:frame.sceneDepth?.confidenceMap)
                         let encoded=await Task.detached(priority:.utility) { ScanFrameEncoder.encode(input,textureDetail:true) }.value
                         guard !Task.isCancelled,self.phase == .scanning,self.attempt==attempt else { return }
                         if let encoded { self.automaticPhotos.append(encoded);self.automaticPhotoCount=self.automaticPhotos.frames.count }
                     }
+                }
+                do { try await Task.sleep(nanoseconds:100_000_000) } catch { return }
+            }
+        }
+        coverageSampling=Task { [weak self] in
+            while !Task.isCancelled {
+                guard let self,self.phase == .scanning,self.attempt==attempt else { return }
+                if let frame=self.session.currentFrame,case .normal=frame.camera.trackingState {
                     let viewport=self.captureView?.bounds.size ?? .zero
                     if viewport.width>0,viewport.height>0 {
+                        let t=frame.camera.transform,k=frame.camera.intrinsics
+                        let transform=(0..<4).flatMap { c in (0..<4).map { Double(t[c][$0]) } }
                         let orientation=(UIApplication.shared.connectedScenes.first as? UIWindowScene)?.interfaceOrientation ?? .portrait
                         let display=frame.displayTransform(for:orientation,viewportSize:viewport).inverted()
                         let photos=self.automaticPhotos.frames
@@ -214,7 +328,7 @@ struct DebugHomeStructureGeometryProbe:View {
                         self.photoCoverage=tiles
                     }
                 } else { self.photoCoverage=[] }
-                do { try await Task.sleep(nanoseconds:300_000_000) } catch { return }
+                do { try await Task.sleep(nanoseconds:600_000_000) } catch { return }
             }
         }
     }
@@ -338,7 +452,7 @@ struct DebugHomeStructureGeometryProbe:View {
                       map.anchors.contains(where:{ $0.identifier==point.anchorID && $0.name==point.anchorName }) else { throw HomeCaptureRecoveryFailure.map }
                 // RoomCaptureView owns its original session. Never reuse that view with a new map/session.
                 self.captureView?.captureSession.delegate=nil;self.captureView?.captureSession.stop(pauseARSession:true)
-                self.captureView=nil;self.delegate=nil;self.attempt=nil;self.session.pause()
+                self.captureView=nil;self.captureViewMounted=false;self.roomCaptureRunning=false;self.delegate=nil;self.attempt=nil;self.session.pause()
                 self.session=ARSession();let configuration=ARWorldTrackingConfiguration();configuration.initialWorldMap=map
                 if ARWorldTrackingConfiguration.supportsFrameSemantics(.sceneDepth) { configuration.frameSemantics.insert(.sceneDepth) }
                 self.session.run(configuration,options:[.resetTracking,.removeExistingAnchors]);self.phase = .recovering
@@ -365,8 +479,9 @@ struct DebugHomeStructureGeometryProbe:View {
     func endSession() {
         phase = .ended;job?.cancel();job=nil;deadline?.cancel();deadline=nil
         recoveryTask?.cancel();recoveryTask=nil;mapRetry?.cancel();mapRetry=nil;mapJob?.cancel();mapJob=nil;mapToken=nil
-        photoSampling?.cancel();photoSampling=nil
-        attempt=nil;trackingActive=false
+        photoSampling?.cancel();photoSampling=nil;coverageSampling?.cancel();coverageSampling=nil
+        keyframeRecorder?.discard();keyframeRecorder=nil
+        attempt=nil;trackingActive=false;livePreviewActive=false;captureViewMounted=false;roomCaptureRunning=false
         captureView?.captureSession.delegate=nil;captureView?.captureSession.stop(pauseARSession:true)
         session.pause();captureView=nil;delegate=nil;releaseScreen()
     }
@@ -426,8 +541,31 @@ private final class HomeStructureCaptureDelegate:NSObject,RoomCaptureSessionDele
 }
 private struct HomeStructureCamera:UIViewRepresentable {
     let view:RoomCaptureView
-    func makeUIView(context:Context)->RoomCaptureView { view }
-    func updateUIView(_ view:RoomCaptureView,context:Context) {}
+    let onMount:@MainActor () -> Void
+    func makeUIView(context:Context)->HomeStructureCameraHost { HomeStructureCameraHost(view:view,onMount:onMount) }
+    func updateUIView(_ uiView:HomeStructureCameraHost,context:Context) {}
+}
+private final class HomeStructureCameraHost:UIView {
+    private let captureView:RoomCaptureView
+    private var onMount:(@MainActor () -> Void)?
+    init(view:RoomCaptureView,onMount:@escaping @MainActor () -> Void) {
+        self.captureView=view;self.onMount=onMount
+        super.init(frame:.zero)
+        captureView.autoresizingMask=[.flexibleWidth,.flexibleHeight]
+        addSubview(captureView)
+    }
+    required init?(coder:NSCoder) { fatalError("Use init(view:onMount:)") }
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        captureView.frame=bounds
+        guard window != nil,!bounds.isEmpty,let onMount else { return }
+        self.onMount=nil
+        Task { @MainActor in onMount() }
+    }
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        setNeedsLayout()
+    }
 }
 private struct HomeScanPhotoCoverageGrid:View {
     let tiles:[HomeScanCoverageTile]
@@ -451,8 +589,15 @@ struct HomeStructureCaptureScreen:View {
         NavigationStack {
             VStack(spacing:18) {
                 if let view=capture.captureView,capture.phase == .scanning || capture.phase == .processing || capture.phase == .betweenRooms {
-                    HomeStructureCamera(view:view).frame(maxWidth:.infinity,maxHeight:.infinity)
+                    ZStack {
+                        HomeStructureCamera(view:view) { capture.runMountedRoomCapture(view) }
+                        if let live=capture.livePreviewSession {
+                            HomeLiveFrameView(session:live).allowsHitTesting(false)
+                        }
+                    }.frame(maxWidth:.infinity,maxHeight:.infinity)
                         .overlay { if capture.phase == .scanning { HomeScanPhotoCoverageGrid(tiles:capture.photoCoverage) } }
+                } else if let live=capture.livePreviewSession {
+                    HomeLiveFrameView(session:live).frame(maxWidth:.infinity,maxHeight:.infinity)
                 } else if let session=capture.recoverySession {
                     HomeLiveFrameView(session:session).frame(maxWidth:.infinity,maxHeight:.infinity)
                         .overlay(alignment:.topLeading) {
@@ -500,13 +645,16 @@ struct HomeStructureCaptureScreen:View {
             Text("回到上次扫过的房间，对准参考图里的位置，慢慢移动手机。定位成功后才会接着扫描，不会自动保存新房间。") .font(.callout).foregroundStyle(.secondary)
             Button("保留草稿，稍后再试") { capture.endSession() }
         }
-        else if capture.busy { ProgressView(capture.phase == .starting ? "正在准备相机…":"正在整理户型…") }
+        else if capture.busy { ProgressView(capture.phase == .starting ? capture.startupHint:"正在整理户型…") }
         else if capture.phase == .idle { Button("开始扫描",action:capture.start).buttonStyle(.borderedProminent).controlSize(.large) }
         else if capture.phase == .scanning {
             VStack(spacing:10) {
                 Text(capture.photoHint).font(.callout)
-                Label(capture.automaticPhotoCount>=24 ? "已选 24 个视角 · 持续更新":"已留存 \(capture.automaticPhotoCount) 个视角",systemImage:"camera.fill")
-                    .font(.caption).foregroundStyle(.secondary)
+                Label(capture.keyframeCount>0
+                      ? "已留存 \(capture.keyframeCount) 个深度关键帧"
+                      : (capture.automaticPhotoCount>=24 ? "已选 24 个视角 · 持续更新":"已留存 \(capture.automaticPhotoCount) 个视角"),
+                      systemImage:"camera.fill")
+                    .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
                 if !capture.photoCoverage.isEmpty {
                     HStack(spacing:16) {
                         Label("待确认",systemImage:"circle.fill").foregroundStyle(.orange)
