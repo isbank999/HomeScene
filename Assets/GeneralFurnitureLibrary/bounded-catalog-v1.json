@@ -1,0 +1,748 @@
+{
+  "standard-bed-paneled": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "bed"
+    ],
+    "defaultColoursAreObservedHomeColours": false,
+    "deviceLoadVerified": false,
+    "family": "paneled",
+    "finishBindings": {
+      "bedding": [
+        "HSPart_bedding_3"
+      ],
+      "frame": [
+        "HSPart_frame_0"
+      ],
+      "headboard": [
+        "HSPart_headboard_4",
+        "HSPart_headboard_0"
+      ],
+      "legs": [
+        "HSPart_legs_1"
+      ],
+      "mattress": [
+        "HSPart_mattress_2"
+      ],
+      "pillow": [
+        "HSPart_pillow_3"
+      ]
+    },
+    "finishSlots": {
+      "bedding": [
+        "fabric"
+      ],
+      "frame": [
+        "wood"
+      ],
+      "headboard": [
+        "wood"
+      ],
+      "legs": [
+        "metal"
+      ],
+      "mattress": [
+        "fabric"
+      ],
+      "pillow": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "28b5d437e28835aebe0ceb3161983cf29d15d7c13275d18c237ddba15a0d97e1",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "bedding": [
+        "Duvet",
+        "FoldedDuvetEdge"
+      ],
+      "frame": [
+        "FramePlatform"
+      ],
+      "headboard": [
+        "Headboard",
+        "RaisedWoodPanel",
+        "RaisedWoodPanel.001"
+      ],
+      "legs": [
+        "Foot",
+        "Foot.001",
+        "Foot.002",
+        "Foot.003"
+      ],
+      "mattress": [
+        "Mattress"
+      ],
+      "pillow": [
+        "PillowLeft",
+        "PillowRight"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "general-bed-v1-9b4801ffdac5",
+    "previousAssetSHA256": "9b4801ffdac5824afdeef00583ae811df3f6f3e041292bd59a66434fd61c7f26",
+    "provenance": "project-authored-generic-parameter-family",
+    "recipeDimensions": [
+      1.9600000381469727,
+      0.949999988079071,
+      2.1899999380111694
+    ],
+    "resourceBudgetVerified": true,
+    "revision": "authored-part-slots-v1-6b30ca345f62",
+    "sha256": "6b30ca345f6227edacf3634a026286af18fa693ae02dccc1945ccbd6f8b8fc46",
+    "sourceScope": null,
+    "triangleCount": 3124
+  },
+  "standard-bed-upholstered": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "bed"
+    ],
+    "defaultColoursAreObservedHomeColours": false,
+    "deviceLoadVerified": false,
+    "family": "upholstered",
+    "finishBindings": {
+      "bedding": [
+        "HSPart_bedding_3"
+      ],
+      "frame": [
+        "HSPart_frame_0"
+      ],
+      "headboard": [
+        "HSPart_headboard_4"
+      ],
+      "legs": [
+        "HSPart_legs_1"
+      ],
+      "mattress": [
+        "HSPart_mattress_2"
+      ],
+      "pillow": [
+        "HSPart_pillow_3"
+      ]
+    },
+    "finishSlots": {
+      "bedding": [
+        "fabric"
+      ],
+      "frame": [
+        "fabric"
+      ],
+      "headboard": [
+        "fabric"
+      ],
+      "legs": [
+        "metal"
+      ],
+      "mattress": [
+        "fabric"
+      ],
+      "pillow": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "553bef294cc8af31564d6549ded8266b9280f14232376bc94a530fd49000a1c6",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "bedding": [
+        "Duvet",
+        "FoldedDuvetEdge"
+      ],
+      "frame": [
+        "FramePlatform"
+      ],
+      "headboard": [
+        "Headboard",
+        "HeadboardSoftPanel",
+        "HeadboardSoftPanel.001"
+      ],
+      "legs": [
+        "Foot",
+        "Foot.001",
+        "Foot.002",
+        "Foot.003"
+      ],
+      "mattress": [
+        "Mattress"
+      ],
+      "pillow": [
+        "PillowLeft",
+        "PillowRight"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "general-bed-v1-3fae5db218b0",
+    "previousAssetSHA256": "3fae5db218b0b67198d0d1a057affe01ca6584d4b1607dddf8a7bc1bdebca6fb",
+    "provenance": "project-authored-generic-parameter-family",
+    "recipeDimensions": [
+      1.9600000381469727,
+      1.0499999523162842,
+      2.1899999380111694
+    ],
+    "resourceBudgetVerified": true,
+    "revision": "authored-part-slots-v1-ca4231c3fd82",
+    "sha256": "ca4231c3fd828e222a4aff93bcb971bc837976f3faa4425c30beb83daf357f03",
+    "sourceScope": null,
+    "triangleCount": 3124
+  },
+  "standard-cabinet-slender": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "storage"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "cabinet_front": [
+        "HSPart_cabinet_front_1"
+      ],
+      "frame": [
+        "HSPart_frame_0"
+      ],
+      "hardware": [
+        "HSPart_hardware_2"
+      ]
+    },
+    "finishSlots": {
+      "cabinet_front": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "frame": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "hardware": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "1f851e87a18db9fbf78352963b63bf95ce99a5ca80542504340443e9fee8ed5e",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "cabinet_front": [
+        "DoorLeft",
+        "DoorRight"
+      ],
+      "frame": [
+        "Carcass"
+      ],
+      "hardware": [
+        "HandleLeft",
+        "HandleRight"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-f2a402546cdf",
+    "previousAssetSHA256": "f2a402546cdf91dae3fb0cfa1fa90e1ea5572a681fece048c77e48de192004e7",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "48a2eff43d30ef6dc0352b81bd8eb67f40f54ba70b5a1a4c84a297226603af6c",
+    "recipeDimensions": [
+      0.9,
+      1.2,
+      0.4
+    ],
+    "revision": "authored-part-slots-v1-29323aec5201",
+    "sha256": "29323aec520190de646c8d9bb04e7501dcb450375d596230af47ad5c92633d34",
+    "triangleCount": 540
+  },
+  "standard-cabinet-soft": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "storage"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "cabinet_front": [
+        "HSPart_cabinet_front_1"
+      ],
+      "cabinet_top": [
+        "HSPart_cabinet_top_0"
+      ],
+      "frame": [
+        "HSPart_frame_0"
+      ],
+      "hardware": [
+        "HSPart_hardware_2"
+      ]
+    },
+    "finishSlots": {
+      "cabinet_front": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "cabinet_top": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "frame": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "hardware": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "04b80225ee6d18f62491447064b220cdf97af0e934f60cc01b8e0ec582ecc269",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "cabinet_front": [
+        "DoorLeft",
+        "DoorRight"
+      ],
+      "cabinet_top": [
+        "TopCap"
+      ],
+      "frame": [
+        "Carcass"
+      ],
+      "hardware": [
+        "HandleLeft",
+        "HandleRight"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-c61f2785e08a",
+    "previousAssetSHA256": "c61f2785e08a820655ec1f9f0737366a058f30031ab2b76f5333af654d23e7a4",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "567ae796a7c9f00f687185806434acd19876d3f0ffe923c175dd3afbea57d89d",
+    "recipeDimensions": [
+      0.9,
+      1.2,
+      0.4
+    ],
+    "revision": "authored-part-slots-v1-d01d65980887",
+    "sha256": "d01d65980887adcbce77e7e3118462595b4ecc6ffe12567e224f30f91fabfa71",
+    "triangleCount": 648
+  },
+  "standard-chair-slender": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "chair"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "backrest": [
+        "HSPart_backrest_0"
+      ],
+      "legs": [
+        "HSPart_legs_1"
+      ],
+      "seat": [
+        "HSPart_seat_2"
+      ]
+    },
+    "finishSlots": {
+      "backrest": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "legs": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "seat": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "dccf1a91b08cfce1a511f8f992410f6f2e4a7538908d2a4782c13788a8d0c16c",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "backrest": [
+        "Back"
+      ],
+      "legs": [
+        "LegBackLeft",
+        "LegBackRight",
+        "LegFrontLeft",
+        "LegFrontRight"
+      ],
+      "seat": [
+        "Seat"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-d09509ead628",
+    "previousAssetSHA256": "d09509ead628be6d87c99be493e44e3fd307ad7ab94e7f1c94ed5941fff001b8",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "8ec2c50b5e4141a99cbbe0d5f56f62736996f98d2a14ed6c15d673d8f928728f",
+    "recipeDimensions": [
+      0.48,
+      0.88,
+      0.52
+    ],
+    "revision": "authored-part-slots-v1-7ad52b43e68d",
+    "sha256": "7ad52b43e68d6622191816a8ce6091a57f6c1eab519eecbe97f5d9142eb4400e",
+    "triangleCount": 648
+  },
+  "standard-chair-soft": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "chair"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "backrest": [
+        "HSPart_backrest_0",
+        "HSPart_backrest_1"
+      ],
+      "legs": [
+        "HSPart_legs_2"
+      ],
+      "seat": [
+        "HSPart_seat_1"
+      ]
+    },
+    "finishSlots": {
+      "backrest": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "legs": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "seat": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "44695df82a497e1d3b59489e7792a85e9e62e9a746a1f7608b6cf618bd030eb0",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "backrest": [
+        "Back",
+        "BackCushionInset"
+      ],
+      "legs": [
+        "LegBackLeft",
+        "LegBackRight",
+        "LegFrontLeft",
+        "LegFrontRight"
+      ],
+      "seat": [
+        "Seat"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-771c25254439",
+    "previousAssetSHA256": "771c25254439b41c783df3eb4d4546f1e8b9446a398f9b08370e5fcf2e9d9da2",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "8b40d65364a5959b65d36728ef9aed075503b3ee9f45bf73cbea9d1260796fca",
+    "recipeDimensions": [
+      0.48,
+      0.88,
+      0.52
+    ],
+    "revision": "authored-part-slots-v1-a7c28d1531f2",
+    "sha256": "a7c28d1531f2f465217f1fad37ae7180cbea642f3a9038aca4d11f2dd68dbc36",
+    "triangleCount": 756
+  },
+  "standard-desk-slender": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "table"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "drawer_front": [
+        "HSPart_drawer_front_2"
+      ],
+      "frame": [
+        "HSPart_frame_0",
+        "HSPart_frame_1"
+      ],
+      "hardware": [
+        "HSPart_hardware_0"
+      ],
+      "legs": [
+        "HSPart_legs_0"
+      ],
+      "tabletop": [
+        "HSPart_tabletop_1"
+      ]
+    },
+    "finishSlots": {
+      "drawer_front": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "frame": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "hardware": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "legs": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "tabletop": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "ff0878a8c219aa53a5e9f135ff46d7892c6f082849a97bbc71d580265c989f93",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "drawer_front": [
+        "DrawerFront"
+      ],
+      "frame": [
+        "BackPanel",
+        "DrawerBox"
+      ],
+      "hardware": [
+        "DrawerHandle"
+      ],
+      "legs": [
+        "LegBackLeft",
+        "LegBackRight",
+        "LegFrontLeft",
+        "LegFrontRight"
+      ],
+      "tabletop": [
+        "Top"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-b26fc115d7a5",
+    "previousAssetSHA256": "b26fc115d7a52a6423cc3e92ffea706dee7d6d51f2b1c8acb6ea1e5e49bfc305",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "efc3d25524c8f8f8a4d385daaa0cc6856c782e5d69bb7205953d34ed8e37acdb",
+    "recipeDimensions": [
+      1.2,
+      0.75,
+      0.6
+    ],
+    "revision": "authored-part-slots-v1-7e9f29e777a8",
+    "sha256": "7e9f29e777a84812a456a963849bc2f9eef164a08e67f7ced82d0900b4371614",
+    "triangleCount": 972
+  },
+  "standard-desk-soft": {
+    "approvalScope": "general-library",
+    "automaticUseApproved": false,
+    "categories": [
+      "table"
+    ],
+    "deviceLoadVerified": false,
+    "finishBindings": {
+      "drawer_front": [
+        "HSPart_drawer_front_2"
+      ],
+      "frame": [
+        "HSPart_frame_0",
+        "HSPart_frame_1"
+      ],
+      "hardware": [
+        "HSPart_hardware_0"
+      ],
+      "legs": [
+        "HSPart_legs_0"
+      ],
+      "tabletop": [
+        "HSPart_tabletop_1"
+      ]
+    },
+    "finishSlots": {
+      "drawer_front": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "frame": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "hardware": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "legs": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ],
+      "tabletop": [
+        "fabric",
+        "leather",
+        "wood",
+        "plastic",
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "anchor": "source-floor",
+      "assetYawRadians": 0,
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "scale": "uniform"
+    },
+    "geometryFingerprint": "72222764a3c97e08736d1325bbfeaa80b79d7e24f07e78485fa4770d5df0b174",
+    "mobileBudgetVerified": false,
+    "partBindings": {
+      "drawer_front": [
+        "DrawerFront"
+      ],
+      "frame": [
+        "BackPanel",
+        "DrawerBox"
+      ],
+      "hardware": [
+        "DrawerHandle"
+      ],
+      "legs": [
+        "LegBackLeft",
+        "LegBackRight",
+        "LegFrontLeft",
+        "LegFrontRight"
+      ],
+      "tabletop": [
+        "Top"
+      ]
+    },
+    "partSlotsVersion": "authored-part-slots-v1",
+    "previousAssetRevision": "recipe-v1-dbc982a22b4b",
+    "previousAssetSHA256": "dbc982a22b4bfd384288592807a45a812e9c173f264f9666e96749f8a030c373",
+    "provenance": "project-authored-schematic-recipe",
+    "recipeDigest": "2e4ffd81985301a4c71f3df2a36529d76b8eaf49b66081a29c10d4f315ef4fd3",
+    "recipeDimensions": [
+      1.2,
+      0.75,
+      0.6
+    ],
+    "revision": "authored-part-slots-v1-2aa22c662074",
+    "sha256": "2aa22c6620746ef55d0f7b1f04b3a48a7f749b6b5abed0be99201b7e7287c42b",
+    "triangleCount": 972
+  }
+}

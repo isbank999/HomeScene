@@ -1,0 +1,299 @@
+{
+  "authored-leather-swivel-chair": {
+    "revision": "20261105-v1",
+    "sha256": "6a97849d59f06cea8b1a9d3688d76b6d0407d6fa128116f6b9d855886eb2b5b6",
+    "categories": [
+      "chair"
+    ],
+    "finishSlots": {
+      "seat": [
+        "leather"
+      ],
+      "shell": [
+        "wood"
+      ],
+      "base": [
+        "metal"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0
+    },
+    "provenance": "project-authored",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "finishBindings": {
+      "seat": [
+        "Leather rolled edges",
+        "Caramel leather \u2014 estimated from retained photos"
+      ],
+      "shell": [
+        "Curved walnut veneer \u2014 retained photo grain",
+        "Exposed laminated edge",
+        "Dark laminated layer"
+      ],
+      "base": [
+        "Brushed chrome five-star base"
+      ]
+    }
+  },
+  "approved-walnut-wardrobe": {
+    "revision": "20261105-v1",
+    "sha256": "8e4fba926c2e211aa9858e3ccfe43719c61f2be669d8a190d829809bd7848cf6",
+    "categories": [
+      "storage"
+    ],
+    "finishSlots": {
+      "wood": [
+        "wood"
+      ]
+    },
+    "finishBindings": {
+      "wood": [
+        "PhotoWalnut_Observed_BedroomWalnut",
+        "PhotoWalnut_wood_006"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0,
+      "preserveHorizontalAllocation": true
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5",
+    "sourceScope": {
+      "sourceObjectID": "86A4290E-D482-48E4-A50E-96A92DEA61F7",
+      "structureRevision": "b719b8a1e0b16f02152404d7e3eb814668dfd6009d4e61395da6882be6f1ba61"
+    }
+  },
+  "approved-upholstered-bed": {
+    "revision": "20261105-v1",
+    "sha256": "48a03cd6e7645665ee8214b5d065dc93cd5e96293d56b4f4a11944333cf33f7d",
+    "categories": [
+      "bed"
+    ],
+    "finishSlots": {
+      "headboard": [
+        "fabric"
+      ],
+      "bedding": [
+        "fabric"
+      ],
+      "frame": [
+        "wood"
+      ]
+    },
+    "finishBindings": {
+      "headboard": [
+        "Observed_BedroomHeadboard"
+      ],
+      "bedding": [
+        "Observed_BedroomLinen",
+        "bedBedding"
+      ],
+      "frame": [
+        "wood"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0,
+      "heightMode": "asset-proportions",
+      "assetExtentsZUp": [
+        1.8159181475639343,
+        2.173734426498413,
+        1.1094539940753236
+      ]
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5"
+  },
+  "approved-walnut-desk": {
+    "revision": "20261105-v1",
+    "sha256": "df97303ed4ec2af9c3c9dab3f8302e9794f98f1af510cae430e354b680c5baa8",
+    "categories": [
+      "table"
+    ],
+    "finishSlots": {
+      "wood": [
+        "wood"
+      ]
+    },
+    "finishBindings": {
+      "wood": [
+        "PhotoWalnut_wood_004"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5"
+  },
+  "approved-upper-cabinet": {
+    "revision": "20261105-v1",
+    "sha256": "44d8b59ea5cf45c4343ba631e5703c7d3549c90ef753d9593c9aba188197f299",
+    "categories": [
+      "storage"
+    ],
+    "finishSlots": {
+      "wood": [
+        "wood"
+      ]
+    },
+    "finishBindings": {
+      "wood": [
+        "PhotoWalnut_Observed_BedroomWalnut",
+        "PhotoWalnut_wood_003"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5"
+  },
+  "approved-bedside-cabinet": {
+    "revision": "20261105-v1",
+    "sha256": "d70e3984041b853babb3cdb85c01ac5e308cf9d3b7121d7850f0994fa4dc6013",
+    "categories": [
+      "storage"
+    ],
+    "finishSlots": {
+      "body": [
+        "wood"
+      ],
+      "wood": [
+        "wood"
+      ]
+    },
+    "finishBindings": {
+      "body": [
+        "body_003"
+      ],
+      "wood": [
+        "wood_001"
+      ]
+    },
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5"
+  },
+  "approved-bathroom-vanity": {
+    "revision": "20261106-v1",
+    "sha256": "4f414cdc8f9acfb715a96e80e12fdb7a7fa947e55617f86c764ae92197187cd8",
+    "categories": [
+      "storage"
+    ],
+    "finishSlots": {},
+    "finishBindings": {},
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0,
+      "heightMode": "source-placement",
+      "preserveSourcePlacement": true,
+      "assetBoundsZUp": [
+        [
+          -0.622710108757019,
+          -0.26962900161743164,
+          0.05491507053375244
+        ],
+        [
+          0.6227105855941772,
+          0.26962900161743164,
+          0.8166385293006897
+        ]
+      ]
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5",
+    "sourceScope": {
+      "sourceObjectID": "61C43DEE-AD81-4688-A5E2-8C212DD83863",
+      "structureRevision": "b719b8a1e0b16f02152404d7e3eb814668dfd6009d4e61395da6882be6f1ba61"
+    }
+  },
+  "approved-bathroom-basin": {
+    "revision": "20261106-v1",
+    "sha256": "4900d827b71bef5564217c9d41e3d26e0fb896fc737cfd3c311582148db7f485",
+    "categories": [
+      "sink"
+    ],
+    "finishSlots": {},
+    "finishBindings": {},
+    "fitPolicy": {
+      "scale": "uniform",
+      "anchor": "source-floor",
+      "bounds": "source-dimensions",
+      "orientation": "source-heading",
+      "assetYawRadians": 0,
+      "heightMode": "source-placement",
+      "preserveSourcePlacement": true,
+      "assetBoundsZUp": [
+        [
+          -0.22637099027633667,
+          -0.18736696243286133,
+          0.17072206735610962
+        ],
+        [
+          0.22637110948562622,
+          0.21056604385375977,
+          0.44422203302383423
+        ]
+      ]
+    },
+    "provenance": "project-authored-approved-room-extraction",
+    "approvalScope": "current-room-sample-only",
+    "mobileBudgetVerified": false,
+    "sourceBaselineID": "HS-APPROVED-ROOM-20261105-01",
+    "sourceBlendSHA256": "e090fbffbdd8e3cd7db6e4d490329eda30560446327155ed5da9d7f9ee8564f5",
+    "sourceScope": {
+      "sourceObjectID": "50AC0730-35F6-4B34-BF67-73C459572F14",
+      "structureRevision": "b719b8a1e0b16f02152404d7e3eb814668dfd6009d4e61395da6882be6f1ba61"
+    }
+  }
+}
