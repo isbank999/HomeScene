@@ -2,6 +2,18 @@ import XCTest
 import RealityKit
 
 final class WallVisibilityTests:XCTestCase {
+    @MainActor func testGeneratedWallGroupHidesCellsAndDecorButKeepsWardrobe()throws {
+        let c=catalog(),root=Entity(),front=c.objects[2],group=Entity()
+        let name="HSWall_"+UUID().uuidString.replacingOccurrences(of:"-",with:"")+"_"+front.id.uuidString.replacingOccurrences(of:"-",with:"")
+        group.name=name;root.addChild(group)
+        let cell=ModelEntity(mesh:.generateBox(size:0.2),materials:[SimpleMaterial()])
+        let art=ModelEntity(mesh:.generateBox(size:0.1),materials:[SimpleMaterial()]);group.addChild(cell);group.addChild(art)
+        let wardrobe=ModelEntity(mesh:.generateBox(size:0.3),materials:[SimpleMaterial()]);wardrobe.name="Wardrobe";root.addChild(wardrobe)
+        let renderer=SceneWallVisibilityRenderer();renderer.capture(root)
+        renderer.apply(catalog:c,camera:[0,3,5],cutaway:true,names:[front.id:name])
+        XCTAssertFalse(group.isEnabled);XCTAssertTrue(cell.isEnabled);XCTAssertTrue(art.isEnabled);XCTAssertTrue(wardrobe.isEnabled)
+        renderer.restore();XCTAssertTrue(group.isEnabled);XCTAssertTrue(wardrobe.isEnabled)
+    }
     private let digest=String(repeating:"a",count:64)
     private func catalog()->SceneObjectCatalog {
         func wall(_ x:Double,_ z:Double,_ side:Bool)->SceneObject {

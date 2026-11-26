@@ -103,6 +103,11 @@ struct RoomViewer: UIViewRepresentable {
     /// A screen can match its canvas without recoloring the saved model or lighting.
     var backgroundOverride:UIColor?=nil
     var miniatureStudio=false
+    var wallObjectNames:[UUID:String]?=nil
+    var refinedLamps:[HomeRefinedLamp]=[]
+    var editingRefinedLamps=false
+    var onPlaceRefinedLamp:((SIMD3<Float>,SIMD3<Float>)->Void)?=nil
+    var refinedLampGuide:HomeRefinedLampGuide?=nil
     func makeCoordinator() -> Coordinator { Coordinator() }
     func makeUIView(context: Context) -> ARView {
         let view = OrbitARView(frame: .zero, cameraMode: .nonAR, automaticallyConfigureSession: false)
@@ -110,7 +115,7 @@ struct RoomViewer: UIViewRepresentable {
         print("HomeScene renderer mounted")
         #endif
         view.environment.background = .color(backgroundOverride ?? presentationLighting.color)
-        view.environment.lighting.intensityExponent=miniatureStudio ? -0.3:presentationLighting.intensityExponent
+        view.environment.lighting.intensityExponent=miniatureStudio ? HomeMiniatureStudio.ambientExponent:presentationLighting.intensityExponent
         view.renderOptions = [.disableMotionBlur,.disableDepthOfField,.disableCameraGrain,.disableGroundingShadows,.disableHDR]
         if miniatureStudio { view.renderOptions.remove(.disableHDR) }
         #if targetEnvironment(macCatalyst)
@@ -140,9 +145,13 @@ struct RoomViewer: UIViewRepresentable {
         let solidRefinementChanged=c.isSolidScan && ((c.renderStyle == .original) != (renderStyle == .original))
         c.isSolidScan=captureRepresentation == .solidMesh
         c.miniatureStudio=miniatureStudio
+        c.wallObjectNames=wallObjectNames
+        c.refinedLamps=refinedLamps;c.editingRefinedLamps=editingRefinedLamps;c.onPlaceRefinedLamp=onPlaceRefinedLamp
+        c.refinedLampGuide=refinedLampGuide
         c.presentationLighting=presentationLighting
         view.environment.background = .color(backgroundOverride ?? presentationLighting.color)
-        view.environment.lighting.intensityExponent=miniatureStudio ? -0.3:presentationLighting.intensityExponent
+        view.environment.lighting.intensityExponent=miniatureStudio ? HomeMiniatureStudio.ambientExponent:presentationLighting.intensityExponent
+        if miniatureStudio,let anchor=c.anchor { HomeMiniatureStudio.install(to:anchor) }
         if exportPixelScale { view.contentScaleFactor=1 }
         c.onTap = onTap; c.onError = onError; c.onLoading = onLoading
         c.points = points; c.controls = controls; c.busy = busy
@@ -273,7 +282,7 @@ struct RoomViewer: UIViewRepresentable {
         #endif
         coordinator.attempt = UUID()
         coordinator.clearScanBoundary()
-        coordinator.lampRenderer.clear();coordinator.furnitureRenderer.clear();coordinator.compositionRenderers.forEach { $0.clear() }
+        coordinator.lampRenderer.clear();coordinator.refinedLampRenderer.clear();coordinator.furnitureRenderer.clear();coordinator.compositionRenderers.forEach { $0.clear() }
         coordinator.solidDisplay.clear();coordinator.compositionSolids.forEach { $0.0.clear() };coordinator.compositionSolids=[]
         coordinator.windows.clear();coordinator.compositionWindows.forEach { $0.0.clear() };coordinator.compositionWindows=[]
         coordinator.miniatureStage.clear();coordinator.compositionStages.values.forEach { $0.clear() }
@@ -290,8 +299,12 @@ struct RoomViewer: UIViewRepresentable {
         #endif
         (view as? OrbitARView)?.mouseOrbit = nil
         (view as? OrbitARView)?.onLayout=nil
-        coordinator.onLoading = nil; coordinator.onError = nil; coordinator.onTap = nil
+        coordinator.onLoading = nil; coordinator.onError = nil; coordinator.onTap = nil;coordinator.onPlaceRefinedLamp=nil
         view.scene.anchors.removeAll()
+        // A representable may reuse its coordinator when a covered preview
+        // returns. Detached anchors must never count as an already loaded view.
+        coordinator.wallVisibility.restore()
+        coordinator.room=nil;coordinator.anchor=nil;coordinator.camera=nil
     }
     @MainActor final class Coordinator: NSObject, UIGestureRecognizerDelegate {
         weak var view: ARView?
@@ -331,15 +344,23 @@ struct RoomViewer: UIViewRepresentable {
         let miniatureStage=MiniatureStageRenderer()
         var compositionStages:[UUID:MiniatureStageRenderer]=[:]
         let lampRenderer=FurnitureLampRenderer()
+        let refinedLampRenderer=HomeRefinedLampRenderer()
+        var refinedLamps:[HomeRefinedLamp]=[]
+        var editingRefinedLamps=false
+        var onPlaceRefinedLamp:((SIMD3<Float>,SIMD3<Float>)->Void)?
+        var refinedLampGuide:HomeRefinedLampGuide?
         var lampTargets:[FurnitureLampTarget]=[]
         var lampPolicy:FurnitureLampPolicy?
         var lampAuthorized=false
         var lampErrors:[ControlID:String]=[:]
         func refreshLampControls() {
-            if composition==nil,let room { lampRenderer.apply(targets:lampTargets,controls:controls,authorized:lampAuthorized,busy:busy,errors:lampErrors,policy:lampPolicy,furniture:furnitureRenderer,to:room) }
-            else { lampRenderer.clear() }
+            if composition==nil,let room {
+                lampRenderer.apply(targets:lampTargets,controls:controls,authorized:lampAuthorized,busy:busy,errors:lampErrors,policy:lampPolicy,furniture:furnitureRenderer,to:room)
+                refinedLampRenderer.apply(refinedLamps,controls:controls,authorized:lampAuthorized,busy:busy,errors:lampErrors,policy:lampPolicy,to:room,guide:editingRefinedLamps ? refinedLampGuide:nil)
+            } else { lampRenderer.clear();refinedLampRenderer.clear() }
         }
         let wallVisibility=SceneWallVisibilityRenderer()
+        var wallObjectNames:[UUID:String]?
         var cutawayWalls=false
         var compositionVisibility:[(SceneWallVisibilityRenderer,Entity,SceneObjectCatalog?)]=[]
         func refreshWallVisibility() {
@@ -347,7 +368,7 @@ struct RoomViewer: UIViewRepresentable {
             if composition == nil,let room {
                 let p=camera.position(relativeTo:room)
                 if isSolidScan { solidDisplay.apply(style:renderStyle,camera:[Double(p.x),Double(p.y),Double(p.z)],cutaway:cutawayWalls) }
-                wallVisibility.apply(catalog:isSolidScan ? nil:catalog,camera:[Double(p.x),Double(p.y),Double(p.z)],cutaway:cutawayWalls)
+                wallVisibility.apply(catalog:isSolidScan ? nil:catalog,camera:[Double(p.x),Double(p.y),Double(p.z)],cutaway:cutawayWalls,names:wallObjectNames)
                 windows.updateVisibility(camera:[Double(p.x),Double(p.y),Double(p.z)],cutaway:cutawayWalls)
                 doorways.refreshProxyVisibility()
             }
@@ -468,7 +489,7 @@ struct RoomViewer: UIViewRepresentable {
         func load(_ url: URL?) {
             clearScanBoundary()
             wallVisibility.restore();compositionVisibility.forEach { $0.0.restore() };compositionVisibility=[]
-            lampRenderer.clear();furnitureRenderer.clear();compositionRenderers.forEach { $0.clear() };compositionRenderers=[]
+            lampRenderer.clear();refinedLampRenderer.clear();furnitureRenderer.clear();compositionRenderers.forEach { $0.clear() };compositionRenderers=[]
             solidDisplay.clear();compositionSolids.forEach { $0.0.clear() };compositionSolids=[]
             windows.clear();compositionWindows.forEach { $0.0.clear() };compositionWindows=[]
             miniatureStage.clear();compositionStages.values.forEach { $0.clear() };compositionStages=[:]
@@ -491,7 +512,13 @@ struct RoomViewer: UIViewRepresentable {
             RoomModelCache.shared.load(url,refineSolid:isSolidScan && renderStyle != .original) { [weak self] result in
                 guard let self, self.attempt == ticket, let root = self.anchor else { return }
                 switch result {
-                case .success(let room):
+                case .success(let loaded):
+                    if self.miniatureStudio { HomeMiniatureStudio.removeAuthoredLights(from:loaded) }
+                    // Blender may put its export axis transform on the asset root.
+                    // Candidate wall metadata uses the source Y-up world frame.
+                    let room:Entity
+                    if self.wallObjectNames != nil { room=Entity();room.addChild(loaded) }
+                    else { room=loaded }
                     if self.isSolidScan { self.solidDisplay.capture(room) }
                     root.addChild(room); self.room = room; self.materials.capture(room);self.doorways.capture(room);self.furnitureRenderer.capture(room);self.wallVisibility.capture(room);self.windows.capture(room,catalog:self.isSolidScan ? nil:self.catalog)
                     self.miniatureStage.capture(room,catalog:self.isSolidScan ? nil:self.catalog)
@@ -737,6 +764,23 @@ struct RoomViewer: UIViewRepresentable {
         @objc func tap(_ recognizer: UITapGestureRecognizer) {
             guard let view,(view as? OrbitARView)?.mouseWasDragged != true else { return }
             let point=recognizer.location(in:view)
+            if editingRefinedLamps {
+                if !isLoading,let ray=view.ray(through:point) { onPlaceRefinedLamp?(ray.origin,ray.direction) };return
+            }
+            if !refinedLamps.isEmpty {
+                guard !isLoading,let room else { return }
+                do {
+                    let target=try refinedLampRenderer.tapped(at:[Double(point.x),Double(point.y)],root:room,project:{ position in
+                        guard let p=view.project(position),view.bounds.insetBy(dx:-24,dy:-24).contains(p) else { return nil }
+                        return [Double(p.x),Double(p.y)]
+                    },ray:{ position in
+                        guard let r=view.ray(through:CGPoint(x:position.x,y:position.y)) else { return nil }
+                        return .init(origin:SIMD3<Double>(r.origin),direction:SIMD3<Double>(r.direction))
+                    })
+                    if let target { onTap?(target.control) }
+                } catch { onError?(error.localizedDescription) }
+                return
+            }
             let entity=view.entity(at:point)
             guard !lampTargets.isEmpty else { if let entity,let key=keys[entity.name] { onTap?(key) };return }
             guard !isLoading,composition==nil,let room,let raw=view.ray(through:point) else { return }

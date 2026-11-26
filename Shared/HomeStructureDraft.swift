@@ -171,7 +171,7 @@ struct HomeCreationResume:Equatable,Identifiable {
             if ready,let run=try HomeDesignRunFiles(capture:files,draft:draft).load()?.0 {
                 let snapshot=try HomeDesignSubmission.make(files:files,draft:draft,layout:layout)
                 if run.workflow.inputs==snapshot.inputs {
-                    let current=run.estimate.generationMode==HomeMiniaturePreviewContract.mode && run.estimate.sceneReferenceVersion==HomeMiniaturePreviewContract.referenceVersion
+                    let current=HomeRoomAppearanceContract.supports(run.estimate) || (run.estimate.generationMode==HomeMiniaturePreviewContract.mode && run.estimate.sceneReferenceVersion==HomeMiniaturePreviewContract.referenceVersion)
                     status=current ? run.status:"archived"
                 }
             }

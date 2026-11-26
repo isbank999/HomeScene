@@ -23,6 +23,10 @@ struct HomeShellView:View {
     @State private var reload=UUID()
     @State private var framedKey=""
     @State private var creation:HomeCreationResume?
+    @State private var refined:HomeRefinedModelFiles.Loaded?
+    @State private var refinedError:String?
+    private var usesRefined:Bool { scope == .current && refined?.state.active==true }
+    private var refinedLamps:[HomeRefinedLamp] { usesRefined ? (refined?.state.lamps.filter{$0.contextID==home.bindingContextID} ?? []):[] }
     private var creationFiles:HomeStructureDraftFiles { .init(root:FileManager.default.urls(for:.applicationSupportDirectory,in:.userDomainMask)[0].appendingPathComponent("HomeScene/CreationDrafts")) }
     @AppStorage("HomeScene.NewHomeIntroductionShown") private var introduced=false
     init(featureAccess:any FeatureAccessProviding=AllowAllFeatureAccess()) {
@@ -33,14 +37,15 @@ struct HomeShellView:View {
         if case .room(let id)=scope { return inventory?.rooms.first { $0.record.id==id } };return nil
     }
     private var document:SceneDocument { room?.document ?? scene.document }
-    private var modelURL:URL? { room?.modelURL ?? scene.modelURL }
+    private var modelURL:URL? { usesRefined ? refined?.url:room?.modelURL ?? scene.modelURL }
     private var name:String {
+        if usesRefined { return refined?.state.candidate.title ?? "精修小屋" }
         if scope == .wholeHome { return "全屋" }
         return room?.record.name ?? project.document.rooms.first(where:{ $0.sceneID==scene.document.id })?.name ?? scene.document.origin?.name ?? "当前房间"
     }
-    private var points:[BindingPoint] { inventory?.points(scope:scope,current:scene.document,contextID:home.bindingContextID) ?? scene.document.resolvedPoints(contextID:home.bindingContextID) }
+    private var points:[BindingPoint] { usesRefined ? []:inventory?.points(scope:scope,current:scene.document,contextID:home.bindingContextID) ?? scene.document.resolvedPoints(contextID:home.bindingContextID) }
     private var controls:[DeviceControl] {
-        HomeShellDevices.controls(home.controls,bound:modelURL==nil && sources==nil ? nil:points.map(\.control),policy:.homeKit)
+        HomeShellDevices.controls(home.controls,bound:usesRefined || (modelURL==nil && sources==nil) ? nil:points.map(\.control),policy:.homeKit)
     }
     private var sources:[RoomCompositionSource]? {
         guard scope == .wholeHome,let inventory,inventory.canShowWholeHome,let layout=inventory.layout else { return nil }
@@ -55,26 +60,28 @@ struct HomeShellView:View {
                 ScrollView {
                     VStack(alignment:.leading,spacing:24) {
                         header
-                        if let creation { creationCard(creation) }
+                        if refined != nil { refinedCard }
+                        else if let creation { creationCard(creation) }
                         if modelURL != nil || sources != nil {
                             stage.frame(height:max(310,min(geometry.size.height*0.58,600)))
                             deviceSection
                         } else { emptyHome.frame(minHeight:max(360,geometry.size.height*0.66));deviceSection }
                         if let message=scene.error ?? project.error ?? inventoryError { notice(message) }
                         if let creationError { notice(creationError) }
+                        if let refinedError { notice(refinedError) }
                     }.padding(.horizontal,20).padding(.top,12).padding(.bottom,30)
                 }.background(HomeShellStyle.canvas.ignoresSafeArea())
             }
             .toolbar(.hidden,for:.navigationBar)
             .tint(HomeShellStyle.accent)
-            .task(id:contextKey) { await readInventory();await readCreation() }
+            .task(id:contextKey) { await readInventory();await readCreation();await readRefined() }
             .task {
                 #if DEBUG
                 if CommandLine.arguments.contains("--simple-home-capture") { return }
                 #endif
                 if !introduced,route==nil,scene.pendingImport==nil,project.pendingProjectImport==nil { introduced=true;route = .guide }
             }
-            .onChange(of:phase) { _,value in if value == .active { home.refresh();if route==nil { Task { await readCreation() } } } }
+            .onChange(of:phase) { _,value in if value == .active { home.refresh();if route==nil { Task { await readCreation();await readRefined() } } } }
             .onChange(of:scope) { _,_ in loading=true;loadError=nil;framedKey="" }
             .sheet(item:$route,onDismiss:runDeferred) { destination in sheet(destination) }
             .sheet(item:$scene.pendingImport,onDismiss:{ scene.discardImport() }) { SceneImportView(scene:scene,home:home,prepared:$0) }
@@ -131,6 +138,31 @@ struct HomeShellView:View {
             }.padding(18).frame(maxWidth:.infinity,alignment:.leading).background(.white,in:RoundedRectangle(cornerRadius:22))
         }.buttonStyle(.plain)
     }
+    private var refinedCard:some View {
+        Button { route = .refined } label:{
+            HStack(spacing:14) {
+                Image(systemName:"house.fill").font(.title2).foregroundStyle(HomeShellStyle.accent)
+                VStack(alignment:.leading,spacing:5) {
+                    Text("精修小屋").font(.headline).foregroundStyle(.primary)
+                    Text(refined?.state.active==true ? "正在使用 · 查看或恢复原小屋":"模型已准备好 · 旋转查看并采用").font(.subheadline).foregroundStyle(.secondary)
+                }
+                Spacer();Image(systemName:"chevron.right").foregroundStyle(.secondary)
+            }.padding(18).background(.white,in:RoundedRectangle(cornerRadius:22))
+        }.buttonStyle(.plain)
+    }
+    private func readRefined()async {
+        let files=HomeRefinedModelFiles.application,id=scene.modelURL == nil ? nil:scene.document.id
+        do {
+            let value=try await Task.detached(priority:.utility) { try files.load(sourceSceneID:id) }.value
+            guard !Task.isCancelled,id==(scene.modelURL == nil ? nil:scene.document.id) else { return }
+            let changed=refined?.state.active != value?.state.active || refined?.state.candidate.id != value?.state.candidate.id
+            refined=value;refinedError=nil
+            if changed { framedKey="";camera.retainedPose=nil;loading=true;loadError=nil }
+        } catch { refined=nil;refinedError=error.localizedDescription }
+        #if DEBUG
+        if CommandLine.arguments.contains("--show-refined-model"),refined != nil,route==nil { route = .refined }
+        #endif
+    }
     private func readCreation()async {
         let files=creationFiles
         do {
@@ -145,14 +177,18 @@ struct HomeShellView:View {
         ZStack(alignment:.bottom) {
             if route == nil {
                 RoomViewer(modelURL:scope == .wholeHome ? nil:modelURL,points:points,controls:home.controls,busy:home.busy,
-                    onTap:{ route = .device($0) },onError:{ loadError=$0 },catalog:scope == .wholeHome ? nil:document.catalog,
-                    appearance:document.appearance,cameraControls:camera,onLoading:{ busy,error in
+                    onTap:{ id in
+                        loadError=nil
+                        if usesRefined,let lamp=refinedLamps.first(where:{$0.control==id}) { home.toggleLamp(lamp.target) }
+                        else { route = .device(id) }
+                    },onError:{ loadError=$0 },catalog:usesRefined ? refined?.state.candidate.catalog:scope == .wholeHome ? nil:document.catalog,
+                    appearance:usesRefined ? nil:document.appearance,cameraControls:camera,onLoading:{ busy,error in
                         loading=busy;loadError=error
                         if !busy,error==nil,framedKey != "\(scope)-\(contextKey)" {
                             camera.send(.frame(nil,.oblique));framedKey="\(scope)-\(contextKey)"
                         }
-                    },composition:sources,furniture:scope == .wholeHome ? []:SceneRealityPresentation.furniture(project.furnitureItems(for:document),preserveSolidScan:document.captureRepresentation == .solidMesh),renderStyle:.original,cutawayWalls:true,
-                    initialCameraPose:camera.retainedPose,lampTargets:scope == .wholeHome ? []:project.lampTargets(for:document,contextID:home.bindingContextID),lampPolicy:.homeKit,lampAuthorized:home.authorized,lampErrors:home.controlErrors,captureRepresentation:document.captureRepresentation,backgroundOverride:UIColor(HomeShellStyle.stage))
+                    },composition:sources,furniture:usesRefined || scope == .wholeHome ? []:SceneRealityPresentation.furniture(project.furnitureItems(for:document),preserveSolidScan:document.captureRepresentation == .solidMesh),renderStyle:.original,cutawayWalls:true,
+                    initialCameraPose:camera.retainedPose,lampTargets:usesRefined || scope == .wholeHome ? []:project.lampTargets(for:document,contextID:home.bindingContextID),lampPolicy:.homeKit,lampAuthorized:home.authorized,lampErrors:home.controlErrors,captureRepresentation:usesRefined ? nil:document.captureRepresentation,backgroundOverride:UIColor(HomeShellStyle.stage),miniatureStudio:usesRefined,wallObjectNames:usesRefined ? refined?.state.candidate.wallNames:nil,refinedLamps:refinedLamps)
             } else { Color.clear }
             if loading,route==nil { ProgressView("正在打开小屋…").padding(16).background(.regularMaterial,in:RoundedRectangle(cornerRadius:18)).frame(maxHeight:.infinity) }
             HStack {
@@ -176,7 +212,7 @@ struct HomeShellView:View {
     }
     private var deviceSection:some View {
         VStack(alignment:.leading,spacing:14) {
-            HStack { Text(modelURL==nil ? "家庭设备":"房间设备").font(.title2.bold());Spacer();Button("全部设备") { route = .devices }.font(.callout) }
+            HStack { Text(modelURL==nil || usesRefined ? "家庭设备":"房间设备").font(.title2.bold());Spacer();Button("全部设备") { route = .devices }.font(.callout) }
             if controls.isEmpty {
                 Text(home.authorized ? "还没有对应到这里的设备，可从全部设备中查看。":"允许家庭访问后，就能在这里控制设备。")
                     .font(.callout).foregroundStyle(.secondary).padding(.vertical,12)
@@ -200,7 +236,7 @@ struct HomeShellView:View {
         case .device(let id):HomeShellDeviceSheet(home:home,id:id)
         case .devices:HomeShellDeviceList(home:home,onSelect:{ id in presentAfterDismiss { route = .device(id) } })
         case .guide:HomeShellGuide(onCreate:{ presentAfterDismiss { route = .create } })
-        case .create:HomeLocalCreationScreen(onImport:{ presentAfterDismiss { importing=true } })
+        case .create:HomeLocalCreationScreen(onImport:{ presentAfterDismiss { importing=true } },onModelAdopted:adoptedGeneratedModel)
         case .existing:ContentView(featureAccess:project.featureAccess).environmentObject(home).environmentObject(scene)
                 .safeAreaInset(edge:.top) { HStack { Text("现有资料").font(.headline);Spacer();Button("返回小屋") { route=nil } }.padding().background(.bar) }
                 .onDisappear { project.reloadSavedDocument();reload=UUID() }
@@ -208,21 +244,24 @@ struct HomeShellView:View {
         case .exportScene:ScenePackageExportView(scene:scene)
         case .exportProject:ScenePackageExportView(scene:scene,project:project)
         case .settings:settings
+        case .refined:HomeRefinedModelView(files:.application,sourceSceneID:scene.modelURL == nil ? nil:scene.document.id,onSelection:{ reload=UUID() })
         case .generator(let initial):HomeGeneratorConnectionView(initial:initial)
         case .resume(let value):
             if let layout=value.layout {
-                if value.readyForDesign { HomeDesignPreviewScreen(files:creationFiles,draft:value.draft,layout:layout) }
-                else { HomeRoomPhotosScreen(files:creationFiles,draft:value.draft,layout:layout) }
-            } else { HomeFloorReviewScreen(files:creationFiles,draft:value.draft) }
+                if value.readyForDesign { HomeDesignPreviewScreen(files:creationFiles,draft:value.draft,layout:layout,onModelAdopted:adoptedGeneratedModel) }
+                else { HomeRoomPhotosScreen(files:creationFiles,draft:value.draft,layout:layout,onModelAdopted:adoptedGeneratedModel) }
+            } else { HomeFloorReviewScreen(files:creationFiles,draft:value.draft,onModelAdopted:adoptedGeneratedModel) }
         }
     }
+    private func adoptedGeneratedModel() { route=nil;reload=UUID() }
     private var settings:some View {
         NavigationStack {
             List {
                 Section("小屋资料") {
+                    if refined != nil { Button("精修小屋",systemImage:"house.fill") { presentAfterDismiss { route = .refined } } }
                     Button("导入小屋文件",systemImage:"square.and.arrow.down") { presentAfterDismiss { importing=true } }
                     Button("二维码接收",systemImage:"qrcode") { presentAfterDismiss { route = .receive } }
-                    if scene.modelURL != nil { Button("分享当前房间",systemImage:"square.and.arrow.up") { presentAfterDismiss { route = .exportScene } } }
+                    if scene.modelURL != nil,!usesRefined { Button("分享当前房间",systemImage:"square.and.arrow.up") { presentAfterDismiss { route = .exportScene } } }
                     if !project.document.rooms.isEmpty { Button("分享全屋项目",systemImage:"house") { presentAfterDismiss { route = .exportProject } } }
                     Text("已保存 \(project.document.rooms.count) 个房间。原扫描、照片与绑定继续保留。").font(.caption).foregroundStyle(.secondary)
                 }
@@ -235,7 +274,7 @@ struct HomeShellView:View {
     }
     private func presentAfterDismiss(_ action:@escaping()->Void) { if route != nil { deferred=action;route=nil } else { action() } }
     private func runDeferred() {
-        Task { await readCreation() }
+        Task { await readCreation();await readRefined() }
         if let file=incoming { incoming=nil;deferred=nil;Task { await prepareImport([file]) } }
         else if let file=received { received=nil;Task { await prepareImport([file]);try? FileManager.default.removeItem(at:file) } }
         else { let action=deferred;deferred=nil;action?() }
@@ -278,9 +317,9 @@ struct HomeShellView:View {
 }
 
 enum HomeShellRoute:Identifiable,Equatable {
-    case device(ControlID),devices,settings,create,receive,exportScene,exportProject,guide,existing,generator(HomeGeneratorConnection?),resume(HomeCreationResume)
+    case device(ControlID),devices,settings,create,receive,exportScene,exportProject,guide,existing,refined,generator(HomeGeneratorConnection?),resume(HomeCreationResume)
     var isCreationResume:Bool { if case .resume=self { return true };return false }
-    var id:String { switch self { case .device(let id):return "device/"+id.id;case .devices:return "devices";case .settings:return "settings";case .create:return "create";case .receive:return "receive";case .exportScene:return "exportScene";case .exportProject:return "exportProject";case .guide:return "guide";case .existing:return "existing";case .generator:return "generator";case .resume(let value):return "resume/"+value.id.uuidString } }
+    var id:String { switch self { case .device(let id):return "device/"+id.id;case .devices:return "devices";case .settings:return "settings";case .create:return "create";case .receive:return "receive";case .exportScene:return "exportScene";case .exportProject:return "exportProject";case .guide:return "guide";case .existing:return "existing";case .refined:return "refined";case .generator:return "generator";case .resume(let value):return "resume/"+value.id.uuidString } }
 }
 enum HomeShellStyle {
     static let canvas=Color(red:0.975,green:0.969,blue:0.950)

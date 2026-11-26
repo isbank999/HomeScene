@@ -3,6 +3,48 @@ import ImageIO
 import UniformTypeIdentifiers
 
 final class HomeDesignServiceTests:XCTestCase {
+    func testRetainedCompleteRoomPreviewIsAcceptedWithSourceBoundMaterialsWithoutAdopting()throws {
+        let workspace=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let folder=workspace.appendingPathComponent("work/universal-room-20261104/authorized-real-pilot-v3")
+        guard FileManager.default.fileExists(atPath:folder.appendingPathComponent("service-design.json").path) else { throw XCTSkip("Private complete room preview is unavailable") }
+        struct Submission:Decodable { let inputs:HomeDesignInputs;let layoutData:Data;let photosData:Data;let request:HomeDesignRequest }
+        let submission=try JSONDecoder().decode(Submission.self,from:Data(contentsOf:folder.appendingPathComponent("submission.json")))
+        let root=HomeFloorTestFixture.root();defer { try? FileManager.default.removeItem(at:root) }
+        try FileManager.default.copyItem(at:workspace.appendingPathComponent("work/unified-wall-height-20261104/phone-after-model/HomeScene/CreationDrafts"),to:root)
+        let files=HomeStructureDraftFiles(root:root),draft=try files.load(submission.inputs.projectID)
+        let layout=try JSONDecoder().decode(HomeFloorPlan.self,from:submission.layoutData),photos=try JSONDecoder().decode([HomeDesignPhotoDescriptor].self,from:submission.photosData)
+        let snapshot=HomeDesignSubmission(inputs:submission.inputs,layout:layout,layoutData:submission.layoutData,photosData:submission.photosData,photos:photos,paths:[:])
+        let quote=try JSONDecoder().decode(HomeDesignEstimate.self,from:Data(contentsOf:folder.appendingPathComponent("quote.json")))
+        let image=try Data(contentsOf:folder.appendingPathComponent("service-preview.png")),design=try Data(contentsOf:folder.appendingPathComponent("service-design.json"))
+        let storage=HomeDesignRunFiles(capture:files,draft:draft)
+        func store(_ data:Data)throws { try storage.storeArtifacts(image:image,design:data,result:.init(id:UUID(),imageDigest:HomeStructureDraft.digest(image),designDigest:HomeStructureDraft.digest(data),inputDigest:snapshot.inputs.digest,provider:"openai"),snapshot:snapshot,request:submission.request,estimate:quote) }
+        try store(design);XCTAssertEqual(photos.count,24);XCTAssertEqual(snapshot.objectCount,10)
+        XCTAssertEqual(HomeDesignRunFiles.unplacedArtworkCount(in:design),0);XCTAssertEqual(HomeDesignRunFiles.simplifiedObjectCount(in:design),2)
+        let raw=try XCTUnwrap(JSONSerialization.jsonObject(with:design) as? [String:Any]),audit=try XCTUnwrap(raw["renderAudit"] as? [String:Any])
+        let assets=try XCTUnwrap(audit["photoMaterials"] as? [[String:Any]]);XCTAssertEqual(assets.count,3)
+        for key in ["sourceDigest","roomID","photoID","appearanceColor"] {
+            var bad=raw,changedAudit=audit,changed=assets,receipt=try XCTUnwrap(assets[0]["receipt"] as? [String:Any])
+            receipt[key]="changed";changed[0]["receipt"]=receipt;changedAudit["photoMaterials"]=changed;bad["renderAudit"]=changedAudit
+            XCTAssertThrowsError(try store(JSONSerialization.data(withJSONObject:bad)))
+        }
+        var bad=raw,changedAudit=audit;changedAudit["wallFinishes"]=[];bad["renderAudit"]=changedAudit
+        XCTAssertThrowsError(try store(JSONSerialization.data(withJSONObject:bad)))
+    }
+    func testSavedAnalysisResumeHintIsOptionalAndPersistsWithOriginalRequest()throws {
+        let root=HomeFloorTestFixture.root();defer { try? FileManager.default.removeItem(at:root) }
+        let (_,_,_,snapshot)=try prepared(root)
+        var workflow=try HomeDesignWorkflow(inputs:snapshot.inputs);let request=try workflow.beginPreview()
+        var run=HomeDesignRun(workflow:workflow,request:request,estimate:estimate(snapshot),servicePin:String(repeating:"a",count:64))
+        run.status="failed";run.canResumeLocalRender=true
+        let restored=try JSONDecoder().decode(HomeDesignRun.self,from:JSONEncoder().encode(run))
+        XCTAssertEqual(restored.canResumeLocalRender,true);XCTAssertEqual(restored.request.id,request.id)
+        var legacy=try XCTUnwrap(JSONSerialization.jsonObject(with:JSONEncoder().encode(run)) as? [String:Any]);legacy.removeValue(forKey:"canResumeLocalRender")
+        XCTAssertNil(try JSONDecoder().decode(HomeDesignRun.self,from:JSONSerialization.data(withJSONObject:legacy)).canResumeLocalRender)
+        var body:[String:Any] = ["id":request.id.uuidString,"inputDigest":snapshot.inputs.digest,"status":"failed","stage":"","completed":1,"total":1]
+        XCTAssertNil(try JSONDecoder().decode(HomeDesignServiceStatus.self,from:JSONSerialization.data(withJSONObject:body)).canResumeLocalRender)
+        body["canResumeLocalRender"]=true
+        XCTAssertEqual(try JSONDecoder().decode(HomeDesignServiceStatus.self,from:JSONSerialization.data(withJSONObject:body)).canResumeLocalRender,true)
+    }
     func testMiniatureQuoteBindsOneSceneRequestAndItsOwnPurpose()throws {
         let root=HomeFloorTestFixture.root();defer { try? FileManager.default.removeItem(at:root) }
         let (_,_,_,snapshot)=try prepared(root)

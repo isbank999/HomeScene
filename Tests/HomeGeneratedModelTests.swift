@@ -1,7 +1,71 @@
 import XCTest
 import Foundation
+import RealityKit
 
 final class HomeGeneratedModelTests:XCTestCase {
+    func testPrepareRetainedUniversalSubmissionWithoutNetwork()throws {
+        let workspace=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let support=workspace.appendingPathComponent("work/unified-wall-height-20261104/phone-after-model/HomeScene")
+        guard FileManager.default.fileExists(atPath:support.path) else{throw XCTSkip("Private current source backup is absent")}
+        let state=try JSONDecoder().decode(HomeRefinedModelFiles.State.self,from:Data(contentsOf:support.appendingPathComponent("RefinedModels/selection.json")))
+        let capture=HomeStructureDraftFiles(root:support.appendingPathComponent("CreationDrafts")),draft=try capture.load(state.candidate.draftID),layout=try HomeFloorPlanFiles(capture:capture).load(draft:draft).plan
+        let submission=try HomeDesignSubmission.make(files:capture,draft:draft,layout:layout)
+        XCTAssertEqual(submission.layout.rooms.count,1);XCTAssertEqual(submission.photos.count,24);XCTAssertEqual(layout.digest,state.candidate.layoutDigest)
+        let output=workspace.appendingPathComponent("work/universal-room-20261104/submission-preparation-check")
+        try FileManager.default.createDirectory(at:output,withIntermediateDirectories:true,attributes:[.posixPermissions:0o700])
+        let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
+        let request=HomeDesignRequest(id:UUID(),inputDigest:submission.inputs.digest)
+        let packet=SubmissionPayload(version:1,inputs:submission.inputs,request:request,layoutData:submission.layoutData,photosData:submission.photosData)
+        try encoder.encode(packet).write(to:output.appendingPathComponent("submission.json"),options:.atomic)
+        try JSONSerialization.data(withJSONObject:submission.estimateBody(),options:[.sortedKeys]).write(to:output.appendingPathComponent("estimate-body.json"),options:.atomic)
+        try JSONSerialization.data(withJSONObject:Dictionary(uniqueKeysWithValues:submission.paths.map{($0.key.uuidString,$0.value.path)}),options:[.sortedKeys]).write(to:output.appendingPathComponent("photo-paths.json"),options:.atomic)
+    }
+    private struct SubmissionPayload:Encodable { let version:Int;let inputs:HomeDesignInputs;let request:HomeDesignRequest;let layoutData:Data;let photosData:Data }
+    @MainActor func testWindowTreatmentMeshesLoadAndRemainInSourceWallGroups()async throws {
+        let workspace=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let directory=workspace.appendingPathComponent("work/window-appearance-20261104/compiler-fixtures")
+        guard FileManager.default.fileExists(atPath:directory.appendingPathComponent("verification.json").path) else { throw XCTSkip("Run the window-treatment compiler fixture first") }
+        let layout=try JSONDecoder().decode(HomeFloorPlan.self,from:Data(contentsOf:directory.appendingPathComponent("layout.json")))
+        let delivery=directory.appendingPathComponent("delivery"),manifest=try JSONDecoder().decode(HomeGeneratedManifest.self,from:Data(contentsOf:delivery.appendingPathComponent("manifest.json")))
+        try await HomeGeneratedRealityAudit.inspect(delivery.appendingPathComponent("model.usdz"),manifest:manifest,layout:layout)
+        let root=try Entity.load(contentsOf:delivery.appendingPathComponent("model.usdz"))
+        var curtainCount=0,railCount=0
+        func modelCount(_ entity:Entity)->Int {
+            (entity.components[ModelComponent.self] == nil ? 0:1)+entity.children.reduce(0){$0+modelCount($1)}
+        }
+        func visit(_ entity:Entity) {
+            if entity.name.hasPrefix("HSFixture_"),entity.name.contains("curtain") {
+                curtainCount+=1;XCTAssertTrue(entity.parent?.name.hasPrefix("HSWall_")==true)
+                XCTAssertGreaterThan(modelCount(entity),0)
+            }
+            if entity.name.hasPrefix("HSFixture_"),entity.name.hasSuffix("rail") { railCount+=1 }
+            for child in entity.children { visit(child) }
+        }
+        visit(root);XCTAssertEqual(curtainCount,3);XCTAssertEqual(railCount,2)
+    }
+    @MainActor func testUniversalCompilerRoomsLoadWithActualWallGroupsAndTextures()async throws {
+        let workspace=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let directory=workspace.appendingPathComponent("work/universal-room-20261104/compiler-fixtures-release")
+        guard FileManager.default.fileExists(atPath:directory.appendingPathComponent("verification.json").path) else { throw XCTSkip("Run the offline universal room compiler fixture first") }
+        let layout=try JSONDecoder().decode(HomeFloorPlan.self,from:Data(contentsOf:directory.appendingPathComponent("layout.json")))
+        let delivery=directory.appendingPathComponent("delivery"),manifest=try JSONDecoder().decode(HomeGeneratedManifest.self,from:Data(contentsOf:delivery.appendingPathComponent("manifest.json")))
+        let url=delivery.appendingPathComponent("model.usdz")
+        try await HomeGeneratedRealityAudit.inspect(url,manifest:manifest,layout:layout)
+        let catalog=try HomeGeneratedPresentation.catalog(layout:layout,modelDigest:try HomeDesignRunFiles.fileDigest(url))
+        XCTAssertEqual(HomeGeneratedPresentation.wallNames(layout:layout).count,10)
+        let root=try Entity.load(contentsOf:url)
+        var textured=0,names:[String:Int]=[:]
+        func visit(_ entity:Entity) {
+            names[entity.name,default:0]+=1
+            if let mesh=entity.components[ModelComponent.self] { textured+=mesh.materials.filter{ ($0 as? PhysicallyBasedMaterial)?.baseColor.texture != nil }.count }
+            for child in entity.children{visit(child)}
+        };visit(root);XCTAssertGreaterThan(textured,0)
+        try JSONSerialization.data(withJSONObject:names,options:[.sortedKeys,.prettyPrinted]).write(to:directory.appendingPathComponent("apple-node-names.json"),options:.atomic)
+        try await HomeGeneratedPresentation.inspectGroups(url,layout:layout)
+        let visibility=SceneWallVisibilityRenderer();visibility.capture(root)
+        visibility.apply(catalog:catalog,camera:[10,6,10],cutaway:true,names:HomeGeneratedPresentation.wallNames(layout:layout))
+        XCTAssertGreaterThan(visibility.hiddenCount,0);visibility.restore()
+    }
     struct Fixture:Decodable { let directory:String;let coordinatorDirectory:String;let modelJob:UUID;let approvalID:UUID;let previewJob:UUID }
     func fixture()throws->(Fixture,HomeDesignRun,HomeDesignSubmission,HomeGeneratedManifest,URL) {
         let root=URL(fileURLWithPath:#filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
@@ -26,18 +90,34 @@ final class HomeGeneratedModelTests:XCTestCase {
         return (f,run,snapshot,manifest,directory)
     }
     func testWholeHomeManifestBindsFrozenApprovalAllRoomsAndAllFurniture()throws {
-        let (_,run,snapshot,m,folder)=try fixture()
+        let (fixture,run,snapshot,m,folder)=try fixture()
+        struct Design:Decodable {
+            struct Audit:Decodable { let compilerDigest:String;let wallCells:[HomeGeneratedManifest.WallCell] }
+            let planDigest:String
+            let renderAudit:Audit
+        }
+        let data=try Data(contentsOf:URL(fileURLWithPath:fixture.coordinatorDirectory).appendingPathComponent("design.json"))
+        XCTAssertEqual(HomeStructureDraft.digest(data),run.workflow.preview?.designDigest)
+        let design=try JSONDecoder().decode(Design.self,from:data)
         XCTAssertEqual(m.rooms.count,2);XCTAssertEqual(m.objects.count,11);XCTAssertEqual(m.geometryObjects,133)
-        XCTAssertEqual(m.triangles,125120);XCTAssertEqual(m.structureNodes.count,42)
-        XCTAssertNoThrow(try m.validate(run:run,snapshot:snapshot,context:(m.planDigest,m.compilerDigest)))
+        XCTAssertEqual(m.triangles,125120);XCTAssertEqual(m.structureNodes.count,42);XCTAssertEqual(m.wallCells.count,40)
+        let context=(design.planDigest,design.renderAudit.compilerDigest,design.renderAudit.wallCells)
+        XCTAssertNoThrow(try m.validate(run:run,snapshot:snapshot,context:context))
         XCTAssertEqual(try HomeDesignRunFiles.fileDigest(folder.appendingPathComponent("model.usdz")),m.files["model.usdz"]?.digest)
-        var wrong=run;wrong.serverApprovalID=UUID();XCTAssertThrowsError(try m.validate(run:wrong,snapshot:snapshot,context:(m.planDigest,m.compilerDigest)))
-        XCTAssertThrowsError(try m.validate(run:run,snapshot:snapshot,context:(String(repeating:"b",count:64),m.compilerDigest)))
-        XCTAssertThrowsError(try m.validate(run:run,snapshot:snapshot,context:(m.planDigest,String(repeating:"b",count:64))))
+        var wrong=run;wrong.serverApprovalID=UUID();XCTAssertThrowsError(try m.validate(run:wrong,snapshot:snapshot,context:context))
+        XCTAssertThrowsError(try m.validate(run:run,snapshot:snapshot,context:(String(repeating:"b",count:64),m.compilerDigest,m.wallCells)))
+        XCTAssertThrowsError(try m.validate(run:run,snapshot:snapshot,context:(m.planDigest,String(repeating:"b",count:64),m.wallCells)))
+        XCTAssertThrowsError(try m.validate(run:run,snapshot:snapshot,context:(m.planDigest,m.compilerDigest,Array(m.wallCells.dropFirst()))))
     }
     @MainActor func testActualRealityKitPreservesFullMeshCountsRoomsTransformsAndFloorVertices()async throws {
-        let (_,_,_,m,folder)=try fixture()
-        try await HomeGeneratedRealityAudit.inspect(folder.appendingPathComponent("model.usdz"),manifest:m)
+        let (_,_,snapshot,m,folder)=try fixture()
+        let url=folder.appendingPathComponent("model.usdz")
+        try await HomeGeneratedRealityAudit.inspect(url,manifest:m,layout:snapshot.layout)
+        let root=try Entity.load(contentsOf:url)
+        let record=try XCTUnwrap(m.structureNodes.first { $0.role=="wall" })
+        let wall=try XCTUnwrap(root.findEntity(named:record.name))
+        wall.position.x += 0.25
+        XCTAssertThrowsError(try HomeGeneratedRealityAudit.inspectWalls(root,manifest:m,layout:snapshot.layout))
     }
     func testStreamingHashDetectsChangedCopyWithoutChangingTheRetainedAsset()throws {
         let (_,_,_,m,folder)=try fixture(),original=folder.appendingPathComponent("model.usdz")

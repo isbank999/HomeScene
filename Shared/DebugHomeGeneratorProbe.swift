@@ -1,5 +1,7 @@
 #if DEBUG
 import SwiftUI
+import RealityKit
+import CryptoKit
 
 struct DebugHomeGeneratorProbe:View {
     private struct Fixture:Decodable { let captureRoot:URL;let draftID:UUID;let layoutID:UUID }
@@ -50,6 +52,72 @@ struct DebugHomeGeneratorProbe:View {
         }.background(DebugSimpleHomeCapture(name:"design-service",ready:proofDone,details:["pinnedTLS":proofDone,"wrongPinRejected":proofDone,"fixtureOnly":appearanceImage == nil && photoReview == nil && !retainedProbe,"sourceCopyOnly":appearanceImage != nil || photoReview != nil || retainedProbe,"aiRequests":0,"comparisonLoaded":comparisonImage != nil,"appearanceLoaded":appearanceImage != nil,"photoNeedsLoaded":photoReview != nil]))
             .task {
                 let args=CommandLine.arguments
+                if let index=args.firstIndex(of:"--standard-load-check"),args.indices.contains(index+1),let run=UUID(uuidString:args[index+1]) {
+                    let folder=FileManager.default.urls(for:.cachesDirectory,in:.userDomainMask)[0].appendingPathComponent(run.uuidString)
+                    do {
+                        try FileManager.default.createDirectory(at:folder,withIntermediateDirectories:true)
+                        var results=[[String:Any]]()
+                        for kind in [FurnitureCatalogKind.chair,.cabinet,.desk] { for style in [FurnitureCatalogSilhouette.soft,.slender] {
+                            let id="standard-\(kind.rawValue)-\(style.rawValue)",url=folder.appendingPathComponent(id+".usdz")
+                            var row:[String:Any]=["assetID":id,"loaded":false]
+                            do {
+                                try FurnitureCatalogRecipe(kind:kind,palette:.warmNeutral,dimensions:kind.defaultDimensions,silhouette:style).writeUSDZ(to:url)
+                                let data=try Data(contentsOf:url)
+                                row["archiveDigest"]=SHA256.hash(data:data).map{String(format:"%02x",$0)}.joined()
+                                let start=ProcessInfo.processInfo.systemUptime
+                                let entity:Entity
+                                if #available(iOS 18.0, macCatalyst 18.0, *) { entity=try await Entity(contentsOf:url) }
+                                else { entity=try Entity.load(contentsOf:url) }
+                                row["milliseconds"]=(ProcessInfo.processInfo.systemUptime-start)*1000
+                                let size=entity.visualBounds(relativeTo:nil).extents
+                                row["extents"]=[size.x,size.y,size.z].map(Double.init)
+                                row["loaded"]=true
+                            } catch { row["errorCode"]=(error as NSError).code;row["errorDomain"]=(error as NSError).domain }
+                            results.append(row)
+                        } }
+                        try JSONSerialization.data(withJSONObject:results,options:.sortedKeys).write(to:folder.appendingPathComponent("receipt.json"),options:.atomic)
+                        problem="标准家具加载检查已结束。"
+                    } catch { problem=error.localizedDescription };return
+                }
+                if let index=args.firstIndex(of:"--export-generic-recipes"),args.indices.contains(index+1) {
+                    do {
+                        let directory=URL(fileURLWithPath:args[index+1],isDirectory:true)
+                        guard !FileManager.default.fileExists(atPath:directory.path) else { throw CocoaError(.fileWriteFileExists) }
+                        try FileManager.default.createDirectory(at:directory,withIntermediateDirectories:true)
+                        var records=[[String:Any]]()
+                        for kind in [FurnitureCatalogKind.chair,.cabinet,.desk] {
+                            for style in [FurnitureCatalogSilhouette.soft,.slender] {
+                                let id="standard-\(kind.rawValue)-\(style.rawValue)"
+                                let recipe=FurnitureCatalogRecipe(kind:kind,palette:.warmNeutral,dimensions:kind.defaultDimensions,silhouette:style)
+                                try recipe.writeUSDZ(to:directory.appendingPathComponent(id+".usdz"))
+                                records.append(["assetID":id,"category":kind == .cabinet ? "storage":kind == .desk ? "table":"chair", "dimensions":recipe.dimensions,"partCount":recipe.parts.count])
+                            }
+                        }
+                        try JSONSerialization.data(withJSONObject:records,options:[.sortedKeys]).write(to:directory.appendingPathComponent("recipes.json"),options:.withoutOverwriting)
+                        problem="已导出标准家具款式。"
+                    } catch { problem="标准家具导出失败：\(error.localizedDescription)" };return
+                }
+                // Local-only diagnostic: use the SAME submission builder as the
+                // normal App, before constructing any network client.
+                if args.contains("--photo-evidence-export") {
+                    do {
+                        guard let a=args.firstIndex(of:"--design-fixture"),args.indices.contains(a+1),
+                              let b=args.firstIndex(of:"--probe-directory"),args.indices.contains(b+1) else { throw HomeDesignServiceFailure.invalid }
+                        let fixture=try JSONDecoder().decode(Fixture.self,from:Data(contentsOf:URL(fileURLWithPath:args[a+1])))
+                        let output=URL(fileURLWithPath:args[b+1],isDirectory:true)
+                        let files=HomeStructureDraftFiles(root:fixture.captureRoot),draft=try files.load(fixture.draftID)
+                        let layout=try HomeFloorPlanFiles(capture:files).load(draft:draft).plan
+                        guard layout.id==fixture.layoutID else { throw HomeDesignServiceFailure.stale }
+                        let snapshot=try HomeDesignSubmission.make(files:files,draft:draft,layout:layout)
+                        let packet:[String:Any]=["layout":try JSONSerialization.jsonObject(with:snapshot.layoutData),
+                            "photos":try JSONSerialization.jsonObject(with:snapshot.photosData)]
+                        let paths=Dictionary(uniqueKeysWithValues:snapshot.paths.map { ($0.key.uuidString,$0.value.path) })
+                        try JSONSerialization.data(withJSONObject:packet,options:[.sortedKeys]).write(to:output.appendingPathComponent("photo-evidence-source.json"),options:.withoutOverwriting)
+                        try JSONSerialization.data(withJSONObject:paths,options:[.sortedKeys]).write(to:output.appendingPathComponent("photo-evidence-paths.json"),options:.withoutOverwriting)
+                        problem="本地照片证据已导出，未联网、未生成、未修改小屋。"
+                    } catch { problem="本地证据导出失败：\(error.localizedDescription)" }
+                    return
+                }
                 guard let a=args.firstIndex(of:"--design-fixture"),args.indices.contains(a+1),let b=args.firstIndex(of:"--design-connection"),args.indices.contains(b+1),let c=args.firstIndex(of:"--probe-directory"),args.indices.contains(c+1) else { return }
                 let directory=URL(fileURLWithPath:args[c+1])
                 var step="read_fixture"

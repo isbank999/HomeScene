@@ -53,6 +53,7 @@ struct HomeFloorReviewScreen:View {
     var photoSession:ARSession?=nil
     #endif
     var stopPositioning:(()->Void)?=nil
+    var onModelAdopted:(()->Void)?=nil
     @State private var positioningEnded=false
     @Environment(\.dismiss) private var dismiss
     @StateObject private var model:HomeFloorReviewModel
@@ -62,12 +63,13 @@ struct HomeFloorReviewScreen:View {
     @State private var closing=false
     @State private var photos:HomeFloorPlan?
     @State private var design:HomeFloorPlan?
-    init(files:HomeStructureDraftFiles,draft:HomeStructureDraft) {
+    init(files:HomeStructureDraftFiles,draft:HomeStructureDraft,onModelAdopted:(()->Void)?=nil) {
         self.files=files;self.draft=draft;_model=StateObject(wrappedValue:.init(files:files,draft:draft))
+        self.onModelAdopted=onModelAdopted
     }
     #if !targetEnvironment(macCatalyst)
-    init(files:HomeStructureDraftFiles,draft:HomeStructureDraft,photoSession:ARSession?,stopPositioning:(()->Void)?=nil) {
-        self.init(files:files,draft:draft);self.photoSession=photoSession;self.stopPositioning=stopPositioning
+    init(files:HomeStructureDraftFiles,draft:HomeStructureDraft,photoSession:ARSession?,stopPositioning:(()->Void)?=nil,onModelAdopted:(()->Void)?=nil) {
+        self.init(files:files,draft:draft,onModelAdopted:onModelAdopted);self.photoSession=photoSession;self.stopPositioning=stopPositioning
     }
     #endif
     private var issue:String? {
@@ -133,14 +135,14 @@ struct HomeFloorReviewScreen:View {
                 .sheet(isPresented:Binding(get:{ photos != nil },set:{ if !$0 { photos=nil } })) {
                     if let photos {
                         #if !targetEnvironment(macCatalyst)
-                        HomeRoomPhotosScreen(files:files,draft:draft,layout:photos,photoSession:positioningEnded ? nil:photoSession,stopPositioning:{ positioningEnded=true;stopPositioning?() })
+                        HomeRoomPhotosScreen(files:files,draft:draft,layout:photos,photoSession:positioningEnded ? nil:photoSession,stopPositioning:{ positioningEnded=true;stopPositioning?() },onModelAdopted:onModelAdopted)
                         #else
-                        HomeRoomPhotosScreen(files:files,draft:draft,layout:photos)
+                        HomeRoomPhotosScreen(files:files,draft:draft,layout:photos,onModelAdopted:onModelAdopted)
                         #endif
                     }
                 }
                 .sheet(isPresented:Binding(get:{ design != nil },set:{ if !$0 { design=nil } })) {
-                    if let design { HomeDesignPreviewScreen(files:files,draft:draft,layout:design,onBeginGeneration:{ positioningEnded=true;stopPositioning?() }) }
+                    if let design { HomeDesignPreviewScreen(files:files,draft:draft,layout:design,onBeginGeneration:{ positioningEnded=true;stopPositioning?() },onModelAdopted:onModelAdopted) }
                 }
                 .background {
                     #if DEBUG

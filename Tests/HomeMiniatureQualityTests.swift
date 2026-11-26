@@ -25,9 +25,16 @@ final class HomeMiniatureQualityTests:XCTestCase {
     @MainActor func testStudioLightingIsDisplayOnlyAndHasShadowedKey()throws {
         let parent=Entity();HomeMiniatureStudio.install(to:parent)
         let group=try XCTUnwrap(parent.children.first)
-        XCTAssertEqual(group.children.count,2);XCTAssertNil(group.components[CollisionComponent.self])
-        let key=try XCTUnwrap(group.children.first as? DirectionalLight)
+        XCTAssertEqual(group.children.count,5);XCTAssertNil(group.components[CollisionComponent.self])
+        let key=try XCTUnwrap(group.children.first{$0.name=="HomeScene-Studio-Key"} as? DirectionalLight)
         XCTAssertNotNil(key.shadow);XCTAssertGreaterThan(key.light.intensity,0)
+        let fillIntensity=group.children.compactMap { $0 as? DirectionalLight }
+            .filter { $0.name.hasPrefix("HomeScene-Studio-Fill") }
+            .reduce(Float(0)) { $0+$1.light.intensity }
+        XCTAssertLessThan(fillIntensity,key.light.intensity,"Fill must preserve the directional key")
+        for fill in group.children where fill.name.hasPrefix("HomeScene-Studio-Fill") {
+            XCTAssertNil(fill.components[DirectionalLightComponent.Shadow.self],fill.name)
+        }
         XCTAssertTrue(group.children.allSatisfy{$0.components[CollisionComponent.self]==nil})
     }
     func testPuffyPillowsHaveSmoothFiniteNormalsAndExactEnvelope() {

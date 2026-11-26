@@ -112,6 +112,7 @@ private struct HomeGuideModel:UIViewRepresentable {
 
 struct HomeLocalCreationScreen:View {
     let onImport:()->Void
+    var onModelAdopted:(()->Void)?=nil
     @Environment(\.dismiss) private var dismiss
     @State private var scanning=false
     var body:some View {
@@ -138,7 +139,7 @@ struct HomeLocalCreationScreen:View {
             }.frame(maxWidth:.infinity).background(HomeShellStyle.canvas.ignoresSafeArea()).navigationTitle("创建小屋").navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement:.cancellationAction) { Button("关闭") { dismiss() } } }
                 #if !targetEnvironment(macCatalyst)
-                .fullScreenCover(isPresented:$scanning) { HomeStructureCaptureScreen() }
+                .fullScreenCover(isPresented:$scanning) { HomeStructureCaptureScreen(onModelAdopted:onModelAdopted) }
                 #endif
         }.tint(HomeShellStyle.accent)
     }

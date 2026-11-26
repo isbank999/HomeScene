@@ -7,7 +7,9 @@ struct HomeSceneApp: App {
     var body: some Scene {
         WindowGroup {
             #if DEBUG
-            if CommandLine.arguments.contains("--native-texture-probe") { DebugNativeTextureProbe() }
+            if CommandLine.arguments.contains("--lamp-lighting-check") { DebugRefinedLampLighting() }
+            else if CommandLine.arguments.contains("--install-refined-model") { DebugRefinedModelInstaller().environmentObject(home).environmentObject(scene) }
+            else if CommandLine.arguments.contains("--native-texture-probe") { DebugNativeTextureProbe() }
             else if CommandLine.arguments.contains("--photo-camera-probe") {
                 #if !targetEnvironment(macCatalyst)
                 DebugHomePhotoCameraProbe()
@@ -31,7 +33,7 @@ struct HomeSceneApp: App {
             }
             else if CommandLine.arguments.contains("--local-miniature-probe") { DebugLocalMiniatureProbe() }
             else if CommandLine.arguments.contains("--home-floor-review-probe") { DebugHomeFloorReview() }
-            else if CommandLine.arguments.contains("--design-service-probe") { DebugHomeGeneratorProbe() }
+            else if CommandLine.arguments.contains("--design-service-probe") { DebugHomeGeneratorProbe().environmentObject(home).environmentObject(scene) }
             else { HomeShellView(featureAccess:services.featureAccess).environmentObject(home).environmentObject(scene) }
             #else
             HomeShellView(featureAccess:services.featureAccess).environmentObject(home).environmentObject(scene)

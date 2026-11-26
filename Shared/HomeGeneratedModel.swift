@@ -20,6 +20,17 @@ struct HomeGeneratedStatus:Decodable {
 }
 struct HomeGeneratedManifest:Codable {
     struct Asset:Codable,Equatable { let bytes:Int;let digest:String }
+    struct WallCell:Codable,Equatable {
+        let roomID:UUID
+        let wallID:UUID
+        let along:[Double]
+        let height:[Double]
+        let startXZ:[Double]?
+        let endXZ:[Double]?
+        let floorOffset:Double?
+        let interior:Bool?
+    }
+    typealias ApprovedContext = (plan:String,compiler:String,wallCells:[WallCell])
     struct Room:Codable { let roomID:UUID;let floorY:Double;let vertices:[ManualPlanPoint];let openings:[ManualPlanOpening] }
     struct Item:Codable {
         let roomID:UUID;let sourceID:UUID;let rootName:String;let sourceTransformYUp:[Double];let sourceDimensions:[Double]
@@ -30,7 +41,8 @@ struct HomeGeneratedManifest:Codable {
     let previewDigest:String;let planDigest:String;let compilerDigest:String;let rendererVersion:String
     let geometryObjects:Int;let triangles:Int;let packedImages:Int
     let rooms:[Room];let objects:[Item];let structureNodes:[Node];let files:[String:Asset]
-    func validate(run:HomeDesignRun,snapshot:HomeDesignSubmission,context:(plan:String,compiler:String))throws {
+    let wallCells:[WallCell]
+    func validate(run:HomeDesignRun,snapshot:HomeDesignSubmission,context:ApprovedContext)throws {
         let expectedPreview=try HomeDesignRunFiles.previewDigest(run)
         guard previewDigest==expectedPreview,run.workflow.approval != nil,run.serverApprovalID==approvalID,version==1,artifactKind=="whole-home",scope=="all-rooms",
               inputDigest==snapshot.inputs.digest,inputDigest==run.workflow.inputs.digest,planDigest==context.plan,compilerDigest==context.compiler,
@@ -39,10 +51,19 @@ struct HomeGeneratedManifest:Codable {
               rooms.count==snapshot.layout.rooms.count,Set(rooms.map(\.roomID))==Set(snapshot.layout.rooms.map(\.id)),
               Set(structureNodes.map(\.name)).count==structureNodes.count,
               structureNodes.allSatisfy({ node in ["floor","wall"].contains(node.role) && snapshot.layout.rooms.contains(where:{ r in r.id==node.roomID }) }) else { throw HomeDesignServiceFailure.invalid }
+        guard !wallCells.isEmpty, wallCells.count<=20_000, wallCells==context.wallCells else {
+            throw HomeDesignServiceFailure.message("模型墙段或门窗开口与已确认方案不同。")
+        }
+        let cellsByRoom=Dictionary(grouping:wallCells,by:\.roomID)
+        guard Set(cellsByRoom.keys)==Set(rooms.map(\.roomID)) else { throw HomeDesignServiceFailure.invalid }
         var keys=Set<String>()
         for room in snapshot.layout.rooms {
+            let cells=cellsByRoom[room.id] ?? []
+            let names=Set(cells.indices.map { Self.wallName(roomID:room.id,index:$0) })
+            let wallNodes=structureNodes.filter { $0.roomID==room.id && $0.role=="wall" }
             guard let record=rooms.first(where:{ $0.roomID==room.id }),record.vertices==room.plan.vertices,record.openings==room.plan.openings,
                   let floor=HomeDesignGeometry.floorElevation(room),abs(record.floorY-floor)<1e-5,
+                  Set(wallNodes.map(\.name))==names,
                   structureNodes.filter({ $0.roomID==room.id && $0.role=="floor" }).count==1 else { throw HomeDesignServiceFailure.invalid }
             for item in room.furniture {
                 keys.insert(room.id.uuidString+"/"+item.id.uuidString)
@@ -61,6 +82,9 @@ struct HomeGeneratedManifest:Codable {
               let model=files["model.usdz"],(1...200_000_000).contains(model.bytes),HomeStructureDraft.isDigest(model.digest),
               files.allSatisfy({ name,a in URL(fileURLWithPath:name).lastPathComponent==name && !name.contains("\\") && !name.hasPrefix(".") && (1...250_000_000).contains(a.bytes) && HomeStructureDraft.isDigest(a.digest) }) else { throw HomeDesignServiceFailure.invalid }
     }
+    static func wallName(roomID:UUID,index:Int)->String {
+        "wall_"+roomID.uuidString.replacingOccurrences(of:"-",with:"")+"_"+String(index)
+    }
 }
 extension HomeDesignRunFiles {
     func modelDirectory(_ run:HomeDesignRun)throws->URL {
@@ -74,22 +98,23 @@ extension HomeDesignRunFiles {
         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
         return HomeStructureDraft.digest(try encoder.encode(result))
     }
-    func modelContext(_ run:HomeDesignRun)throws->(plan:String,compiler:String) {
+    func modelContext(_ run:HomeDesignRun)throws->HomeGeneratedManifest.ApprovedContext {
         guard let preview=run.workflow.preview,run.workflow.approval?.preview==preview,run.serverApprovalID != nil,
               run.estimate.generationMode=="experimental-geometry-recipe" else { throw HomeDesignServiceFailure.invalid }
         let data=try capture.read(directory(run.request).appendingPathComponent("design.json"),limit:20_000_000)
         guard HomeStructureDraft.digest(data)==preview.designDigest,
               let m=try JSONSerialization.jsonObject(with:data) as? [String:Any],let plan=m["planDigest"] as? String,
-              let audit=m["renderAudit"] as? [String:Any],let compiler=audit["compilerDigest"] as? String,
+              let audit=m["renderAudit"] as? [String:Any],let compiler=audit["compilerDigest"] as? String,let rawCells=audit["wallCells"],
               HomeStructureDraft.isDigest(plan),HomeStructureDraft.isDigest(compiler) else { throw HomeDesignServiceFailure.message("此二维方案尚未包含可导出的冻结造型，请保留原方案。") }
-        return (plan,compiler)
+        let cells=try JSONDecoder().decode([HomeGeneratedManifest.WallCell].self,from:JSONSerialization.data(withJSONObject:rawCells))
+        return (plan,compiler,cells)
     }
     static func fileDigest(_ file:URL)throws->String {
         let handle=try FileHandle(forReadingFrom:file);defer { try? handle.close() };var hash=SHA256()
         while let data=try handle.read(upToCount:512*1024),!data.isEmpty { hash.update(data:data) }
         return hash.finalize().map { String(format:"%02x",$0) }.joined()
     }
-    func modelURL(_ run:HomeDesignRun,snapshot:HomeDesignSubmission)throws->URL? {
+    func storedModel(_ run:HomeDesignRun,snapshot:HomeDesignSubmission)throws->(url:URL,manifest:HomeGeneratedManifest)? {
         guard let state=run.model,state.status=="done",let manifestDigest=state.manifestDigest,let modelDigest=state.modelDigest,run.workflow.modelDigest==modelDigest else { return nil }
         let folder=try modelDirectory(run);try capture.checkDirectory(folder)
         let data=try capture.read(folder.appendingPathComponent("manifest.json"),limit:2_000_000)
@@ -99,13 +124,13 @@ extension HomeDesignRunFiles {
         let url=folder.appendingPathComponent("model.usdz"),info=try url.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey,.fileSizeKey])
         guard info.isRegularFile==true,info.isSymbolicLink != true,info.fileSize==manifest.files["model.usdz"]?.bytes,
               modelDigest==manifest.files["model.usdz"]?.digest,try Self.fileDigest(url)==modelDigest else { throw HomeDesignServiceFailure.invalid }
-        return url
+        return (url,manifest)
     }
 }
 
 @MainActor enum HomeGeneratedRealityAudit {
     /// Load via the normal cache so the interactive viewer reuses mesh resources.
-    static func inspect(_ url:URL,manifest:HomeGeneratedManifest)async throws {
+    static func inspect(_ url:URL,manifest:HomeGeneratedManifest,layout:HomeFloorPlan)async throws {
         let root:Entity=try await withCheckedThrowingContinuation { continuation in
             RoomModelCache.shared.load(url) { continuation.resume(with:$0) }
         }
@@ -118,6 +143,7 @@ extension HomeDesignRunFiles {
             for child in entity.children { visit(child) }
         };visit(root)
         guard count==manifest.geometryObjects,triangles==manifest.triangles else { throw HomeDesignServiceFailure.message("模型网格不完整，原小屋仍保留。") }
+        try inspectWalls(root,manifest:manifest,layout:layout)
         let inverseBasis=simd_float4x4(columns:(SIMD4<Float>(1,0,0,0),SIMD4<Float>(0,0,-1,0),SIMD4<Float>(0,1,0,0),SIMD4<Float>(0,0,0,1)))
         for item in manifest.objects {
             guard let node=root.findEntity(named:item.rootName),item.sourceTransformYUp.count==16,item.sourceDimensions.count==3 else { throw HomeDesignServiceFailure.invalid }
@@ -172,28 +198,142 @@ extension HomeDesignRunFiles {
             }) else { throw HomeDesignServiceFailure.message("模型地面轮廓与户型不同。") }
         }
     }
+
+    static func inspectWalls(_ root:Entity,manifest:HomeGeneratedManifest,layout:HomeFloorPlan)throws {
+        let cellsByRoom=Dictionary(grouping:manifest.wallCells,by:\.roomID)
+        let failure=HomeDesignServiceFailure.message("模型墙体或门窗开口与已确认户型不同。")
+        let names=Set(manifest.structureNodes.filter { $0.role=="wall" }.map(\.name))
+        var wallEntities=[String:Entity]()
+        func indexWalls(_ entity:Entity)throws {
+            if names.contains(entity.name),wallEntities.updateValue(entity,forKey:entity.name) != nil {
+                throw failure
+            }
+            for child in entity.children { try indexWalls(child) }
+        }
+        try indexWalls(root)
+        for room in layout.rooms {
+            try Task.checkCancellation()
+            guard let cells=cellsByRoom[room.id],let floor=HomeDesignGeometry.floorElevation(room) else { throw failure }
+            let interiorWalls=room.internalWalls
+            for (index,cell) in cells.enumerated() {
+                let segment:(ManualPlanPoint,ManualPlanPoint)?
+                if cell.interior==true {
+                    segment=interiorWalls.first { $0.id==cell.wallID }.map(HomeFloorRoom.segment)
+                } else {
+                    segment=room.plan.edge(cell.wallID)
+                }
+                let name=HomeGeneratedManifest.wallName(roomID:room.id,index:index)
+                guard let (start,end)=segment,let node=wallEntities[name],
+                      cell.along.count==2,cell.height.count==2,
+                      (cell.along+cell.height+[cell.floorOffset ?? 0]).allSatisfy(\.isFinite) else { throw failure }
+                let delta=SIMD2(end.x-start.x,end.z-start.z)
+                let length=simd_length(delta)
+                guard length>0 else { throw failure }
+                let direction=delta/length,normal=SIMD2(-direction.y,direction.x)
+                let base=floor+(cell.floorOffset ?? 0)
+                var corners=[SIMD3<Float>]()
+                for along in cell.along {
+                    for height in cell.height {
+                        for side in [-0.5,0.5] {
+                            let xz=SIMD2(start.x,start.z)+direction*along+normal*(room.plan.thickness*side)
+                            corners.append(SIMD3(Float(xz.x),Float(base+height),Float(xz.y)))
+                        }
+                    }
+                }
+                var seen=Set<Int>()
+                var faces=[[Set<Int>]](repeating:[],count:6)
+                var descendants=[node]
+                while let meshEntity=descendants.popLast() {
+                    descendants.append(contentsOf:meshEntity.children)
+                    guard let model=meshEntity.components[ModelComponent.self] else { continue }
+                    let transform=meshEntity.transformMatrix(relativeTo:nil)
+                    for mesh in model.mesh.contents.models {
+                        for part in mesh.parts {
+                            let indices=try part.positions.map { position -> Int in
+                                let p=transform*SIMD4<Float>(position,1)
+                                let point=SIMD3(p.x,p.y,p.z)
+                                guard let best=corners.indices.min(by:{ simd_distance(point,corners[$0])<simd_distance(point,corners[$1]) }),
+                                      simd_distance(point,corners[best])<0.0005 else { throw failure }
+                                seen.insert(best)
+                                return best
+                            }
+                            guard let buffer=part.triangleIndices,buffer.count.isMultiple(of:3) else { throw failure }
+                            let triangles=Array(buffer)
+                            for offset in stride(from:0,to:triangles.count,by:3) {
+                                let ids=triangles[offset..<(offset+3)].map(Int.init)
+                                guard ids.allSatisfy(indices.indices.contains) else { throw failure }
+                                let triangle=ids.map { indices[$0] }
+                                guard Set(triangle).count==3,
+                                      let axis=(0..<3).first(where:{ axis in
+                                          triangle.allSatisfy { (($0 >> axis) & 1) == ((triangle[0] >> axis) & 1) }
+                                      }) else { throw failure }
+                                faces[axis*2+((triangle[0] >> axis) & 1)].append(Set(triangle))
+                            }
+                        }
+                    }
+                }
+                guard seen.count==8,faces.allSatisfy({ face in
+                    guard face.count==2 else { return false }
+                    let diagonal=Array(face[0].intersection(face[1]))
+                    return diagonal.count==2 && (diagonal[0]^diagonal[1]).nonzeroBitCount==2
+                }) else { throw failure }
+            }
+        }
+    }
+}
+
+enum HomeGeneratedPresentation {
+    static func wallNames(layout:HomeFloorPlan)->[UUID:String] {
+        var result:[UUID:String]=[:]
+        for room in layout.rooms { for vertex in room.plan.vertices {
+            result[vertex.id]="HSWall_"+room.id.uuidString.replacingOccurrences(of:"-",with:"").prefix(16)+"_"+vertex.id.uuidString.replacingOccurrences(of:"-",with:"")
+        } }
+        return result
+    }
+    static func catalog(layout:HomeFloorPlan,modelDigest:String)throws->SceneObjectCatalog {
+        let metadata=try HomeLocalMiniature.render(layout:layout).displayCatalog
+        return .init(sceneID:layout.id,modelDigest:modelDigest,scanDigest:layout.digest,objects:metadata.objects)
+    }
+    @MainActor static func inspectGroups(_ url:URL,layout:HomeFloorPlan)async throws {
+        let root:Entity=try await withCheckedThrowingContinuation { continuation in RoomModelCache.shared.load(url){ continuation.resume(with:$0) } }
+        var names:[String:Int]=[:]
+        func visit(_ entity:Entity) { names[entity.name,default:0]+=1;for child in entity.children { visit(child) } }
+        visit(root)
+        guard wallNames(layout:layout).values.allSatisfy({names[$0]==1}) else {
+            throw HomeDesignServiceFailure.message("模型墙组未完整对应当前户型，尚未替换原小屋。")
+        }
+    }
 }
 
 #if canImport(UIKit)
 import SwiftUI
 struct HomeGeneratedPreview:View {
     let url:URL
+    var catalog:SceneObjectCatalog?=nil
+    var wallNames:[UUID:String]?=nil
+    var onUse:(()async throws->Void)?=nil
     @StateObject private var camera=ViewerCameraControls()
     @State private var loading=true
     @State private var error:String?
     @State private var reload=UUID()
+    @State private var framed=false
+    @State private var saving=false
     var body:some View {
         ZStack(alignment:.bottom) {
-            RoomViewer(modelURL:url,points:[],controls:[],busy:[],onTap:{ _ in },onError:{ error=$0 },cameraControls:camera,reloadID:reload,onLoading:{ busy,problem in
+            RoomViewer(modelURL:url,points:[],controls:[],busy:[],onTap:{ _ in },onError:{ error=$0 },catalog:catalog,cameraControls:camera,reloadID:reload,onLoading:{ busy,problem in
                 loading=busy;error=problem
-                if !busy,problem==nil { camera.send(.frame(nil,nil)) }
-            },backgroundOverride:UIColor(HomeShellStyle.canvas)).ignoresSafeArea(edges:.bottom)
+                if !busy,problem==nil,!framed { framed=true;camera.send(.frame(nil,.oblique)) }
+            },cutawayWalls:wallNames != nil,backgroundOverride:UIColor(HomeShellStyle.stage),miniatureStudio:true,wallObjectNames:wallNames).ignoresSafeArea(edges:.bottom)
             VStack(spacing:12) {
                 if loading { ProgressView("正在打开三维小屋…") }
                 if let error { Text(error).foregroundStyle(.orange);Button("重新打开") { reload=UUID() } }
                 Text("拖动旋转，双指缩放").font(.callout).foregroundStyle(.secondary)
                 Button("回到全屋视角",systemImage:"arrow.up.left.and.arrow.down.right") { camera.send(.frame(nil,nil)) }.buttonStyle(.bordered).disabled(loading)
                 Text("模型已保留，尚未替换当前小屋和灯位。") .font(.caption).foregroundStyle(.secondary)
+                if let onUse {
+                    Button(saving ? "正在保存…":"使用这个小屋") { saving=true;Task { do { try await onUse() } catch { self.error=error.localizedDescription };saving=false } }
+                        .buttonStyle(.borderedProminent).controlSize(.large).disabled(loading || saving || error != nil)
+                }
             }.padding(20).frame(maxWidth:520).background(.regularMaterial,in:RoundedRectangle(cornerRadius:24)).padding()
         }.navigationTitle("三维小屋").navigationBarTitleDisplayMode(.inline)
         #if DEBUG

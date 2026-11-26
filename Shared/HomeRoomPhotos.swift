@@ -144,7 +144,7 @@ struct HomePhotoLayoutAlignment:Codable,Equatable {
     func mapped(_ camera:HomePhotoPose)->HomePhotoPose? {
         guard camera.isValid,camera.transform==captureCamera else { return nil }
         let next=HomePhotoPose(coordinateSessionID:camera.coordinateSessionID,timestamp:camera.timestamp,
-            transform:Self.multiply(captureToLayout,camera.transform),intrinsics:camera.intrinsics,displayRotation:camera.displayRotation)
+            transform:Self.multiply(captureToLayout,camera.transform),intrinsics:camera.intrinsics,displayRotation:camera.displayRotation,depth:camera.depth)
         return next.isValid ? next:nil
     }
 }

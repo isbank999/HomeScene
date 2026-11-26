@@ -18,6 +18,7 @@ struct HomeRoomPhotosScreen:View {
     var photoSession:ARSession?=nil
     #endif
     var stopPositioning:(()->Void)?=nil
+    var onModelAdopted:(()->Void)?=nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @State private var selectedRoom:UUID?
@@ -83,9 +84,9 @@ struct HomeRoomPhotosScreen:View {
                 .onChange(of:picker) { _,item in if let item { Task { await importImage(item) } } }
                 .sheet(isPresented:$generating) {
                     #if !targetEnvironment(macCatalyst)
-                    HomeDesignPreviewScreen(files:files,draft:draft,layout:layout,retainingCamera:photoSession != nil || positioning.isTracking,onBeginGeneration:stopTracking)
+                    HomeDesignPreviewScreen(files:files,draft:draft,layout:layout,retainingCamera:photoSession != nil || positioning.isTracking,onBeginGeneration:stopTracking,onModelAdopted:onModelAdopted)
                     #else
-                    HomeDesignPreviewScreen(files:files,draft:draft,layout:layout,onBeginGeneration:stopPositioning)
+                    HomeDesignPreviewScreen(files:files,draft:draft,layout:layout,onBeginGeneration:stopPositioning,onModelAdopted:onModelAdopted)
                     #endif
                 }
                 .sheet(item:$shown) { photo in

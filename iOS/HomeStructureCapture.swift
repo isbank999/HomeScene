@@ -440,6 +440,7 @@ private struct HomeScanPhotoCoverageGrid:View {
     }
 }
 struct HomeStructureCaptureScreen:View {
+    var onModelAdopted:(()->Void)?=nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
     @StateObject private var capture=HomeStructureCapture()
@@ -473,7 +474,7 @@ struct HomeStructureCaptureScreen:View {
                     Button("继续当前步骤",role:.cancel) {}
                 } message:{ Text("尚未完成的当前房间不会保存。原小屋、照片和设备绑定保持不变。") }
                 .interactiveDismissDisabled()
-                .sheet(item:$reviewing) { draft in HomeFloorReviewScreen(files:capture.files,draft:draft,photoSession:capture.sessionForPhotos,stopPositioning:capture.stopPhotoTracking) }
+                .sheet(item:$reviewing) { draft in HomeFloorReviewScreen(files:capture.files,draft:draft,photoSession:capture.sessionForPhotos,stopPositioning:capture.stopPhotoTracking,onModelAdopted:onModelAdopted) }
                 .task { capture.readRecent() }
                 .onChange(of:scenePhase) { _,phase in if phase == .background { capture.endSession() } }
                 .onDisappear { if reviewing==nil { capture.endSession() } }

@@ -60,6 +60,7 @@
 		1B0ADD3AAB4F46EFB48177CD /* FurniturePlacementTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE6B482BB5468D3136C2CCFF /* FurniturePlacementTests.swift */; };
 		1B5E8EDF9CA03E304398E19A /* RoomModelingWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CADECFBCC12807A6C9A35E6C /* RoomModelingWorkflowTests.swift */; };
 		1B7EAC307C8F4727E2AA00AE /* NativeRoomPartition.swift in Sources */ = {isa = PBXBuildFile; fileRef = BAA4678A199C18A81294BCF8 /* NativeRoomPartition.swift */; };
+		1C2ABF912018A9621317039C /* HomeRefinedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100DADE74C161B72E263F888 /* HomeRefinedModel.swift */; };
 		1C85D0104DFB8B2E8BE70042 /* SceneToonOutlines.swift in Sources */ = {isa = PBXBuildFile; fileRef = 748B1DF217BC917184F214F0 /* SceneToonOutlines.swift */; };
 		1CBFA9CBA0839D9834FF99C0 /* HomeMiniatureQualityTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8BCC088DBF16F3BE3A182A4 /* HomeMiniatureQualityTests.swift */; };
 		1CFA963BA6EE62D0A4633867 /* ToonOutlineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81F1300464C49013AD504350 /* ToonOutlineTests.swift */; };
@@ -105,10 +106,12 @@
 		2FE6452484C5679EC7E322C5 /* InteriorWallEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FAFFE5F1CF66E707CCE0771 /* InteriorWallEditor.swift */; };
 		2FFAE3A92B1D20D8AEFEEF22 /* SolidScanDepthSurfaces.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0FBF423CACCE9DCC4D78D06 /* SolidScanDepthSurfaces.swift */; };
 		3099163643A5930CA415EBBB /* ModelingWorkspace.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB848A2E136FC4136EB23963 /* ModelingWorkspace.swift */; };
+		30EAA1C63122842AEA9BDB8F /* HomeRefinedLamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772C95CCB3F6C09C70C07570 /* HomeRefinedLamp.swift */; };
 		31168DA0A45FAFA7FC9857AE /* SolidScanPersistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = E07B46F0702EFD9F090E7D52 /* SolidScanPersistence.swift */; };
 		31E1836F5DC3CEE60A4AEA57 /* SolidScanWorkflowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17EA3F9E8998DE90E4790D4F /* SolidScanWorkflowTests.swift */; };
 		328E5BC61017F048B320663F /* SceneHistory.swift in Sources */ = {isa = PBXBuildFile; fileRef = 250F55CC1559A6DD282DC407 /* SceneHistory.swift */; };
 		32C8037147CF739F49CCD880 /* SceneRenderStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9F81E10B0FB14E86036C296 /* SceneRenderStyle.swift */; };
+		32D22ADD1716D1E022A304B1 /* HomeRefinedModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F76172C87035160D6C3E180D /* HomeRefinedModelTests.swift */; };
 		32F96D9A22E876460FAF1F47 /* WholeHomeOverviewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A15C0C7D9D9335B7D06FBC40 /* WholeHomeOverviewTests.swift */; };
 		3361366E604DDA15D669EC09 /* SeatingAppearanceRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = F590CD2C81AC61A507A4C3AA /* SeatingAppearanceRecipe.swift */; };
 		336DE328CE935957DC9A1383 /* FurnitureColorProposal.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B44FB03478479559935B81 /* FurnitureColorProposal.swift */; };
@@ -188,6 +191,7 @@
 		564C4226894B0E03A5D70EE7 /* LampTemperature.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDEF2E915C3DA66FC4656A92 /* LampTemperature.swift */; };
 		570692F343E1ACCBFD448BEB /* SceneObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA98E6F76B13A796DDA89FFF /* SceneObjects.swift */; };
 		5749C522843A7DC2EF0BBD6A /* SolidScanDepthFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 844915EAA9211AAA643D9955 /* SolidScanDepthFilter.swift */; };
+		578D2D823F003C90EDE8D5BE /* HomeRefinedLampTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA243CE877A7E5FBDE93BEDE /* HomeRefinedLampTests.swift */; };
 		5869E62E72A6A9A71E3A4028 /* LampParametersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3729CC6053F04F14DD848F /* LampParametersTests.swift */; };
 		59BA42AB34C844457DCF7B17 /* SolidScanObjectEvidenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49BCFDD259C9070ED8BDD94D /* SolidScanObjectEvidenceTests.swift */; };
 		5A30F2C87220A74C3D5DA241 /* AddedRoomObjectsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 34BC1FCD839C7FD6EFFF967D /* AddedRoomObjectsTests.swift */; };
@@ -231,6 +235,7 @@
 		69751215B890A78A1B063875 /* BedHeadboardStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3248CA07567D5178DD5254BF /* BedHeadboardStyle.swift */; };
 		6BCAA5A2E02DC5CD0BBBF75E /* SceneShowcaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5956427DD17E673396323DA4 /* SceneShowcaseView.swift */; };
 		6C813BB0C54868AE039B6E7D /* FurnitureSurfaceColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 657D7A6B82BB198660FB87AD /* FurnitureSurfaceColor.swift */; };
+		6D731E909ABD725CA858DF1B /* HomeRefinedLampEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 242D3F8D7A26FA7B1F98B273 /* HomeRefinedLampEditor.swift */; };
 		6D83213F7C2F8D049FDB5639 /* WholeHomeLayoutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B6620F1F20984B05A176F7B /* WholeHomeLayoutView.swift */; };
 		6E21F30D5464038896CE553B /* RealityFirstPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C04CDA878FE0569CF3C5C905 /* RealityFirstPresentationTests.swift */; };
 		6EB663F6DC0CA3C346AEF36A /* NativeAreaViewpoints.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BB65A13C2ECCDF752CD6405 /* NativeAreaViewpoints.swift */; };
@@ -257,6 +262,7 @@
 		7C09E881BF476365E110B744 /* DeviceMappingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBFB13DB1E089502FE7B95A6 /* DeviceMappingView.swift */; };
 		7C26AB83D967B7FE6987360B /* DebugFloorPlanTraceProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C96D4EAB4E65784309BA0C2 /* DebugFloorPlanTraceProbe.swift */; };
 		7C29CD0DC348D4820C8CDDF3 /* FurnitureLampRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D95B6F9178F300795A3BD0 /* FurnitureLampRenderer.swift */; };
+		7EC034C1D6A95D5C0B249275 /* HomeRefinedLamp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 772C95CCB3F6C09C70C07570 /* HomeRefinedLamp.swift */; };
 		7EFEC61644AC4B6DC35BC8CD /* DeviceControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = E412E7D43DC850C78FB6A4BE /* DeviceControl.swift */; };
 		801F7356A138B1807EC30E02 /* ScanRoomStructureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA505AFACDBA5375D13C2657 /* ScanRoomStructureTests.swift */; };
 		80AA01F7B8A5A64E5072479C /* HomeDesignRun.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137C9A8654486A8960478F09 /* HomeDesignRun.swift */; };
@@ -355,6 +361,7 @@
 		AC170EFE2A864C92DD037DC8 /* CartoonWindows.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E1CD8ECFFD9C0C00FB298C3 /* CartoonWindows.swift */; };
 		AC8F9F083651DE4259A34E6A /* HomeFloorPlanFiles.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18EBC99EF60AAEA2484B6D41 /* HomeFloorPlanFiles.swift */; };
 		AD00565D997845F5C23372D6 /* SceneObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA98E6F76B13A796DDA89FFF /* SceneObjects.swift */; };
+		AD0ABEEC175D3BD099938B26 /* DebugRefinedModelInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72C8B58B81383EFF20CFA677 /* DebugRefinedModelInstaller.swift */; };
 		AD41054F2828ED1568022357 /* HomeControlCenter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B9DA011082AE146B74D4354 /* HomeControlCenter.swift */; };
 		ADB3D14205218D9E35B5EB94 /* FurnitureModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0418AA5196CE6462309AC769 /* FurnitureModelTests.swift */; };
 		AE1B5D8E8943A5DFC8B2B79A /* ReferenceColorPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE59FD719D79501CE1644E62 /* ReferenceColorPicker.swift */; };
@@ -379,6 +386,7 @@
 		B7836B792E08928528711BCB /* HomeMaterialDecorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6057AF9557B652C1A65139EC /* HomeMaterialDecorTests.swift */; };
 		B79348C5053AEEB830AE319F /* HomeGeneratedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DA458750314CAD301A294D /* HomeGeneratedModel.swift */; };
 		B7B02025C7A4909994FD6F15 /* InteriorWalls.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0DDF058F029822A2BA44CDB /* InteriorWalls.swift */; };
+		B7C300BEC29DF845C0899FCE /* HomeRefinedLampRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3D006A66C76E29F1A23977 /* HomeRefinedLampRenderer.swift */; };
 		B8F4E458408D0B40A6202EB1 /* SolidScanMeshTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 548B18D9605B3030413B68C5 /* SolidScanMeshTests.swift */; };
 		B93F7C8BD3F6002B52C8ED41 /* ReferenceSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = B716ED900336182C6B4840F3 /* ReferenceSources.swift */; };
 		B960E9C1EFCF05C94DD36E95 /* CuteHomeBedReferenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A944A957EEC467379F523003 /* CuteHomeBedReferenceTests.swift */; };
@@ -466,6 +474,7 @@
 		E1DA4D23D1954E687E526F5B /* SceneDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773F5B010BBD6292B3E38FA4 /* SceneDocument.swift */; };
 		E231B9833EA74C040C9DCE6D /* ScenePresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89B6954C5C3AC76999A80674 /* ScenePresentation.swift */; };
 		E28563E4B2EE5D4A54865496 /* FloorPlanTracingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 164394E93354255E77ED0239 /* FloorPlanTracingTests.swift */; };
+		E2FFBE3D595035E835CE30EA /* HomeRefinedLampRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF3D006A66C76E29F1A23977 /* HomeRefinedLampRenderer.swift */; };
 		E34CDFDF112244CBAF20F306 /* HomeDesignService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC08E8D7C1F47AD1D9031CF3 /* HomeDesignService.swift */; };
 		E3624308689BC0F64BB6864B /* SceneShowcaseImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BBE2C108B3D00D23C9FD7DF /* SceneShowcaseImage.swift */; };
 		E409A26808297CBEAAD4F02C /* HomeMiniatureLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DC27ED60DB304C9B7057574 /* HomeMiniatureLibrary.swift */; };
@@ -503,6 +512,7 @@
 		F1D43A880DC87B6F6D48CD38 /* HomeMiniatureDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = B530773BBC44FA1D80E3AA43 /* HomeMiniatureDetails.swift */; };
 		F234FFE5874259D1438C39FA /* DebugHomeGeneratorProbe.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2855BF1A7FCF831029AF32FC /* DebugHomeGeneratorProbe.swift */; };
 		F2711C643AE3E77ACC52B9A6 /* LampPresets.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEBE616B9598B66EFA2AABD6 /* LampPresets.swift */; };
+		F65916EDFAB5A5F8608DD127 /* HomeRefinedModelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BD7B79584CE18EE7DF25301 /* HomeRefinedModelView.swift */; };
 		F6E18C04CEC9DAC4B7B9D77F /* SolidScanRecoveryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 81FB7ED17090394DA04AE5B3 /* SolidScanRecoveryTests.swift */; };
 		F7ACBF778A1747E2D2590143 /* FurnitureLampRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D95B6F9178F300795A3BD0 /* FurnitureLampRenderer.swift */; };
 		F800C5ADE4235E09640BED5A /* SceneTransfer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84407069BB4484586FD97EBD /* SceneTransfer.swift */; };
@@ -515,6 +525,7 @@
 		FB772F39F22E6EF1F11F9EBA /* BedAppearanceRecipeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D39EDC55E7AE974460811764 /* BedAppearanceRecipeTests.swift */; };
 		FB803336839F73AC6C78DE18 /* SolidScanDepthFilterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A79A1192FACC8D18CCFC674D /* SolidScanDepthFilterTests.swift */; };
 		FD464F246E6B569E1C199A46 /* FurnitureColorControls.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4EA4627A6DF60EECC4EA7E /* FurnitureColorControls.swift */; };
+		FDD97AC937B0623989410F86 /* HomeRefinedModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100DADE74C161B72E263F888 /* HomeRefinedModel.swift */; };
 		FDF787AE3ED874F7AAA3D361 /* SceneMaterialMatchingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B2E7E9D3FAF0FA75464386 /* SceneMaterialMatchingTests.swift */; };
 		FEF87106161C2ACCDF1591D2 /* FurnitureModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BB170A15D1B6D5AC50A53D /* FurnitureModels.swift */; };
 		FF2255E5EE3E9785C7776BEB /* SceneObjectTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA90C418EE1999F0A23DE373 /* SceneObjectTests.swift */; };
@@ -541,6 +552,7 @@
 		0E7F521ECAC98472C67ED2C7 /* InteriorWallTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteriorWallTests.swift; sourceTree = "<group>"; };
 		0F2C8710E875A5C8A9133B18 /* SceneSurfaceTexture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneSurfaceTexture.swift; sourceTree = "<group>"; };
 		0FAFFE5F1CF66E707CCE0771 /* InteriorWallEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteriorWallEditor.swift; sourceTree = "<group>"; };
+		100DADE74C161B72E263F888 /* HomeRefinedModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedModel.swift; sourceTree = "<group>"; };
 		10A3CB67C89355F366E8E209 /* FurnitureSafetySceneTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureSafetySceneTests.swift; sourceTree = "<group>"; };
 		116746146DAE03AE75557286 /* HomePositionedPhotoCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePositionedPhotoCapture.swift; sourceTree = "<group>"; };
 		11D6E6246781017E4710769D /* HomeCaptureCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCaptureCheckpoint.swift; sourceTree = "<group>"; };
@@ -567,6 +579,7 @@
 		212CF50890A1848FC49A8E35 /* FurnitureVisibleGeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureVisibleGeometryTests.swift; sourceTree = "<group>"; };
 		21FB26E11276C0F5DF5BB73E /* BedHeadboardStyleTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedHeadboardStyleTests.swift; sourceTree = "<group>"; };
 		230C69C79B79FCB744CB9840 /* NativeRoomTileTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRoomTileTests.swift; sourceTree = "<group>"; };
+		242D3F8D7A26FA7B1F98B273 /* HomeRefinedLampEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedLampEditor.swift; sourceTree = "<group>"; };
 		24ED5B894BB51864F08C2B83 /* FurnitureColorProposalView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureColorProposalView.swift; sourceTree = "<group>"; };
 		250F55CC1559A6DD282DC407 /* SceneHistory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneHistory.swift; sourceTree = "<group>"; };
 		2853EC44ACB1EFFD653CF154 /* HomeGeneratedModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeGeneratedModelTests.swift; sourceTree = "<group>"; };
@@ -647,6 +660,7 @@
 		5A9C46B749FCB88FCF540DAF /* HomeShellContextTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeShellContextTests.swift; sourceTree = "<group>"; };
 		5B12764E1F4E0E8232C80082 /* NativeRoomArchive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NativeRoomArchive.swift; sourceTree = "<group>"; };
 		5B5BAD67F626B67722945708 /* HomeCaptureCheckpointTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeCaptureCheckpointTests.swift; sourceTree = "<group>"; };
+		5BD7B79584CE18EE7DF25301 /* HomeRefinedModelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedModelView.swift; sourceTree = "<group>"; };
 		5C8949DB61009CB770511596 /* HomeFloorPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeFloorPlan.swift; sourceTree = "<group>"; };
 		5CFD69035C0F64E34E8A53B8 /* MenuBarApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarApp.swift; sourceTree = "<group>"; };
 		5D4B98488ABA35B017E71B30 /* WholeHomePackage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WholeHomePackage.swift; sourceTree = "<group>"; };
@@ -680,12 +694,14 @@
 		6CC68718F8FEB40483D402C6 /* ObjectReferenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObjectReferenceTests.swift; sourceTree = "<group>"; };
 		7049F2372C8C133B41E1D1F2 /* OpeningFixtureCompatibilityTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpeningFixtureCompatibilityTests.swift; sourceTree = "<group>"; };
 		7247DC8FBF09E0E46BFEA3D1 /* FurnitureShapeCorrection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureShapeCorrection.swift; sourceTree = "<group>"; };
+		72C8B58B81383EFF20CFA677 /* DebugRefinedModelInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugRefinedModelInstaller.swift; sourceTree = "<group>"; };
 		735C4076F9730D8B28237F78 /* FurnitureLampControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureLampControlView.swift; sourceTree = "<group>"; };
 		7367C9F4D300331DD0D71B08 /* ScanArchiveCRC32.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanArchiveCRC32.swift; sourceTree = "<group>"; };
 		748B1DF217BC917184F214F0 /* SceneToonOutlines.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneToonOutlines.swift; sourceTree = "<group>"; };
 		7492BB55BDF8309206C35153 /* BedPhotoAppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BedPhotoAppearanceTests.swift; sourceTree = "<group>"; };
 		74B143F68DC9FFE6F8387D51 /* SolidScanFurnitureCandidateTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolidScanFurnitureCandidateTests.swift; sourceTree = "<group>"; };
 		74D0BF287EF590840F59A895 /* SeatingPhotoAppearance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeatingPhotoAppearance.swift; sourceTree = "<group>"; };
+		772C95CCB3F6C09C70C07570 /* HomeRefinedLamp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedLamp.swift; sourceTree = "<group>"; };
 		773F5B010BBD6292B3E38FA4 /* SceneDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDocument.swift; sourceTree = "<group>"; };
 		777F09B18AB40F42C45DA7C5 /* ScanPhotoColorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanPhotoColorTests.swift; sourceTree = "<group>"; };
 		77E39F64F29914A69F3EC1DA /* HomeLocalMiniature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeLocalMiniature.swift; sourceTree = "<group>"; };
@@ -763,6 +779,7 @@
 		ADE076BDA0289127EA2C1B8F /* FloorPlanTracingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FloorPlanTracingView.swift; sourceTree = "<group>"; };
 		AE1B7E8E39652A766BF58EA1 /* SceneQRScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneQRScanner.swift; sourceTree = "<group>"; };
 		AE297838026FFDE6C436DD47 /* FreeFurnitureImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FreeFurnitureImport.swift; sourceTree = "<group>"; };
+		AF3D006A66C76E29F1A23977 /* HomeRefinedLampRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedLampRenderer.swift; sourceTree = "<group>"; };
 		AF555C82F7BD0ECAC5AD76F8 /* ManualRoom.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualRoom.swift; sourceTree = "<group>"; };
 		AF6AA60BC144708182A3C6EC /* SolidScanPhotoEvidenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolidScanPhotoEvidenceTests.swift; sourceTree = "<group>"; };
 		B0E798D655BE75AB6669C980 /* LampAdjustmentExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LampAdjustmentExecutor.swift; sourceTree = "<group>"; };
@@ -827,6 +844,7 @@
 		D9CF095F71A51ECA49C319B3 /* HomeLocalMiniatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeLocalMiniatureTests.swift; sourceTree = "<group>"; };
 		DA0FB59F864A818D66A32FE1 /* FurnitureSceneRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureSceneRenderer.swift; sourceTree = "<group>"; };
 		DA2136C4C8E7903EF8A90479 /* FurnitureCropGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureCropGeometry.swift; sourceTree = "<group>"; };
+		DA243CE877A7E5FBDE93BEDE /* HomeRefinedLampTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedLampTests.swift; sourceTree = "<group>"; };
 		DA505AFACDBA5375D13C2657 /* ScanRoomStructureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanRoomStructureTests.swift; sourceTree = "<group>"; };
 		DAC2EFB9700827637DE74E88 /* HomeBuiltInGroupingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeBuiltInGroupingTests.swift; sourceTree = "<group>"; };
 		DB6A6DA68A14534063DE4468 /* CuteHomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CuteHomeScreen.swift; sourceTree = "<group>"; };
@@ -872,6 +890,7 @@
 		F6F156216170887AD1E25537 /* SceneAppearanceDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneAppearanceDraft.swift; sourceTree = "<group>"; };
 		F7036D677FB081D9237269C7 /* WholeHomeStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WholeHomeStore.swift; sourceTree = "<group>"; };
 		F759ED22E84AAE635B9B9363 /* HomeWindowMeshes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeWindowMeshes.swift; sourceTree = "<group>"; };
+		F76172C87035160D6C3E180D /* HomeRefinedModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeRefinedModelTests.swift; sourceTree = "<group>"; };
 		F7DDDE64A54ED6148E2AB6C6 /* FurnitureAdditionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FurnitureAdditionView.swift; sourceTree = "<group>"; };
 		F88F7D1462259B1E3948B07D /* SolidScanPhotoTextures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolidScanPhotoTextures.swift; sourceTree = "<group>"; };
 		F96BA05CDA01308B5AD65EDD /* ReferencePaletteTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReferencePaletteTests.swift; sourceTree = "<group>"; };
@@ -974,6 +993,8 @@
 				D9CF095F71A51ECA49C319B3 /* HomeLocalMiniatureTests.swift */,
 				6057AF9557B652C1A65139EC /* HomeMaterialDecorTests.swift */,
 				E8BCC088DBF16F3BE3A182A4 /* HomeMiniatureQualityTests.swift */,
+				DA243CE877A7E5FBDE93BEDE /* HomeRefinedLampTests.swift */,
+				F76172C87035160D6C3E180D /* HomeRefinedModelTests.swift */,
 				5A9C46B749FCB88FCF540DAF /* HomeShellContextTests.swift */,
 				0C2C854C32A47FE23F24BBD6 /* HomeStructureDraftTests.swift */,
 				982DA9C71C17CE0072091FCB /* HomeWindowDetailsTests.swift */,
@@ -1083,6 +1104,7 @@
 				D058C6388DF129324E457650 /* DebugModelingWorkspaceProbe.swift */,
 				C8BFFB8803A2F713CA002582 /* DebugNativeRoomProbe.swift */,
 				FB6EE935C8C2ED324B8DF5F5 /* DebugNativeTextureProbe.swift */,
+				72C8B58B81383EFF20CFA677 /* DebugRefinedModelInstaller.swift */,
 				525A3A332B4983EB7B61CF6A /* DebugRoomWorkflowProbe.swift */,
 				94A7ADC23DE576EA298231E3 /* DebugScanGuidanceProbe.swift */,
 				8C0A504872ED44CFAE5C9026 /* DebugSimpleHomeCapture.swift */,
@@ -1155,6 +1177,11 @@
 				F233FD7CD9A89414C650FB9D /* HomeMiniaturePresentation.swift */,
 				A68916929DE70C821D1204D6 /* HomeMiniaturePreview.swift */,
 				F0E5B4D83903E636B3391E42 /* HomeMiniatureStudio.swift */,
+				772C95CCB3F6C09C70C07570 /* HomeRefinedLamp.swift */,
+				242D3F8D7A26FA7B1F98B273 /* HomeRefinedLampEditor.swift */,
+				AF3D006A66C76E29F1A23977 /* HomeRefinedLampRenderer.swift */,
+				100DADE74C161B72E263F888 /* HomeRefinedModel.swift */,
+				5BD7B79584CE18EE7DF25301 /* HomeRefinedModelView.swift */,
 				79EA4C3A02A3A216D8CC902C /* HomeRenderStyleView.swift */,
 				B69CAE234CD802FEE4EB6C24 /* HomeRoomPhotos.swift */,
 				CD602658CEF2ACBAE25D408F /* HomeRoomPhotosView.swift */,
@@ -1535,6 +1562,11 @@
 				3A190BC51705E9B620D7CFC0 /* HomeMiniaturePreview.swift in Sources */,
 				1CBFA9CBA0839D9834FF99C0 /* HomeMiniatureQualityTests.swift in Sources */,
 				2A5A53A1C13CAF0AB744577E /* HomeMiniatureStudio.swift in Sources */,
+				30EAA1C63122842AEA9BDB8F /* HomeRefinedLamp.swift in Sources */,
+				E2FFBE3D595035E835CE30EA /* HomeRefinedLampRenderer.swift in Sources */,
+				578D2D823F003C90EDE8D5BE /* HomeRefinedLampTests.swift in Sources */,
+				1C2ABF912018A9621317039C /* HomeRefinedModel.swift in Sources */,
+				32D22ADD1716D1E022A304B1 /* HomeRefinedModelTests.swift in Sources */,
 				66C33825E1F1A6CC25FAA49D /* HomeRoomPhotos.swift in Sources */,
 				8461C93C1DA57B10D92F8619 /* HomeSceneToon.metal in Sources */,
 				4D3BDCFD3B2F938E28F6AA7F /* HomeShellContext.swift in Sources */,
@@ -1743,6 +1775,7 @@
 				193A6D0FDBD91AA9000CAB86 /* DebugModelingWorkspaceProbe.swift in Sources */,
 				47E4AC02A567528B80177F76 /* DebugNativeRoomProbe.swift in Sources */,
 				B730DB8597FC104612AD3512 /* DebugNativeTextureProbe.swift in Sources */,
+				AD0ABEEC175D3BD099938B26 /* DebugRefinedModelInstaller.swift in Sources */,
 				5B9B8F19BA13BCC7478C5F8F /* DebugRoomWorkflowProbe.swift in Sources */,
 				F99FFD0C519553FBBE527311 /* DebugScanGuidanceProbe.swift in Sources */,
 				E8B830AD7BECE6CA36ED695C /* DebugSimpleHomeCapture.swift in Sources */,
@@ -1818,6 +1851,11 @@
 				8DBAF320481C8991DEE2D49A /* HomeMiniaturePreview.swift in Sources */,
 				C9AD52FEFCED271EE4AD14EB /* HomeMiniatureStudio.swift in Sources */,
 				13E778A9F615B9539EBA6537 /* HomePositionedPhotoCapture.swift in Sources */,
+				7EC034C1D6A95D5C0B249275 /* HomeRefinedLamp.swift in Sources */,
+				6D731E909ABD725CA858DF1B /* HomeRefinedLampEditor.swift in Sources */,
+				B7C300BEC29DF845C0899FCE /* HomeRefinedLampRenderer.swift in Sources */,
+				FDD97AC937B0623989410F86 /* HomeRefinedModel.swift in Sources */,
+				F65916EDFAB5A5F8608DD127 /* HomeRefinedModelView.swift in Sources */,
 				0048A978060D1E09E2B0879E /* HomeRenderStyleView.swift in Sources */,
 				71599F3FF53D140D22676397 /* HomeRoomPhotos.swift in Sources */,
 				B329B4D122A2C6D12F0527D7 /* HomeRoomPhotosView.swift in Sources */,

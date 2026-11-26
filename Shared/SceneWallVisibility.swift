@@ -52,7 +52,7 @@ enum SceneCutawayGeometry {
         restore();nodes=[:];enabled=[:];renderNodes=[];matches=[:];matchKey=nil
         func visit(_ node:Entity) {
             guard !SceneToonOutlines.isOutline(node) else { return }
-            if node.components[ModelComponent.self] != nil {
+            if node.components[ModelComponent.self] != nil || node.name.hasPrefix("HSWall_") {
                 let key=UUID().uuidString,matrix=node.transformMatrix(relativeTo:root)
                 nodes[key]=node;enabled[key]=node.isEnabled
                 renderNodes.append(.init(key:key,name:node.name,transform:(0..<4).flatMap { c in (0..<4).map { Double(matrix[c][$0]) } }))
@@ -65,10 +65,21 @@ enum SceneCutawayGeometry {
         for key in hiddenKeys { nodes[key]?.isEnabled=enabled[key] ?? true }
         hiddenKeys=[];hiddenIDs=[];hiddenCount=0
     }
-    func apply(catalog:SceneObjectCatalog?,camera:[Double],cutaway:Bool) {
+    func apply(catalog:SceneObjectCatalog?,camera:[Double],cutaway:Bool,names:[UUID:String]?=nil) {
         guard cutaway,let catalog else { restore();return }
-        let key="\(catalog.sceneID):\(catalog.scanDigest):\(catalog.modelDigest)"
-        if matchKey != key { restore();matchKey=key;matches=SceneMaterialMatching.match(objects:catalog.objects,nodes:renderNodes) }
+        let key="\(catalog.sceneID):\(catalog.scanDigest):\(catalog.modelDigest):\(names?.sorted{$0.key.uuidString<$1.key.uuidString}.map{"\($0.key):\($0.value)"}.joined(separator:",") ?? "")"
+        if matchKey != key {
+            restore();matchKey=key
+            if let names {
+                matches=[:]
+                for wall in catalog.objects where wall.kind == .wall {
+                    guard let name=names[wall.id] else { continue }
+                    let candidates=renderNodes.filter{$0.name==name}
+                    if candidates.count==1 { matches[wall.id]=candidates[0].key }
+                }
+                matches=matches.filter { item in matches.values.filter{$0==item.value}.count==1 }
+            } else { matches=SceneMaterialMatching.match(objects:catalog.objects,nodes:renderNodes) }
+        }
         let ids=SceneCutawayGeometry.hiddenObjects(catalog:catalog,camera:camera,previous:hiddenIDs,eligibleWalls:Set(matches.keys))
         let fixtureKeys=renderNodes.filter { node in OpeningFixtureBuilder.objectID(in:node.name).map { ids.contains($0) } ?? false }.map(\.key)
         let desired=Set(ids.compactMap { matches[$0] }).union(fixtureKeys)

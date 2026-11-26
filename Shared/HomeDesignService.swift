@@ -36,7 +36,18 @@ enum HomeDesignServiceFailure:LocalizedError {
     case invalid,connection,stale,notFound,message(String)
     var errorDescription:String? { switch self { case .invalid:return "生成资料或服务连接无法验证。";case .connection:return "无法连接生成服务，请核对连接后重试；原资料仍保留。";case .stale:return "户型或照片已变化，请返回重新准备方案。";case .notFound:return "任务尚未建立。";case .message(let text):return text } }
 }
-struct HomeGeneratorCapability:Decodable { let configured:Bool;let provider:String;let visionModel:String;let imageModel:String;let threeDConfigured:Bool;let message:String;let styleDigest:String }
+struct HomeGeneratorCapability:Decodable {
+    let configured:Bool;let provider:String;let visionModel:String;let imageModel:String
+    let threeDConfigured:Bool;let message:String;let styleDigest:String
+    let generationMode:String?
+    let roomAppearanceVersion:String?
+
+    var canGenerateInterior:Bool {
+        configured && threeDConfigured && styleDigest == HomeDesignSubmission.styleDigest &&
+        generationMode == "experimental-geometry-recipe" &&
+        roomAppearanceVersion == HomeRoomAppearanceContract.version
+    }
+}
 #if DEBUG
 enum HomeDesignProbePolicy {
     static func readOnly(arguments:[String])->Bool { arguments.contains("--analysis-quote-only") || arguments.contains("--analysis-resume-page") }
@@ -47,13 +58,15 @@ struct HomeDesignAnalysisReuse:Codable,Equatable {
     let referencePhotoIDs:[UUID];let retainedPhotoCount:Int
 }
 enum HomeRoomAppearanceContract {
-    static let version="room-photo-appearance-v2"
+    static let version="room-photo-appearance-v3"
+    static let windowVersion="accepted-window-appearance-v1"
     static let rendererVersion="fixed-room-cutaway-v1"
     static func supports(_ estimate:HomeDesignEstimate)->Bool {
-        estimate.generationMode=="experimental-geometry-recipe" && estimate.roomAppearanceVersion==version
+        estimate.generationMode=="experimental-geometry-recipe" &&
+        estimate.roomAppearanceVersion==version && estimate.rendererVersion==rendererVersion
     }
     static func readable(_ estimate:HomeDesignEstimate)->Bool {
-        estimate.generationMode=="experimental-geometry-recipe" && ["room-photo-appearance-v1",version].contains(estimate.roomAppearanceVersion ?? "")
+        estimate.generationMode=="experimental-geometry-recipe" && ["room-photo-appearance-v1","room-photo-appearance-v2",version].contains(estimate.roomAppearanceVersion ?? "")
     }
 }
 struct HomeDesignEstimate:Codable {
@@ -81,6 +94,7 @@ struct HomeDesignEstimate:Codable {
     var geometryRecipeVersion:String?=nil
     var rendererVersion:String?=nil
     var roomAppearanceVersion:String?=nil
+    var windowAppearanceVersion:String?=nil
     var scenePreviewVersion:String?=nil
     var sceneReferenceVersion:String?=nil
     var sceneGenerationUnit:String?=nil
@@ -134,13 +148,14 @@ struct HomeDesignEstimate:Codable {
             guard appearanceRepresentationVersion=="surface-aware-v2" ? sourceContextVersion=="source-context-v1":sourceContextVersion==nil else { throw HomeDesignServiceFailure.invalid }
         }
         if generationMode=="experimental-geometry-recipe" {
+            guard windowAppearanceVersion==nil || windowAppearanceVersion==HomeRoomAppearanceContract.windowVersion else { throw HomeDesignServiceFailure.invalid }
             guard geometryRecipeVersion=="blender-room-plan-v1",["fixed-layout-preview-v1",HomeRoomAppearanceContract.rendererVersion].contains(rendererVersion ?? ""),
                   roomAppearanceVersion==nil || roomAppearanceVersion==HomeRoomAppearanceContract.version,
                   roomObjectCounts==snapshot.layout.rooms.map({ $0.furniture.count }),maximumProviderCalls==roomCount,
                   imageCount==0,pricingImageUnits==0,analysisReuseVersion==nil,analysisReuses==nil,analysisCallCount==nil,
                   analysisProofDigest==nil,atlasCameraVersion==nil,atlasCapacity==nil,compositionVersion==nil else { throw HomeDesignServiceFailure.invalid }
             if rendererVersion==HomeRoomAppearanceContract.rendererVersion,roomAppearanceVersion != HomeRoomAppearanceContract.version { throw HomeDesignServiceFailure.invalid }
-        } else if geometryRecipeVersion != nil || rendererVersion != nil || roomAppearanceVersion != nil { throw HomeDesignServiceFailure.invalid }
+        } else if geometryRecipeVersion != nil || rendererVersion != nil || roomAppearanceVersion != nil || windowAppearanceVersion != nil { throw HomeDesignServiceFailure.invalid }
         if generationMode==HomeMiniaturePreviewContract.mode {
             guard scenePreviewVersion==HomeMiniaturePreviewContract.version,sceneReferenceVersion==HomeMiniaturePreviewContract.referenceVersion,
                   sceneGenerationUnit==(roomCount==1 ? "room":"home"),presentation=="oblique-cutaway",
@@ -223,12 +238,56 @@ struct HomeDesignServiceStatus:Decodable {
     let review:HomeDesignReview?
     let appearanceReview:HomeDesignAppearanceReview?
     let photoReview:HomeDesignPhotoReview?
+    let canResumeLocalRender:Bool?
+}
+/// Binds retained automatic-frame depth to its image and submitted camera.
+/// This is capture provenance, not proof of furniture identity or visibility.
+struct HomeDesignDepthEvidence:Codable {
+    let version:String
+    let frameID:UUID
+    let photoDigest:String
+    let depthDigest:String
+    let timestamp:Double
+    let coordinateSessionID:UUID
+    let imageWidth:Int
+    let imageHeight:Int
+    let orientation:String
+    let sourceDepthDigest:String
+    let sourceWidth:Int
+    let sourceHeight:Int
+    let reduction:String
+
+    /// Select an existing centre measurement only when every source pixel in
+    /// its cell is valid and agrees. Never average, interpolate or fill holes.
+    static func transport(_ source:ScanReferenceDepth)->ScanReferenceDepth? {
+        guard source.isValid else { return nil }
+        if max(source.width,source.height)<=96 { return source }
+        let scale=96.0/Double(max(source.width,source.height))
+        let width=max(1,Int((Double(source.width)*scale).rounded())),height=max(1,Int((Double(source.height)*scale).rounded()))
+        var bytes=Data();bytes.reserveCapacity(width*height*2)
+        for y in 0..<height { for x in 0..<width {
+            let x0=x*source.width/width,x1=(x+1)*source.width/width
+            let y0=y*source.height/height,y1=(y+1)*source.height/height
+            var low=Double.infinity,high=0.0,valid=true
+            for yy in y0..<y1 { for xx in x0..<x1 {
+                if let value=source.meters(x:xx,y:yy) { low=min(low,value);high=max(high,value) }
+                else { valid=false }
+            } }
+            let center=source.meters(x:(x0+x1-1)/2,y:(y0+y1-1)/2)
+            let sample:UInt16
+            if valid,let center,high-low<=max(0.035,center*0.015)+1e-9 { sample=UInt16((center*1000).rounded()) }
+            else { sample=0 }
+            bytes.append(UInt8(sample & 255));bytes.append(UInt8(sample >> 8))
+        } }
+        return .init(width:width,height:height,millimeters:bytes)
+    }
 }
 struct HomeDesignPhotoDescriptor:Codable {
     let id:UUID;let roomID:UUID;let layoutID:UUID;let digest:String;let width:Int;let height:Int;let bytes:Int
     let pose:HomePhotoPose?;let depthDigest:String?
     var poseAlignment:HomePhotoLayoutAlignment?=nil
     var poseAlignmentStatus:String?=nil
+    var depthEvidence:HomeDesignDepthEvidence?=nil
 }
 struct HomeDesignSubmission {
     static let styleDigest=HomeStructureDraft.digest(Data("HS-LOOK-001/2026-10-27/v1|c7bf9160315e96c065e1088abe10e0be4a79dffcd6dcf08a21b4900dd2b3e6c8|soft-comic-clutter-v1".utf8))
@@ -259,8 +318,19 @@ struct HomeDesignSubmission {
                 alignment=HomePhotoLayoutAlignment.infer(raw:raw,room:room,layout:current,roomDigest:record.digest,camera:camera)
                 pose=alignment?.mapped(camera)
             }
-            return .init(id:photo.id,roomID:photo.roomID,layoutID:photo.layoutID,digest:photo.digest,width:photo.width,height:photo.height,bytes:size,pose:pose,depthDigest:photo.pose?.depth?.fingerprint,
-                poseAlignment:alignment,poseAlignmentStatus:photo.pose==nil ? nil:pose==nil ? "appearance-reference-only":"matched-source-objects")
+            var depthEvidence:HomeDesignDepthEvidence?
+            // Bound metadata size without requiring users to recapture older
+            // full-resolution depth. Preserve the original archive unchanged.
+            if let frameID=photo.automaticFrameID,let mapped=pose,let original=mapped.depth,
+               let depth=HomeDesignDepthEvidence.transport(original) {
+                pose?.depth=depth
+                depthEvidence = .init(version:"automatic-frame-depth-v2",frameID:frameID,photoDigest:photo.digest,
+                    depthDigest:depth.fingerprint,timestamp:mapped.timestamp,coordinateSessionID:mapped.coordinateSessionID,
+                    imageWidth:photo.width,imageHeight:photo.height,orientation:"raw-sensor",sourceDepthDigest:original.fingerprint,
+                    sourceWidth:original.width,sourceHeight:original.height,reduction:original==depth ? "none":"conservative-cell-center-v1")
+            } else { pose?.depth=nil }
+            return .init(id:photo.id,roomID:photo.roomID,layoutID:photo.layoutID,digest:photo.digest,width:photo.width,height:photo.height,bytes:size,pose:pose,depthDigest:pose?.depth?.fingerprint ?? photo.pose?.depth?.fingerprint,
+                poseAlignment:alignment,poseAlignmentStatus:photo.pose==nil ? nil:pose==nil ? "appearance-reference-only":"matched-source-objects",depthEvidence:depthEvidence)
         }
         let encoder=JSONEncoder();encoder.outputFormatting=[.sortedKeys]
         let layoutData=try RoomStructureResources.fingerprint(current),photosData=try encoder.encode(photos)
@@ -297,6 +367,7 @@ struct HomeDesignSubmission {
     func estimateBody()->[String:Any] {
         var body:[String:Any]=["inputDigest":inputs.digest,"roomCount":layout.rooms.count,"objectCount":objectCount,"roomObjectCounts":layout.rooms.map { $0.furniture.count },"roomViewCounts":layout.rooms.map { HomeDesignGeometry.viewCounts($0) },"photoCount":photos.count,"photoBytes":photoBytes,"supportsUnpricedProxy":true,"supportsSurfaceAwareAtlas":true,"supportsSourceContext":true,"supportsCameraBatches":true,"supportsGeometryRecipe":true,"supportsRoomPhotoAppearance":HomeRoomAppearanceContract.version]
         body["supportsMiniatureScene"]=HomeMiniaturePreviewContract.version
+        body["supportsWindowAppearance"]=true
         if let proof=analysisSourceProof() { body["analysisSource"]=proof };return body
     }
     func jobBody(request:HomeDesignRequest,estimate:HomeDesignEstimate)throws->Data {

@@ -176,14 +176,16 @@ enum HomeLocalMiniature {
                 }
             }
             for (wi,item) in room.internalWalls.enumerated() {
-                let t=item.transform,h=item.dimensions[1],w=item.dimensions[0]
+                let t=item.transform,originalHeight=item.dimensions[1],w=item.dimensions[0]
+                var base=t;for axis in 0..<3 { base[12+axis] -= t[4+axis]*originalHeight/2 }
+                let h=min(originalHeight,floorY+room.height-base[13])
+                guard h>0.00001 else { continue }
                 guard let inverse=ScanPhotoProjection.matrix(t)?.inverse else { throw HomeDesignServiceFailure.invalid }
                 let openings=room.internalPassages.filter{ opening in room.internalOpeningWalls?.contains(where:{$0.wallID==item.id && $0.openingID==opening.id}) == true }
                 let holes=openings.map{ opening -> DoorwayRect in
                     let center=inverse*SIMD4(opening.transform[12],opening.transform[13],opening.transform[14],1)
-                    return .init(minX:center.x-opening.dimensions[0]/2,minY:center.y+h/2-opening.dimensions[1]/2,maxX:center.x+opening.dimensions[0]/2,maxY:center.y+h/2+opening.dimensions[1]/2)
+                    return .init(minX:center.x-opening.dimensions[0]/2,minY:center.y+originalHeight/2-opening.dimensions[1]/2,maxX:center.x+opening.dimensions[0]/2,maxY:center.y+originalHeight/2+opening.dimensions[1]/2)
                 }
-                var base=t;for axis in 0..<3 { base[12+axis] -= t[4+axis]*h/2 }
                 try wall(name:prefix+"Partition\(wi)",transform:base,width:w,height:h,thickness:max(0.08,item.dimensions[2]),holes:holes,color:color(item.id,"#DBDBD7"),meshes:&meshes,materials:&materials)
                 for opening in openings where opening.kind == .window { windows.append((prefix+"InnerWindow\(wi)",opening.transform,opening.dimensions[0],opening.dimensions[1])) }
             }

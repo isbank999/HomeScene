@@ -130,6 +130,7 @@ struct HomeDesignRun:Codable {
     var rejectedCandidate:HomeDesignReview?=nil
     var rejectedAppearanceCandidate:HomeDesignAppearanceReview?=nil
     var photoReview:HomeDesignPhotoReview?=nil
+    var canResumeLocalRender:Bool?=nil
     var model:HomeGeneratedRun?=nil
 }
 struct HomeDesignRunFiles {
@@ -394,10 +395,13 @@ struct HomeDesignRunFiles {
               plan["inputDigest"] as? String==snapshot.inputs.digest,plan["styleDigest"] as? String==snapshot.inputs.styleDigest,
               let rooms=plan["rooms"] as? [[String:Any]],rooms.count==snapshot.layout.rooms.count else { throw HomeDesignServiceFailure.invalid }
         var seen=Set<UUID>(),objectKeys=Set<String>(),partCount=0,wallArt=[String:[String:Any]]()
+        var materialPatches=[String:(spec:[String:Any],color:String,photo:HomeDesignPhotoDescriptor)]()
+        var windowTreatments=[String:(spec:[String:Any],wall:UUID)]()
+        var expectedWalls=[String:(material:String,refs:[String],coverage:[Double]?)]()
         var expectedFloors=[String:(region:HomeDesignGeometry.FloorRegion,material:String,refs:[String])]()
         for r in rooms {
             let base:Set<String>=["roomID","materials","wall","floor","objects"]
-            guard base.isSubset(of:Set(r.keys)),Set(r.keys).isSubset(of:base.union(["wallArt","floorFinishes"])),let rid=(r["roomID"] as? String).flatMap(UUID.init(uuidString:)),
+            guard base.isSubset(of:Set(r.keys)),Set(r.keys).isSubset(of:base.union(["wallArt","floorFinishes","wallFinishes","materialPatches","simplifiedObjects","windowTreatments"])),let rid=(r["roomID"] as? String).flatMap(UUID.init(uuidString:)),
                   let room=snapshot.layout.rooms.first(where:{ $0.id==rid }),seen.insert(rid).inserted,
                   let materials=r["materials"] as? [[String:Any]],(1...64).contains(materials.count),
                   let objects=r["objects"] as? [[String:Any]],objects.count==room.furniture.count else { throw HomeDesignServiceFailure.invalid }
@@ -426,6 +430,85 @@ struct HomeDesignRunFiles {
                 guard let refs=value as? [String],(1...24).contains(refs.count),Set(refs).count==refs.count else { return false }
                 return Set(refs).isSubset(of:photoIDs)
             }
+            if let value=r["simplifiedObjects"] {
+                guard let ids=value as? [String],Set(ids).count==ids.count,ids.allSatisfy({ id in
+                    guard let item=room.furniture.first(where:{$0.id.uuidString==id}) else { return false }
+                    return ["table","toilet"].contains(item.category) ||
+                        (["storage","cabinet","nightstand","coffeeTable","stool","shelf"].contains(item.category) && item.dimensions[0]*item.dimensions[2]<0.35 && item.dimensions[1]<=1.2)
+                }) else { throw HomeDesignServiceFailure.invalid }
+            }
+            let wallIDs=Set((room.plan.vertices.map(\.id)+room.internalWalls.map(\.id)).map(\.uuidString))
+            guard (r["windowTreatments"] != nil)==(estimate.windowAppearanceVersion==HomeRoomAppearanceContract.windowVersion) else { throw HomeDesignServiceFailure.invalid }
+            if let raw=r["windowTreatments"] {
+                guard let windows=raw as? [[String:Any]],windows.count<=16 else { throw HomeDesignServiceFailure.invalid }
+                for spec in windows {
+                    guard Set(spec.keys)==["openingID","frameMaterial","glassMaterial","sillMaterial","curtainMaterial","curtain","sillStyle","mullions","referencePhotoIDs"],
+                          let id=(spec["openingID"] as? String).flatMap(UUID.init(uuidString:)),
+                          ["none","open-long","open-short","roller"].contains(spec["curtain"] as? String ?? ""),
+                          ["none","thin","bay-sill"].contains(spec["sillStyle"] as? String ?? ""),let count=spec["mullions"] as? Int,(0...3).contains(count),refs(spec["referencePhotoIDs"]),
+                          ["frameMaterial","glassMaterial","sillMaterial","curtainMaterial"].allSatisfy({ key in (spec[key] as? String).map(materialIDs.contains) ?? false }) else { throw HomeDesignServiceFailure.invalid }
+                    let parent=room.plan.openings.first(where:{$0.id==id && $0.kind == .window})?.wallID ??
+                        (room.internalPassages.contains(where:{$0.id==id && $0.kind == .window}) ? room.internalOpeningWalls?.first(where:{$0.openingID==id})?.wallID:nil)
+                    guard let parent,wallIDs.contains(parent.uuidString),windowTreatments[rid.uuidString+"/"+id.uuidString]==nil else { throw HomeDesignServiceFailure.invalid }
+                    windowTreatments[rid.uuidString+"/"+id.uuidString]=(spec,parent)
+                }
+            }
+            if estimate.roomAppearanceVersion==HomeRoomAppearanceContract.version {
+                guard r["materialPatches"] != nil,r["wallFinishes"] != nil else { throw HomeDesignServiceFailure.invalid }
+            }
+            if let raw=r["wallFinishes"] {
+                guard let finishes=raw as? [[String:Any]],finishes.count<=256,let base=r["wall"] as? [String:Any] else { throw HomeDesignServiceFailure.invalid }
+                var overrides=[String:[String:Any]]()
+                var sideOverrides=[String:[String:Any]]()
+                for finish in finishes {
+                    let keys=Set(finish.keys)
+                    guard (keys==["wallID","material","referencePhotoIDs"] || keys==["wallID","side","material","referencePhotoIDs"] || keys==["wallID","side","coverage","material","referencePhotoIDs"]),let id=finish["wallID"] as? String,wallIDs.contains(id),
+                          let mid=finish["material"] as? String,materialIDs.contains(mid),refs(finish["referencePhotoIDs"]) else { throw HomeDesignServiceFailure.invalid }
+                    if finish["coverage"] != nil {
+                        guard let range=finish["coverage"] as? [Double],range.count==2,range.allSatisfy({$0.isFinite && (0...1).contains($0)}),range[1]-range[0]>=0.00001 else { throw HomeDesignServiceFailure.invalid }
+                    }
+                    if finish["side"] != nil {
+                        guard let side=finish["side"] as? String,["positive","negative"].contains(side),overrides[id]==nil,sideOverrides[id+"/"+side]==nil else { throw HomeDesignServiceFailure.invalid }
+                        sideOverrides[id+"/"+side]=finish
+                    } else {
+                        guard overrides[id]==nil,sideOverrides[id+"/positive"]==nil,sideOverrides[id+"/negative"]==nil else { throw HomeDesignServiceFailure.invalid }
+                        overrides[id]=finish
+                    }
+                }
+                for id in wallIDs {
+                    let finish=overrides[id] ?? base
+                    guard let mid=finish["material"] as? String,let ids=finish["referencePhotoIDs"] as? [String] else { throw HomeDesignServiceFailure.invalid }
+                    expectedWalls[rid.uuidString+"/"+id]=(mid,ids,nil)
+                }
+                for (key,finish) in sideOverrides {
+                    guard let mid=finish["material"] as? String,let ids=finish["referencePhotoIDs"] as? [String] else { throw HomeDesignServiceFailure.invalid }
+                    expectedWalls[rid.uuidString+"/"+key]=(mid,ids,finish["coverage"] as? [Double])
+                }
+            }
+            if let raw=r["materialPatches"] {
+                guard let patches=raw as? [[String:Any]],patches.count<=32 else { throw HomeDesignServiceFailure.invalid }
+                for spec in patches {
+                    guard Set(spec.keys)==["materialID","photoID","quad","quarterTurns","lighting","repeatMeters"],let mid=spec["materialID"] as? String,
+                          let material=materials.first(where:{$0["id"] as? String==mid}),let color=material["color"] as? String,
+                          let photo=snapshot.photos.first(where:{$0.roomID==rid && $0.id.uuidString==spec["photoID"] as? String}),
+                          let quad=spec["quad"] as? [[Double]],quad.count==4,quad.allSatisfy({$0.count==2 && $0.allSatisfy({$0.isFinite && (0...1).contains($0)})}),
+                          let turns=spec["quarterTurns"] as? Int,(0...3).contains(turns),["preserve","flatten-broad-shading"].contains(spec["lighting"] as? String ?? ""),
+                          let repeatMeters=spec["repeatMeters"] as? [Double],repeatMeters.count==2,repeatMeters.allSatisfy({$0.isFinite && (0.05...10).contains($0)}) else { throw HomeDesignServiceFailure.invalid }
+                    let key=rid.uuidString+"/"+mid
+                    guard materialPatches[key]==nil else { throw HomeDesignServiceFailure.invalid }
+                    var cited=false
+                    for f in [r["wall"],r["floor"]].compactMap({$0 as? [String:Any]})+(r["wallFinishes"] as? [[String:Any]] ?? [])+(r["floorFinishes"] as? [[String:Any]] ?? []) {
+                        if f["material"] as? String==mid,(f["referencePhotoIDs"] as? [String])?.contains(photo.id.uuidString)==true { cited=true }
+                    }
+                    for o in objects where (o["referencePhotoIDs"] as? [String])?.contains(photo.id.uuidString)==true {
+                        if (o["parts"] as? [[String:Any]] ?? []).contains(where:{$0["material"] as? String==mid || $0["seamMaterial"] as? String==mid}) { cited=true }
+                    }
+                    for w in r["windowTreatments"] as? [[String:Any]] ?? [] {
+                        if (w["referencePhotoIDs"] as? [String])?.contains(photo.id.uuidString)==true,["frameMaterial","glassMaterial","sillMaterial","curtainMaterial"].contains(where:{w[$0] as? String==mid}) { cited=true }
+                    }
+                    guard cited else { throw HomeDesignServiceFailure.invalid };materialPatches[key]=(spec,color,photo)
+                }
+            }
             for key in ["wall","floor"] {
                 guard let f=r[key] as? [String:Any],Set(f.keys)==["material","referencePhotoIDs"],let mid=f["material"] as? String,
                       materialIDs.contains(mid),refs(f["referencePhotoIDs"]) else { throw HomeDesignServiceFailure.invalid }
@@ -452,7 +535,7 @@ struct HomeDesignRunFiles {
                       ["x","z"].contains(o["sourceLongAxis"] as? String ?? ""),[-1,1].contains(o["frontSign"] as? Int ?? 0),refs(o["referencePhotoIDs"]),
                       let parts=o["parts"] as? [[String:Any]],(1...256).contains(parts.count) else { throw HomeDesignServiceFailure.invalid }
                 let mode=o["fitMode"] as? String ?? "scan-bounds"
-                guard ["scan-bounds","photo-proportions"].contains(mode),mode=="scan-bounds" || estimate.roomAppearanceVersion==HomeRoomAppearanceContract.version,
+                guard ["scan-bounds","photo-proportions"].contains(mode),mode=="scan-bounds" || ["room-photo-appearance-v2",HomeRoomAppearanceContract.version].contains(estimate.roomAppearanceVersion ?? ""),
                       estimate.roomAppearanceVersion != HomeRoomAppearanceContract.version || o["fitMode"] != nil,
                       let item=room.furniture.first(where:{ $0.id.uuidString==id }),let record=a.objects.first(where:{ $0.roomID==rid && $0.sourceID==item.id }) else { throw HomeDesignServiceFailure.invalid }
                 if let applied=record.fitMode {
@@ -485,6 +568,39 @@ struct HomeDesignRunFiles {
         guard floorKeys==Set(expectedFloors.keys) else { throw HomeDesignServiceFailure.invalid }
         let raw=try JSONSerialization.jsonObject(with:data) as? [String:Any]
         let audit=raw?["renderAudit"] as? [String:Any]
+        let windowAudit=audit?["windowAppearance"] as? [[String:Any]] ?? [];var windowKeys=Set<String>()
+        guard windowAudit.count==windowTreatments.count else { throw HomeDesignServiceFailure.invalid }
+        for window in windowAudit {
+            guard let rid=window["roomID"] as? String,let id=window["openingID"] as? String,let expected=windowTreatments[rid+"/"+id],windowKeys.insert(rid+"/"+id).inserted,
+                  window["wallID"] as? String==expected.wall.uuidString,
+                  expected.spec.allSatisfy({ key,value in NSDictionary(dictionary:[key:value]).isEqual(to:[key:window[key] ?? NSNull()]) }),
+                  window["positionBasis"] as? String=="accepted-window-opening",let depth=window["sillDepth"] as? Double,depth.isFinite,(0...1.2).contains(depth) else { throw HomeDesignServiceFailure.invalid }
+        }
+        let finishes=audit?["wallFinishes"] as? [[String:Any]] ?? [];var wallKeys=Set<String>()
+        for finish in finishes {
+            var suffix=""
+            if finish["side"] != nil {
+                guard let side=finish["side"] as? String,["positive","negative"].contains(side) else { throw HomeDesignServiceFailure.invalid }
+                suffix="/"+side
+            }
+            guard let rid=finish["roomID"] as? String,let wid=finish["wallID"] as? String,let expected=expectedWalls[rid+"/"+wid+suffix],wallKeys.insert(rid+"/"+wid+suffix).inserted,
+                  finish["material"] as? String==expected.material,finish["referencePhotoIDs"] as? [String]==expected.refs,
+                  (finish["coverage"] as? [Double])==expected.coverage,
+                  (finish["coverage"]==nil)==(expected.coverage==nil) else { throw HomeDesignServiceFailure.invalid }
+        }
+        guard wallKeys==Set(expectedWalls.keys) else { throw HomeDesignServiceFailure.invalid }
+        let photoMaterials=audit?["photoMaterials"] as? [[String:Any]] ?? [];var materialKeys=Set<String>()
+        guard photoMaterials.count==materialPatches.count,photoMaterials.count<=32 else { throw HomeDesignServiceFailure.invalid }
+        for asset in photoMaterials {
+            guard let spec=asset["spec"] as? [String:Any],let receipt=asset["receipt"] as? [String:Any],let rid=receipt["roomID"] as? String,let mid=receipt["materialID"] as? String,
+                  let wanted=materialPatches[rid+"/"+mid],materialKeys.insert(rid+"/"+mid).inserted,NSDictionary(dictionary:wanted.spec).isEqual(to:spec),
+                  receipt["version"] as? String=="frozen-room-materials-v2",receipt["photoID"] as? String==wanted.photo.id.uuidString,receipt["sourceDigest"] as? String==wanted.photo.digest,
+                  receipt["appearanceColor"] as? String==wanted.color,receipt["repeatMeters"] as? [Double]==wanted.spec["repeatMeters"] as? [Double],
+                  let digest=receipt["textureDigest"] as? String,HomeStructureDraft.isDigest(digest),let bytes=receipt["textureBytes"] as? Int,(1...3_000_000).contains(bytes) else { throw HomeDesignServiceFailure.invalid }
+        }
+        if estimate.roomAppearanceVersion==HomeRoomAppearanceContract.version {
+            guard let digest=raw?["materialAssetsDigest"] as? String,HomeStructureDraft.isDigest(digest),let color=raw?["colorEvidenceDigest"] as? String,HomeStructureDraft.isDigest(color) else { throw HomeDesignServiceFailure.invalid }
+        }
         let surfaces=audit?["photoSurfaces"] as? [[String:Any]] ?? []
         guard wallArt.count<=32,surfaces.count==wallArt.count else { throw HomeDesignServiceFailure.invalid }
         if estimate.roomAppearanceVersion != nil {
@@ -622,6 +738,17 @@ struct HomeDesignRunFiles {
         guard let preview=run.workflow.preview,let data=try? capture.read(directory(run.request).appendingPathComponent("design.json"),limit:20_000_000),
               HomeStructureDraft.digest(data)==preview.designDigest else { return 0 }
         return Self.unplacedArtworkCount(in:data)
+    }
+    static func simplifiedObjectCount(in data:Data)->Int {
+        guard let design=try? JSONSerialization.jsonObject(with:data) as? [String:Any],let encoded=design["planData"] as? String,
+              let raw=Data(base64Encoded:encoded),raw.count<=2_000_000,
+              let plan=try? JSONSerialization.jsonObject(with:raw) as? [String:Any],let rooms=plan["rooms"] as? [[String:Any]],rooms.count<=30 else{return 0}
+        return rooms.reduce(0){ count,room in count+((room["simplifiedObjects"] as? [String])?.filter{UUID(uuidString:$0) != nil}.count ?? 0) }
+    }
+    func simplifiedObjectCount(_ run:HomeDesignRun)->Int {
+        guard let preview=run.workflow.preview,let data=try? capture.read(directory(run.request).appendingPathComponent("design.json"),limit:20_000_000),
+              HomeStructureDraft.digest(data)==preview.designDigest else{return 0}
+        return Self.simplifiedObjectCount(in:data)
     }
     func image(_ run:HomeDesignRun)->Data? {
         guard let preview=run.workflow.preview,let data=try? capture.read(directory(run.request).appendingPathComponent("preview.png"),limit:30_000_000),HomeStructureDraft.digest(data)==preview.imageDigest else { return nil };return data

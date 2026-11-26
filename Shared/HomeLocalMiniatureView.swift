@@ -28,15 +28,15 @@ struct HomeLocalMiniatureScreen:View {
                 else if loading,error==nil { ProgressView("正在打开小屋…") }
                 if let error { Text(error).foregroundStyle(.orange) }
                 if result != nil {
-                    Text("小屋草稿").font(.headline)
-                    Text("按扫描户型和实拍照片整理，未识别的细节使用简化外观。") .font(.callout).foregroundStyle(.secondary)
+                    Text("结构核对稿").font(.headline)
+                    Text("这里核对房间、门窗和家具位置。材质与款式使用简化模型。") .font(.callout).foregroundStyle(.secondary)
                     Text("拖动旋转 · 双指缩放。关闭预览会保留原小屋与灯位。") .font(.caption).foregroundStyle(.secondary)
                     Button("全屋视角",systemImage:"arrow.up.left.and.arrow.down.right") {
                         if let result { frameMiniature(result) }
                     }.buttonStyle(.bordered).disabled(loading)
                 }
             }.padding(20).frame(maxWidth:520).background(.regularMaterial,in:RoundedRectangle(cornerRadius:24)).padding()
-        }.navigationTitle("看看小屋").navigationBarTitleDisplayMode(.inline)
+        }.navigationTitle("核对结构").navigationBarTitleDisplayMode(.inline)
         #if DEBUG
         .background(DebugSimpleHomeCapture(name:"local-miniature",ready:(!loading && result != nil) || error != nil,
             details:["error":error ?? "","layoutDigest":layout.digest,"alignedPhotos":result?.report.alignedPhotos ?? 0,
