@@ -55,6 +55,8 @@ def image_texture(m, definition):
             if definition['texture']=='wood':
                 warp=.004*math.sin(v*2*math.pi)+.001*math.sin(v*12*math.pi)
                 f=.99+.025*math.sin((u+warp)*math.pi*52)+.008*math.sin((u+warp)*math.pi*170)+.006*math.sin(u*290+v*440)
+            elif definition['texture']=='tile':f=.92 if min(x,y,size-1-x,size-1-y)<2 else 1
+            elif definition['texture']=='fabric':f=.99+.014*math.sin(x*3.1)*math.sin(y*3.3)
             else:f=.97+.025*math.sin(x*2.6+y*1.3)*math.sin(y*2.7-x*.8)
             # Blender's image pixel buffer is scene-linear. Saving sRGB values
             # here applies gamma twice and washes walnut/leather into pastels.
@@ -80,7 +82,14 @@ def build_geometry():
         chair=bpy.data.objects.new(name,None);scene.collection.objects.link(chair);roots.append(chair)
         chair['sourceObjectID']=definition['sourceID'];chair['sourceRoomID']=definition['roomID']
         chair['sourceTransformYUp']=item['transform']
-        for part in definition['parts']:
+        if item['category']=='sink':
+            from furniture_finish import sink_basin
+            sink_basin(sys.modules[__name__],definition,chair,mats)
+        for part in ([] if item['category']=='sink' else definition['parts']):
+            from furniture_finish import finished_part,is_office_base,office_base
+            if is_office_base(item['category'],part):
+                office_base(sys.modules[__name__],'part_'+part['id'],part,chair,mats[part['material']]);continue
+            part=finished_part(item['category'],part,item['dimensions'],definition['sourceLongAxis'])
             name='part_'+part['id'];mat=mats[part['material']];pos=part['position'];rot=part['rotation']
             kind=part['kind']
             if kind=='box':o=box(name,part['dimensions'],pos,mat,chair,part['bevel'])

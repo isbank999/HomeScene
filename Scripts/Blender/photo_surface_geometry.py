@@ -77,4 +77,9 @@ def add_scene_surfaces(source,plan,geometry,output):
             image=bpy.data.images.load(str(Path(output)/filename(a['receipt']['roomID'],a['receipt']['id'])),check_existing=True)
             image.use_fake_user=True;image.pack()
     created,_=add_surfaces(source,prepared,output,geometry,qualified=True)
+    for obj in created:
+        name='HSWall_'+obj['sourceRoomID'].replace('-','')[:16]+'_'+obj['sourceWallID'].replace('-','')
+        group=bpy.data.objects.get(name)
+        if group is not None:
+            world=obj.matrix_world.copy();obj.parent=group;obj.matrix_world=world
     return created,audit(assets)
