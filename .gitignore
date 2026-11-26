@@ -54,6 +54,8 @@ work/
 !/Verification/visual-quality-2026-11-02/local-oblique.png
 !/Verification/visual-quality-2026-11-02/desk-detail.png
 !/Verification/local-miniature-2026-11-02/local-oblique.png
+!/Verification/studio-lighting-2026-11-03/art-detail.png
+!/Verification/studio-lighting-2026-11-03/local-oblique.png
 
 # Local export/private source material is never a Git resource directory.
 PrivateData/
