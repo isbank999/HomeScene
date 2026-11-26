@@ -8,6 +8,14 @@ from test_scene_recipe import sample
 
 
 class InteriorGeometryTests(unittest.TestCase):
+    def test_overestimated_partition_is_capped_at_confirmed_ceiling_without_changing_door_or_source(self):
+        _,source,_,_=sample();r=source['layout']['rooms'][0]
+        from test_service import uid
+        wall={'id':uid(),'kind':'wall','category':'wall','dimensions':[2,3.5,.1],'transform':[1,0,0,0,0,1,0,0,0,0,1,0,0,1.75,0,1]}
+        r['sourceObjects'].append(wall);r['height']=2.8;before=copy.deepcopy(r)
+        cells=[c for c in wall_cells(r) if c.get('interior')]
+        self.assertTrue(cells);self.assertAlmostEqual(max(c['floorOffset']+c['height'][1] for c in cells),2.8)
+        self.assertEqual(r,before)
     def room(self):
         _,source,_,_=sample();r=source['layout']['rooms'][0]
         # Interior wall at X=0, along Z. Door occupies its middle.
@@ -56,7 +64,8 @@ class InteriorGeometryTests(unittest.TestCase):
         door_wall=next(w for w in walls if w['id']==parent);length=math.dist(door_wall['startXZ'],door_wall['endXZ'])
         bottom,top=vertical_extent(door_wall['source']);door_bottom,door_top=vertical_extent(door)
         area=sum((c['along'][1]-c['along'][0])*(c['height'][1]-c['height'][0]) for c in cells if c['wallID']==parent)
-        self.assertAlmostEqual(area,length*(top-bottom)-door['dimensions'][0]*(door_top-door_bottom),places=5)
+        top=min(top,floor_y(room)+room['height'])
+        self.assertAlmostEqual(area,length*(top-bottom)-door['dimensions'][0]*max(0,min(top,door_top)-max(bottom,door_bottom)),places=5)
         self.assertTrue(any(o.get('interior') and o['sourceID']==door['id'] for o in room_anchors(room)['openings']))
         self.assertEqual(layout,before)
 

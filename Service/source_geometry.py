@@ -60,7 +60,11 @@ def wall_cells(room):
         if interior:
             from contract import require
             require(floor is not None,'内部隔墙缺少地面基准。')
-            bottom,top=vertical_extent(segment['source']);offset=bottom-floor;height=top-bottom
+            bottom,top=vertical_extent(segment['source']);offset=bottom-floor
+            # The accepted room ceiling governs the presentation shell. Raw
+            # partition estimates must not grow above the confirmed walls.
+            height=min(top,floor+room['height'])-bottom
+            if height<=.00001:continue
         a,b={'x':a[0],'z':a[1]},{'x':b[0],'z':b[1]}
         length=math.hypot(b['x']-a['x'],b['z']-a['z']);holes=[]
         openings=[o for o in room['plan'].get('openings',[]) if o['wallID']==segment['id']] if not interior else []

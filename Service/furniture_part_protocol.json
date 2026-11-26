@@ -1,0 +1,136 @@
+{
+  "accessoryEligibilityThreshold": 0.25,
+  "automaticApplicationAllowed": false,
+  "categories": {
+    "bed": {
+      "accessories": [
+        "a loose cloth."
+      ],
+      "category": [
+        "a bed."
+      ],
+      "parts": [
+        "a headboard.",
+        "a duvet.",
+        "a mattress.",
+        "a bed pillow."
+      ]
+    },
+    "chair": {
+      "accessories": [
+        "a pillow.",
+        "a loose cloth."
+      ],
+      "category": [
+        "a chair."
+      ],
+      "parts": [
+        "a chair seat.",
+        "a chair backrest.",
+        "an armrest.",
+        "a headrest."
+      ]
+    },
+    "sofa": {
+      "accessories": [
+        "a pillow.",
+        "a loose cloth."
+      ],
+      "category": [
+        "a sofa."
+      ],
+      "parts": [
+        "a sofa seat.",
+        "a sofa backrest.",
+        "an armrest."
+      ]
+    },
+    "storage": {
+      "accessories": [
+        "a loose cloth."
+      ],
+      "category": [
+        "a cabinet.",
+        "a wardrobe."
+      ],
+      "parts": [
+        "a cabinet door.",
+        "a cabinet top."
+      ]
+    },
+    "table": {
+      "accessories": [
+        "a loose cloth."
+      ],
+      "category": [
+        "a desk.",
+        "a table."
+      ],
+      "parts": [
+        "a tabletop.",
+        "a desk drawer."
+      ]
+    }
+  },
+  "modelFiles": [
+    {
+      "bytes": 1579,
+      "file": "config.json",
+      "sha256": "f4b79138d4a83efb56ebad85c194a5a99a57102204c9829f76c0cd109acb0aeb"
+    },
+    {
+      "bytes": 496,
+      "file": "preprocessor_config.json",
+      "sha256": "ffc8a8a93bb1782cc6f84a37b83babb0660bb19146e52600c122335a798b503f"
+    },
+    {
+      "bytes": 695,
+      "file": "special_tokens_map.json",
+      "sha256": "5d5b662e421ea9fac075174bb0688ee0d9431699900b90662acd44b2a350503a"
+    },
+    {
+      "bytes": 711396,
+      "file": "tokenizer.json",
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    {
+      "bytes": 1267,
+      "file": "tokenizer_config.json",
+      "sha256": "5723ed14feabd5c974010123a7c93005116bdc5e3d69bcce3d9334987241f53c"
+    },
+    {
+      "bytes": 231508,
+      "file": "vocab.txt",
+      "sha256": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    },
+    {
+      "bytes": 203824675,
+      "file": "onnx/model_quantized.onnx",
+      "sha256": "70bf2d3310d1ae73769c96a71e00cbf2861eb33a1f4d97d84a108a7bf02c03c9"
+    }
+  ],
+  "modelID": "onnx-community/grounding-dino-tiny-ONNX",
+  "modelRevision": "ff690b0a8050566c290287545bd059350f3e9096",
+  "objectEligibilityThreshold": 0.3,
+  "outputThreshold": 0.15,
+  "partEligibilityThreshold": 0.25,
+  "partLabels": {
+    "armrest": "armrest",
+    "bed pillow": "pillow",
+    "cabinet door": "cabinet_front",
+    "cabinet top": "cabinet_top",
+    "chair backrest": "backrest",
+    "chair seat": "seat",
+    "desk drawer": "drawer_front",
+    "duvet": "bedding",
+    "headboard": "headboard",
+    "headrest": "headrest",
+    "mattress": "mattress",
+    "sofa backrest": "backrest",
+    "sofa seat": "seat",
+    "tabletop": "tabletop"
+  },
+  "semanticIdentityVerified": false,
+  "thresholdsCalibratedOnUnseenHomes": false,
+  "version": "furniture-parts-detector-v1"
+}

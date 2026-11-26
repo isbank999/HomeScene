@@ -102,6 +102,9 @@ class MiniaturePreviewTests(unittest.TestCase):
         layout,photos,_=validate_submission(self.value);plan=blueprint(layout)
         text=prompt(plan,{'selectedLabels':['R1/P1']})
         self.assertIn('whole scene together',text);self.assertIn('Allow miniature proportions',text)
+        self.assertTrue(text.startswith('NON-NEGOTIABLE GEOMETRY:'))
+        self.assertIn('world layout is fixed',text)
+        self.assertIn("Use this home's actual photos",text)
         self.assertNotIn('strict overhead',text);self.assertNotIn('no isometric view',text)
         self.assertTrue(layout_guide(layout).startswith(b'\x89PNG'));self.assertFalse(plan['requiresOneToOneDimensions'])
     def test_provider_sends_one_composite_edit_with_style_and_layout_and_no_per_item_calls(self):

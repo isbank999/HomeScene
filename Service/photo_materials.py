@@ -1,6 +1,5 @@
 """Photo-derived portable material patches. No model-provided paths or URLs."""
 import io,math,re
-from PIL import Image,ImageCms,ImageFilter,ImageOps,ImageStat
 from contract import canonical,number,require,sha
 from model_recipe import exact
 VERSION='photo-material-v1'
@@ -21,6 +20,7 @@ def validate(spec,room_id,photos):
 
 
 def display_image(photo,data):
+    from PIL import Image,ImageCms,ImageOps
     require(isinstance(data,bytes) and 0<len(data)<=6_000_000 and sha(data)==photo['digest'],'材质源照片已变化。')
     with Image.open(io.BytesIO(data)) as raw:
         require(raw.format=='JPEG' and raw.size==(photo['width'],photo['height']) and max(raw.size)<=6000)
@@ -49,6 +49,7 @@ def perspective(quad,width,height,size):
 
 
 def extract(spec,room_id,photos,read_photo,*,size=1024,minimum_source_edge=24):
+    from PIL import Image,ImageFilter,ImageStat
     require(type(size) is int and 256<=size<=2048)
     require(type(minimum_source_edge) is int and 1<=minimum_source_edge<=24)
     photo=validate(spec,room_id,photos);image=display_image(photo,read_photo(photo));w,h=image.size
@@ -75,6 +76,7 @@ def normalize_illuminant(png,color):
     The appearance color is an explicit, photo-supported modelling decision,
     not a claim of calibrated physical albedo. Originals are never modified.
     """
+    from PIL import Image,ImageStat
     require(isinstance(color,str) and re.fullmatch('#[a-fA-F0-9]{6}',color) is not None)
     require(isinstance(png,bytes) and 0<len(png)<=20_000_000)
     with Image.open(io.BytesIO(png)) as image:
@@ -89,3 +91,38 @@ def normalize_illuminant(png,color):
     return data,{'sourcePatchDigest':sha(png),'digest':sha(data),'appearanceColor':color,
                  'sourceMedianColor':'#'+''.join(f'{int(c):02X}' for c in median),
                  'colorTreatment':'photo-grain-with-estimated-illuminant-normalization','approximateAlbedo':True}
+
+
+def fine_leather_grain(png,color):
+    """Keep source microvariation without repeating chair edges as upholstery."""
+    return fine_surface_grain(png,color,.03,8)
+
+
+def tile_grout(png):
+    """A portable, narrow joint around one photographed tile; no new geometry."""
+    from PIL import Image,ImageDraw,ImageStat
+    with Image.open(io.BytesIO(png)) as image:
+        image=image.convert('RGB');w,h=image.size
+        require(256<=min(w,h) and max(w,h)<=2048)
+        # Match the accepted sample's grout contrast in linear light.
+        def shade(value):
+            c=value/255;linear=c/12.92 if c<=.04045 else ((c+.055)/1.055)**2.4
+            c=linear*.84
+            return round(255*(12.92*c if c<=.0031308 else 1.055*c**(1/2.4)-.055))
+        color=tuple(shade(v) for v in ImageStat.Stat(image).median)
+        edge=max(1,round(min(w,h)*3/512))
+        ImageDraw.Draw(image).rectangle((0,0,w-1,h-1),outline=color,width=edge)
+        out=io.BytesIO();image.save(out,format='PNG',optimize=True)
+    return out.getvalue()
+
+
+def fine_surface_grain(png,color,strength=.12,radius=12):
+    """Retain fine observed grain without tiling photographed furniture edges."""
+    from PIL import Image,ImageFilter,ImageChops
+    with Image.open(io.BytesIO(png)) as image:
+        image.load();grey=image.convert('L');detail=ImageChops.subtract(grey,grey.filter(ImageFilter.GaussianBlur(radius)),offset=128)
+        channels=[]
+        for i in (1,3,5):
+            c=int(color[i:i+2],16);channels.append(detail.point([max(0,min(255,round(c*(1+(v-128)/128*strength)))) for v in range(256)]))
+        result=Image.merge('RGB',channels);out=io.BytesIO();result.save(out,format='PNG',optimize=True)
+    return out.getvalue()

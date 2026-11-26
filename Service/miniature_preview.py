@@ -5,7 +5,7 @@ generation retries. Images here are references/candidates, never 3D assets.
 """
 import io,json,math,time,uuid
 from PIL import Image,ImageDraw,ImageOps,ImageFont
-from contract import require,sha,canonical,STYLE_DIGEST
+from contract import require,sha,canonical,STYLE_DIGEST,LOCKED_LAYOUT_PROMPT,STYLE_PROMPT
 from photo_materials import display_image
 from miniature_orientation import room_anchors,compact
 
@@ -156,15 +156,15 @@ def references(layout,photos,load):
 
 
 def prompt(plan,receipt):
-    return ('Create ONE beautiful cohesive miniature HOME SCENE, a furnished dollhouse with an oblique cutaway view. '
+    return (LOCKED_LAYOUT_PROMPT+STYLE_PROMPT+' Create ONE beautiful cohesive miniature HOME SCENE, a furnished dollhouse with an oblique cutaway view. '
         'Image 1 is the approved visual benchmark: aim for its refined miniature appearance, soft natural light, fine materials and restrained illustration. '
-        'It is only the style benchmark, not a floorplan to copy. Image 2 is a rough spatial guide of THIS home; subsequent overview pages and selected photos show its real rooms. '
-        'Preserve the recognizable home, approximate room outlines/relationships and major furniture arrangement. Give every listed room visible space in one connected composition. '
+        'It is only the style benchmark, not a floorplan to copy. Image 2 shows the confirmed spatial guide for THIS home; subsequent overview pages and selected photos show its real rooms. '
+        'Preserve the confirmed room outlines, relationships and major furniture arrangement. Give every listed room visible space in one connected composition. '
         'Photos determine each room\'s main colors, furnishing styles, windows/bay windows, curtains, paintings, mirrors, plants and intentional decor. '
-        'Interpret the LiDAR guide as approximate: thin storage can be a wall feature or curtain; source furniture boxes are NOT the desired shapes. '
-        'Create the whole scene together: rounded but recognizable furniture, cream/painted walls as actually photographed, coherent wood/leather/fabric details, soft contact shadows. '
+        'Simplify the scanned furniture shapes within their assigned placement; a thin storage scan may be a wall feature or curtain. '
+        'Create the whole scene together: rounded but recognizable furniture, wall finishes as actually photographed, coherent wood/leather/fabric details, soft contact shadows. '
         'Simplify small geometry and remove loose packaging, bottles, cables and temporary clutter. Retain important home features. '
-        'Allow miniature proportions; do not pursue CAD precision or identical per-object dimensions. Show a complete freestanding floor base with roof/front cut away so interiors read clearly. '
+        'Allow miniature proportions for furniture detailing only; never change its placement, orientation or supporting wall. Show a complete freestanding floor base with roof/front cut away so interiors read clearly. '
         'Orientation anchors have priority over attractive rearrangement: preserve the bed long-axis direction and each opening\'s wall association. '
         'Do not swap two walls, turn a bed by 90 degrees, or put a window where a known person door belongs. Doorways may be simple open cutouts. '
         'A headboard hint is a nearest-wall geometric clue, not verified camera evidence; use the actual photos to resolve it. '
@@ -179,7 +179,7 @@ def prompt(plan,receipt):
         'Use their position and forward direction to relate photographed furniture and openings to the layout walls. '
         'A contourRayWallHint is only a coarse ray against the room outline, not proof of visible wall or absence of occlusion. '
         'Photos without these cues remain valid appearance references; never invent a camera direction for them. '
-        'Approximate scene blueprint (not a rigid pixel layout): '+json.dumps(plan,ensure_ascii=False,separators=(',',':')))
+        'Confirmed spatial blueprint (camera projection may differ, world layout is fixed): '+json.dumps(plan,ensure_ascii=False,separators=(',',':')))
 
 
 def normalize_candidate(raw):

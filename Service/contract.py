@@ -9,9 +9,22 @@ import uuid
 STYLE_IMAGE_DIGEST = 'c7bf9160315e96c065e1088abe10e0be4a79dffcd6dcf08a21b4900dd2b3e6c8'
 STYLE_VERSION = 'HS-LOOK-001/2026-10-27/v1'
 STYLE_DIGEST = hashlib.sha256((STYLE_VERSION+'|'+STYLE_IMAGE_DIGEST+'|soft-comic-clutter-v1').encode()).hexdigest()
-STYLE_PROMPT = ('Refined restrained soft-comic home, recognizable real furniture silhouettes and main colors, '
-                'warm gentle light, subtle wood grain and leather, clean shapes. Preserve wall art and bay windows. '
-                'Remove loose clutter and cables. Avoid toy proportions, thick outlines, generic replacement furniture.')
+LOCKED_LAYOUT_PROMPT = (
+    'NON-NEGOTIABLE GEOMETRY: The confirmed layout is the sole authority for the room outlines, adjacency, '
+    'walls and partitions, door and window openings (including bay windows), and major furniture placement and heading. '
+    'Never add, remove, move, mirror or reinterpret a wall, doorway, window, room or passage. '
+    'Do not restore geometry removed during layout correction. Never move or rotate furniture for a prettier view. '
+    'A cutaway may change only what the camera reveals, never the underlying footprint or openings. '
+)
+STYLE_PROMPT = (
+    'NON-NEGOTIABLE APPEARANCE: Use this home\'s actual photos for room-specific wall and floor colors and finishes, '
+    'furniture silhouettes, materials, and recognizable intentional details. Keep each visible material distinct, '
+    'including wood grain, leather seams, fabric folds or tile joints when supported by the photos. '
+    'HS-LOOK-001 sets the rendering language only: a refined miniature, restrained stylization, gentle directional daylight, '
+    'and soft contact shadows. It supplies neither this home\'s layout nor its palette, furniture or decor. '
+    'Keep observed curtains, bay windows and wall art. Remove only loose clutter and temporary cables. '
+    'Use a conservative finish for unseen details. Avoid flat generic placeholders, plastic surfaces, toy proportions and heavy outlines.'
+)
 
 
 class Failure(Exception):

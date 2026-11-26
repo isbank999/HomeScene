@@ -76,6 +76,7 @@ class ScenePhotoAssetTests(unittest.TestCase):
         with self.assertRaises(Failure):prepare(plan,source,None)
     def test_provider_returns_one_whole_room_and_uses_upright_reference_coordinates(self):
         plan,source,photo,image=surface_sample();photo['pose']['displayRotation']=90
+        plan['rooms'][0]['materialPatches']=[];plan['rooms'][0]['wallFinishes']=[]
         camera=[0,-1,0,0,1,0,0,0,0,0,1,0,0,1.4,0,1]
         photo['pose']['transform']=camera;photo['poseAlignment']['captureCamera']=camera
         p=OpenAIProvider({'OPENAI_API_KEY':'unit-test-not-a-key','OPENAI_VISION_MODEL':'fixture',
@@ -86,9 +87,32 @@ class ScenePhotoAssetTests(unittest.TestCase):
             result,_,_=p.geometry_recipe(source['layout']['rooms'][0],[(photo,image)],source,lambda _:None)
             self.assertEqual(result,plan['rooms'][0]);self.assertEqual(call.call_count,1)
             body=call.call_args.args[1];self.assertTrue(body['text']['format']['strict'])
+            instruction=body['instructions']
+            self.assertTrue(instruction.startswith('NON-NEGOTIABLE GEOMETRY:'))
+            self.assertIn('Do not restore geometry removed during layout correction.',instruction)
+            self.assertIn("Use this home's actual photos",instruction)
+            self.assertIn('HS-LOOK-001 sets the rendering language only',instruction)
             self.assertIn('wallArt',body['text']['format']['schema']['required'])
             content=body['input'][0]['content'];images=[c['image_url'] for c in content if c['type']=='input_image']
             with Image.open(io.BytesIO(base64.b64decode(images[1].split(',')[1]))) as upright:self.assertEqual(upright.size,(48,64))
+    def test_provider_receives_required_photo_evidence_targets_before_render(self):
+        import appearance_preflight
+        plan,source,photo,image=surface_sample()
+        room=source['layout']['rooms'][0]
+        checklist=appearance_preflight.room_checklist(room,[photo])
+        source['appearanceChecklist']=checklist
+        p=OpenAIProvider({'OPENAI_API_KEY':'unit-test-not-a-key','OPENAI_VISION_MODEL':'fixture',
+            'HOMESCENE_GENERATION_POLICY':'geometry_recipe_pilot','HOMESCENE_ROOM_PHOTO_SURFACES':'1'})
+        p.reference=Path(__file__)
+        reply={'checks':[{'target':key,'status':'missing','photoIDs':[]} for key in checklist['targets']],'plan':None}
+        response={'status':'completed','output':[{'content':[{'type':'output_text','text':json.dumps(reply)}]}]}
+        with patch.object(p,'request',return_value=response) as call:
+            self.assertEqual(p.geometry_recipe(room,[(photo,image)],source,lambda _:None)[0],reply)
+            body=call.call_args.args[1]
+            self.assertIn('APPEARANCE PREFLIGHT',body['instructions'])
+            self.assertEqual(body['text']['format']['schema']['required'],['checks','plan'])
+            self.assertIn(next(o['id'] for o in room['sourceObjects'] if o['kind']=='furniture'),checklist['targets'])
+
     def test_provider_rejects_citation_to_a_photo_not_sent_in_this_request(self):
         plan,source,photo,image=surface_sample();other=copy.deepcopy(photo);other['id']=uid();source['photos'].append(other)
         plan['rooms'][0]['wallArt'][0]['photoID']=other['id']

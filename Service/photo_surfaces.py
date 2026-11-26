@@ -15,6 +15,27 @@ from source_geometry import floor_y
 VERSION='photo-wall-surface-v1'
 
 
+def reconcile_art_walls(plan,source):
+    """Use a unique measured wall intersection to correct an analyser's wall ID."""
+    from contract import Failure
+    repairs=[]
+    for proposal in plan['rooms']:
+        room_id=proposal['roomID'];room=next(r for r in source['layout']['rooms'] if r['id']==room_id)
+        for spec in proposal.get('wallArt',[]):
+            validate_spec(spec,source,room_id)
+            try:resolve(spec,source,room_id);continue
+            except Failure:pass
+            candidates=[]
+            for wall in room_anchors(room)['walls']:
+                candidate={**spec,'wallID':wall['sourceWallID']}
+                try:resolve(candidate,source,room_id);candidates.append(candidate)
+                except Failure:pass
+            if len(candidates)==1:
+                previous=spec['wallID'];spec['wallID']=candidates[0]['wallID']
+                repairs.append({'roomID':room_id,'surfaceID':spec['id'],'photoID':spec['photoID'],'fromWallID':previous,'wallID':spec['wallID'],'basis':'unique-measured-camera-ray-wall-intersection'})
+    return repairs
+
+
 def displayed(uv,rotation):
     u,v=uv
     require(rotation in (0,90,180,270))

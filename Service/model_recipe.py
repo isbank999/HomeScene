@@ -33,7 +33,7 @@ def validate_recipe(recipe, source):
         mids.add(m['id'])
         require(isinstance(m['color'],str) and re.fullmatch('#[a-fA-F0-9]{6}',m['color']) is not None)
         require(all(number(m[k],1) and 0<=m[k]<=1 for k in ('roughness','metallic')))
-        require(m['texture'] in ('none','wood','leather'))
+        require(m['texture'] in ('none','wood','leather','fabric','tile'))
     allowed={(r['id'],o['id']):o for r in layout['rooms'] for o in r['sourceObjects'] if o['kind']=='furniture'}
     photos={r['id']:{p['id'] for p in source['photos'] if p['roomID']==r['id']} for r in layout['rooms']}
     objects=recipe['objects'];require(isinstance(objects,list) and 0<=len(objects)<=300)

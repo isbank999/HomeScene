@@ -17,6 +17,7 @@ from room_preview import compose, guide, inspection_issues, normalize_image, val
 import appearance_atlas as atlas
 import photo_selection
 import source_context
+import appearance_preflight
 import analysis_reuse
 import scene_recipe
 import miniature_preview
@@ -42,6 +43,9 @@ class Engine:
         self.root.mkdir(parents=True, exist_ok=True, mode=0o700)
         self.database = self.root/'tasks.sqlite3'
         self.lock = threading.RLock()
+        self.local_analysis_lock=threading.Lock()
+        from local_furniture_analysis import LocalFurnitureAnalysis
+        self.local_analysis_worker=LocalFurnitureAnalysis.from_environment(getattr(provider,'env',{}))
         self.preview_renderer=preview_renderer
         if preview_renderer is None and getattr(provider,'env',{}).get('HOMESCENE_GENERATION_POLICY')=='geometry_recipe_pilot':
             from layout_render import LayoutRenderer
@@ -84,7 +88,13 @@ class Engine:
 
     def capability(self):
         value = dict(self.provider.capability())
+        from local_furniture_analysis import VERSION as local_analysis_version
+        value['localFurnitureAnalysis']=self.local_analysis_worker.capability() if self.local_analysis_worker else {
+            'version':local_analysis_version,'configured':False,'providerRequests':0,'automaticSelectionEnabled':False}
         value['threeDConfigured']=self.model_worker is not None
+        if value.get('generationMode') == 'experimental-geometry-recipe' and getattr(self.provider, 'photographic_room', False):
+            from scene_photo_assets import VERSION as room_appearance_version
+            value['roomAppearanceVersion'] = room_appearance_version
         value.setdefault('configurationComplete', value['configured'])
         try:
             hold = self.generation_hold()
@@ -162,6 +172,8 @@ class Engine:
             require(units==sum(atlas.page_count(pair) for pair in views)==quote['imageCount'])
             require(quote['maximumProviderCalls']==analysis_count+2*units)
         if mode=='experimental-geometry-recipe':
+            from opening_appearance import VERSION as WINDOW_VERSION
+            require(quote.get('windowAppearanceVersion') in (None,WINDOW_VERSION),'窗边外观协议已变化，请重新核对生成范围。')
             require(self.preview_renderer is not None and quote.get('geometryRecipeVersion')==scene_recipe.VERSION and
                     quote.get('rendererVersion')==(scene_recipe.OBLIQUE_RENDERER_VERSION if getattr(self.provider,'photographic_room',False) else scene_recipe.RENDERER_VERSION) and quote.get('imageCount')==units==0 and
                     quote.get('maximumProviderCalls')==quote['roomCount'] and quote.get('analysisReuseVersion') is None,
@@ -169,6 +181,8 @@ class Engine:
             from scene_photo_assets import VERSION as PHOTO_VERSION
             require(quote.get('roomAppearanceVersion')==(PHOTO_VERSION if getattr(self.provider,'photographic_room',False) else None),
                     '整房照片处理方式已变化，请重新查看范围。')
+            require(quote.get('appearancePreflightVersion')==(appearance_preflight.VERSION if quote.get('roomAppearanceVersion') else None),
+                    '出图前核对规则已更新，请重新查看本次范围。')
         if billing=='proxy_unpriced':
             require(mode in ('experimental-room-atlas','experimental-geometry-recipe') and quote['estimatedUSD'] is None and prices is None)
         else:
@@ -251,11 +265,15 @@ class Engine:
             if getattr(self.provider,'photographic_room',False):
                 from scene_photo_assets import VERSION as PHOTO_VERSION
                 value['roomAppearanceVersion']=PHOTO_VERSION
+                value['appearancePreflightVersion']=appearance_preflight.VERSION
+                if body.get('supportsWindowAppearance') is True:
+                    from opening_appearance import VERSION as WINDOW_VERSION
+                    value['windowAppearanceVersion']=WINDOW_VERSION
             value['disclosure']='本次用途：由现有照片生成完整房间的家具形状、颜色与材质参数，再由本机 Blender 按已确认户型渲染全屋二维预览。每房最多1次参数生成，每房最多24张原照片；不调用图片生成接口。户型、家具位置和扫描尺寸由程序保留。本次不交付三维、不替换小屋；仍需人工查看款式和颜色。'+\
                 ('实际费用未核实，将消耗本机代理额度，没有金额封顶；代理可能自行重试。' if billing=='proxy_unpriced' else '估算以提供商实际账单为准，不是费用封顶。')+\
                 'HomeScene不自动重试或改用旧图片任务的剩余次数；失败保留资料。'
             if value.get('roomAppearanceVersion'):
-                value['disclosure']+='照片先转正后理解；已识别墙画保留原照片像素，由程序按实测机位定位。墙画识别和共面定位仍需查看预览核对。'
+                value['disclosure']+='出图前逐房核对墙面、地面、地面分区与家具照片来源，未通过时暂停渲染；照片先转正后理解。已识别墙画保留原照片像素，由程序按实测机位定位。墙画识别和共面定位仍需查看预览核对。'
         if proof is not None:
             value.update(analysisReuseVersion=analysis_reuse.VERSION,analysisReuses=reuses,analysisCallCount=analysis_count,analysisProofDigest=sha(canonical(proof)))
             value['disclosure']=(f'沿用{len(reuses)}个房间已完成的颜色与款式理解，新增照片仍参与绘制和核对。沿用不代表外观已批准。' if reuses else '本次没有符合来源的旧理解，将按确认范围分析。')+\
@@ -273,18 +291,120 @@ class Engine:
             raise Failure('not_found', '没有找到此任务。', 404)
         return row
 
+    def cached_geometry_reply(self,row,room_id):
+        """Read an already completed paid response; this never invokes a provider."""
+        step='geometry-recipe/'+room_id
+        with self.db() as db:call=db.execute('select status,response_id from calls where job=? and step=?',(row['id'],step)).fetchone()
+        if call is None:return None
+        require(call['status']=='done' and call['response_id'],'已有调用未确认完成，不能重新发起。')
+        path=self.root/'jobs'/row['id']/'provider-results'/(sha(step.encode())+'.json')
+        require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=30_000_000,'没有可安全续接的完整返回；不会自动重新调用。')
+        value=json.loads(path.read_bytes())
+        require(value.get('status')=='completed' and value.get('id')==call['response_id'],'已保存返回与完成记录不一致。')
+        content=[c for item in value.get('output',[]) for c in item.get('content',[])]
+        require(not any(c.get('type')=='refusal' for c in content))
+        texts=[c.get('text') for c in content if c.get('type')=='output_text']
+        require(len(texts)==1 and isinstance(texts[0],str) and len(texts[0].encode())<=2_000_000)
+        result=json.loads(texts[0],parse_constant=lambda _: (_ for _ in ()).throw(ValueError()))
+        require(isinstance(result,dict) and isinstance(result.get('plan'),dict),'保存的返回没有完整方案，不会自动重新调用。')
+        return result
+
+    def resume_local_render(self,job_id):
+        row=self.get(job_id);quote=json.loads(row['quote']);self.check_configuration(quote)
+        require(row['status'] in ('failed','needs_review') and row['result'] is None and row['approval'] is None)
+        require(quote.get('generationMode')=='experimental-geometry-recipe' and quote.get('appearancePreflightVersion')==appearance_preflight.VERSION)
+        value=json.loads(row['submission']);layout,_,_=validate_submission(value)
+        for room in layout['rooms']:require(self.cached_geometry_reply(row,room['id']) is not None)
+        with self.lock,self.db() as db:
+            count=db.execute("update jobs set status='queued',error=null,stage='使用已保存结果继续本地编译' where id=? and status in ('failed','needs_review') and result is null and approval is null",(row['id'],)).rowcount
+            require(count==1)
+        return self.status(job_id)
+
+    def can_resume_local_render(self,row):
+        if row['status'] not in ('failed','needs_review') or row['result'] is not None or row['approval'] is not None:return False
+        try:
+            quote=json.loads(row['quote']);self.check_configuration(quote)
+            if quote.get('generationMode')!='experimental-geometry-recipe' or quote.get('appearancePreflightVersion')!=appearance_preflight.VERSION:return False
+            layout,_,_=validate_submission(json.loads(row['submission']))
+            return all(self.cached_geometry_reply(row,room['id']) is not None for room in layout['rooms'])
+        except (Failure,OSError,ValueError,KeyError,TypeError):return False
+
     def status(self, job_id):
         row = self.get(job_id)
         try:appearance_review=self.appearance_review_descriptor(row)
         except (Failure,OSError,ValueError):appearance_review=None
         try:photo_review=self.photo_review_descriptor(row)
         except (Failure,OSError,ValueError,KeyError,TypeError):photo_review=None
-        return {'id': row['id'], 'inputDigest': row['input_digest'], 'status': row['status'],
+        result={'id': row['id'], 'inputDigest': row['input_digest'], 'status': row['status'],
                 'stage': row['stage'] or '', 'completed': row['completed'], 'total': row['total'],
                 'result': json.loads(row['result']) if row['result'] else None,
                 'error': json.loads(row['error']) if row['error'] else None,
                 'approvalID': json.loads(row['approval'])['id'] if row['approval'] else None,
-                'review':self.review_descriptor(row),'appearanceReview':appearance_review,'photoReview':photo_review}
+                'review':self.review_descriptor(row),'appearanceReview':appearance_review,'photoReview':photo_review,
+                'canResumeLocalRender':self.can_resume_local_render(row)}
+        try:
+            analysis=self.local_furniture_summary(row['id'],optional=True)
+            if analysis is not None:
+                result['localFurnitureAnalysis']={k:analysis[k] for k in ('version','status','inputDigest',
+                    'furnitureCount','categoryCoverageCount','visualCandidateObjectCount','selectedAssetCount','providerRequests')}
+        except (Failure,OSError,ValueError,KeyError,TypeError):
+            result['localFurnitureAnalysis']={'status':'invalid-evidence','automaticSelectionEnabled':False}
+        return result
+
+    def local_furniture_summary(self,job_id,*,optional=False):
+        """Read a frozen local sidecar; never starts generation or approves assets."""
+        from local_furniture_analysis import VERSION
+        row=self.get(job_id);folder=self.root/'jobs'/row['id'];path=folder/'local-furniture-analysis.json'
+        if optional and not path.exists():return None
+        require(path.is_file() and not path.is_symlink(),'此任务尚无本地家具分析。')
+        require(0<path.stat().st_size<=8000);record=json.loads(path.read_bytes())
+        require(record['version']==VERSION and record['inputDigest']==row['input_digest'])
+        run_id=identity(record['runID']);summary=folder/'local-furniture'/run_id/'summary.json'
+        require(summary.is_file() and not summary.is_symlink() and 0<summary.stat().st_size<=4_000_000)
+        data=summary.read_bytes();require(sha(data)==record['summaryDigest'],'本地家具分析版本已变化。')
+        result=json.loads(data);require(result['version']==VERSION and result['inputDigest']==row['input_digest'])
+        require(result['providerRequests']==0 and result['selectedAssetCount']==0 and result['geometryOverrides']==[]
+                and result['automaticSelectionEnabled'] is False and result['materialApplicationAllowed'] is False)
+        return result
+
+    def analyze_local_inputs(self,job_id):
+        """Existing uploaded photos only. Independent of provider readiness/billing."""
+        from local_furniture_analysis import VERSION
+        require(self.local_analysis_worker is not None,'本地家具分析尚未配置；没有发起外部调用。')
+        with self.local_analysis_lock:
+            row=self.get(job_id);require(row['status'] not in ('cancelled','superseded'),'任务已停止。')
+            value=json.loads(row['submission']);layout,photos,_=validate_submission(value)
+            folder=self.root/'jobs'/row['id'];photo_folder=folder/'photos'
+            for photo in photos:
+                path=photo_folder/(identity(photo['id'])+'.jpg')
+                require(path.is_file() and not path.is_symlink() and sha(path.read_bytes())==photo['digest'],'照片尚未传齐或内容已变化。')
+            fingerprint=self.local_analysis_worker.fingerprint();pointer=folder/'local-furniture-analysis.json'
+            if pointer.is_file():
+                require(not pointer.is_symlink() and 0<pointer.stat().st_size<=8000)
+                record=json.loads(pointer.read_bytes())
+                if record.get('workerFingerprint')==fingerprint:
+                    return self.local_furniture_summary(job_id)
+            source={'inputDigest':row['input_digest'],'layout':layout,'photos':photos}
+            run_id=str(uuid.uuid4()).upper();target=folder/'local-furniture'/run_id
+            def current():
+                state=self.get(job_id)
+                return state['input_digest']==row['input_digest'] and state['status'] not in ('cancelled','superseded')
+            result=self.local_analysis_worker.run(source,photo_folder,target,current)
+            require(result['version']==VERSION and result['inputDigest']==source['inputDigest']
+                    and result['layoutDigest']==sha(canonical(layout)) and result['photosDigest']==sha(canonical(photos)))
+            require(result['providerRequests']==0 and result['selectedAssetCount']==0 and result['geometryOverrides']==[]
+                    and result['automaticSelectionEnabled'] is False and result['materialApplicationAllowed'] is False)
+            summary=(target/'summary.json').read_bytes();require(json.loads(summary)==result)
+            with self.lock,self.db() as db:
+                # Serialize publication with cancellation/supersession updates.
+                db.execute('begin immediate')
+                state=db.execute('select input_digest,status from jobs where id=?',(job_id,)).fetchone()
+                require(state is not None and state['input_digest']==row['input_digest'] and state['status'] not in ('cancelled','superseded'),
+                        '任务已停止，本地结果未采用。')
+                require(self.local_analysis_worker.fingerprint()==fingerprint,'本地分析组件已变化，结果未采用。')
+                atomic(pointer,canonical({'version':VERSION,'inputDigest':row['input_digest'],'runID':run_id,
+                    'workerFingerprint':fingerprint,'summaryDigest':sha(summary)}))
+            return result
 
     def photo_review_descriptor(self,row):
         """Return only source-bound places needing clearer photos, never a design."""
@@ -476,6 +596,7 @@ class Engine:
         # A paid image result must survive even if its JSON/image shape differs
         # from the requested format. This is private task storage, never logs.
         record.archive_image_result=lambda payload:atomic(self.root/'jobs'/job_id/'provider-results'/(sha(step.encode())+'.json'),canonical(payload))
+        record.archive_request_contract=lambda payload:atomic(self.root/'jobs'/job_id/'request-contracts'/(sha(step.encode())+'.json'),canonical(payload))
         try:
             result, usage, response_id = operation(record)
         except Exception as error:
@@ -512,6 +633,9 @@ class Engine:
             batch = quote.get('generationMode') == 'experimental-room-batch'
             tiled=quote.get('generationMode')=='experimental-room-atlas'
             value = json.loads(row['submission']); layout, photos, _ = validate_submission(value)
+            if self.local_analysis_worker is not None:
+                with self.db() as db:db.execute("update jobs set stage='分析本地家具参考' where id=? and status='working'",(job_id,))
+                self.analyze_local_inputs(job_id)
             if quote.get('generationMode')==miniature_preview.MODE:
                 miniature_preview.run(self,row,quote,value,layout,photos);return True
             if quote.get('generationMode')=='experimental-geometry-recipe':
@@ -661,7 +785,7 @@ class Engine:
                 db.execute("update jobs set status='done',stage='二维方案已生成',result=? where id=? and status='working'", (canonical(result), job_id))
         except Exception as error:
             problem = error if isinstance(error, Failure) else Failure('generation_failed', '方案处理未完成，请保留任务记录后核对；没有自动重发。')
-            state = 'needs_review' if problem.code == 'outcome_unknown' else 'failed'
+            state = 'needs_review' if problem.code in ('outcome_unknown','appearance_preflight_required') else 'failed'
             report = {'code': problem.code, 'message': problem.message}
             if problem.diagnostics:
                 report['providerError'] = problem.diagnostics
@@ -677,14 +801,50 @@ class Engine:
         for room in layout['rooms']:
             require(floor_y(room) is not None and not room['plan'].get('partitions'), '当前户型包含尚未支持的墙段或地面基准，未开始调用。')
         source={'inputDigest':row['input_digest'],'layout':layout,'photos':photos};plans=[]
+        if quote.get('windowAppearanceVersion'):source['windowAppearanceVersion']=quote['windowAppearanceVersion']
+        folder=self.root/'jobs'/row['id']
+        strict=quote.get('appearancePreflightVersion')==appearance_preflight.VERSION
+        # Diagnostic-only: never treat projected boxes as verified photo evidence.
+        from furniture_photo_evidence import build_report
+        groups={room['id']:self.select_views([p for p in photos if p['roomID']==room['id']],limit=24)
+                for room in layout['rooms']}
+        def read_photo(photo):
+            data=(folder/'photos'/(identity(photo['id'])+'.jpg')).read_bytes()
+            require(sha(data)==photo['digest']);return data
+        from furniture_photo_quality import enrich
+        atomic(folder/'furniture-photo-evidence.json',canonical(enrich(build_report(source),source,read_photo)))
+        from furniture_asset_retrieval import shortlist_standard_recipes
+        atomic(folder/'standard-furniture-candidates.json',canonical(shortlist_standard_recipes(source)))
+        checks={}
+        if strict:
+            receipt={'version':appearance_preflight.VERSION,'inputDigest':source['inputDigest'],
+                     'layoutDigest':value['inputs']['layoutDigest'],'photosDigest':value['inputs']['photosDigest'],
+                     'styleDigest':STYLE_DIGEST,'rooms':[]}
+            for room in layout['rooms']:
+                group=groups[room['id']]
+                require(group,'有房间没有可用于出图核对的照片。')
+                for photo in group:
+                    appearance_preflight.verify_photo(photo,read_photo(photo))
+                checks[room['id']]=appearance_preflight.room_checklist(room,group)
+                receipt['rooms'].append(checks[room['id']])
+            atomic(folder/'appearance-preflight.json',canonical(receipt))
         for room in layout['rooms']:
-            group=self.select_views([p for p in photos if p['roomID']==room['id']],limit=24)
-            images=[]
-            for p in group:
-                data=(self.root/'jobs'/row['id']/'photos'/(identity(p['id'])+'.jpg')).read_bytes()
-                require(sha(data)==p['digest']);images.append((p,data))
-            with self.db() as db:db.execute('update jobs set stage=? where id=?',('根据照片建立房间造型',row['id']))
-            plan=self.call(row['id'],'geometry-recipe/'+room['id'],lambda record:self.provider.geometry_recipe(room,images,source,record))
+            group=groups[room['id']]
+            images=[(photo,read_photo(photo)) for photo in group]
+            with self.db() as db:db.execute('update jobs set stage=? where id=?',
+                ('核对本房实拍与外观' if strict else '根据照片建立房间造型',row['id']))
+            provider_source={**source,'appearanceChecklist':checks[room['id']]} if strict else source
+            response=self.cached_geometry_reply(row,room['id'])
+            if response is None:response=self.call(row['id'],'geometry-recipe/'+room['id'],lambda record:self.provider.geometry_recipe(room,images,provider_source,record))
+            plan=response
+            if strict:
+                if isinstance(response,dict) and 'checks' in response:
+                    atomic(folder/'appearance-checks'/(room['id']+'.json'),canonical(response['checks']))
+                accepted={}
+                plan=appearance_preflight.accept(response,checks[room['id']],room['name'],record_audit=accepted.update)
+                checks[room['id']]['confirmedChecks']=accepted['checks']
+                if accepted['repairs']:atomic(folder/'appearance-repairs'/(room['id']+'.json'),canonical(accepted['repairs']))
+            require(('windowTreatments' in plan)==bool(quote.get('windowAppearanceVersion')),'窗边外观与本次确认的生成范围不一致。')
             scene_recipe.validate_room(plan,source,room['id']);plans.append(plan)
             require(quote.get('roomAppearanceVersion') is None or 'wallArt' in plan,'本次整房外观缺少墙面装饰记录。')
             if quote.get('roomAppearanceVersion'):
@@ -692,23 +852,46 @@ class Engine:
             else:require('floorFinishes' not in plan and all(o.get('fitMode','scan-bounds')=='scan-bounds' for o in plan['objects']))
             atomic(self.root/'jobs'/row['id']/'geometry-recipes'/(room['id']+'.json'),canonical(plan))
         plan={'version':scene_recipe.VERSION,'inputDigest':source['inputDigest'],'styleDigest':STYLE_DIGEST,'rooms':plans}
+        from photo_surfaces import reconcile_art_walls
+        art_repairs=reconcile_art_walls(plan,source)
+        if art_repairs:atomic(folder/'observed-art-wall-repairs.json',canonical(art_repairs))
+        color_evidence={'floor':[],'walls':[]}
+        if strict:
+            from floor_photometry import estimate,wall_estimate
+            color_evidence={'floor':estimate(plan,source,read_photo),'walls':wall_estimate(source,read_photo)}
+            if color_evidence['walls']:source['wallColorEvidence']=color_evidence['walls']
+        atomic(folder/'geometry-color-evidence.json',canonical(color_evidence))
         scene_recipe.validate_scene(plan,source);encoded_plan=canonical(plan)
         atomic(self.root/'jobs'/row['id']/'geometry-plan.json',encoded_plan)
         with self.db() as db:db.execute('update jobs set stage=? where id=?',('按原户型渲染二维方案',row['id']))
-        def read_photo(photo):
-            data=(self.root/'jobs'/row['id']/'photos'/(identity(photo['id'])+'.jpg')).read_bytes()
-            require(sha(data)==photo['digest']);return data
+        if strict:
+            atomic(folder/'appearance-preflight.json',canonical(receipt))
         rendered=self.preview_renderer.run(plan,source,source_current=lambda:self.get(row['id'])['status']=='working',read_photo=read_photo)
         png=(rendered['directory']/'result/preview.png').read_bytes();audit=rendered['manifest']
         require(sha(png)==audit['imageDigest'])
         photo_assets=rendered.get('photoAssets',[])
         atomic(self.root/'jobs'/row['id']/'geometry-photo-assets.json',canonical(photo_assets))
+        material_assets=rendered.get('materialAssets',[])
+        from scene_material_assets import validate as validate_materials
+        validate_materials(plan,source,material_assets)
+        atomic(folder/'geometry-material-assets.json',canonical(material_assets))
         design={'version':1,'generationMode':'experimental-geometry-recipe','layout':layout,
                 'layoutDigest':value['inputs']['layoutDigest'],'photosDigest':value['inputs']['photosDigest'],'styleDigest':STYLE_DIGEST,
                 'geometryRecipeVersion':scene_recipe.VERSION,'rendererVersion':scene_recipe.renderer_version(plan),
                 'planDigest':sha(encoded_plan),'planData':base64.b64encode(encoded_plan).decode(),'renderAudit':audit,
                 'photoAssetsDigest':sha(canonical(photo_assets)),
+                'materialAssetsDigest':sha(canonical(material_assets)),
+                'colorEvidenceDigest':sha(canonical(color_evidence)),
                 'provider':self.provider.name,'visionModel':self.provider.vision,'imageModel':self.provider.image}
+        if strict:design['appearancePreflight']=receipt
+        if rendered.get('boundedBundle') is not None:
+            from bounded_delivery import restore_bundle
+            restore_bundle(source,rendered['boundedBundle'],audit.get('boundedAppearance'))
+            frozen_bounded=canonical(rendered['boundedBundle'])
+            atomic(folder/'geometry-bounded-assets.json',frozen_bounded)
+            design['boundedAssetsDigest']=sha(frozen_bounded)
+        else:
+            require(audit.get('boundedAppearance') is None,'预览资产未冻结，不能交付确认。')
         encoded=canonical(design)
         with self.lock,self.db() as db:
             require(self.get(row['id'])['status']=='working','任务已停止，旧预览不会交付。')
@@ -741,6 +924,16 @@ class Engine:
             if quote.get('generationMode')==miniature_preview.MODE and row['approval'] is None:
                 require(quote.get('sceneReferenceVersion')==miniature_preview.REFERENCE_VERSION,
                     '这张小屋图已保留作参考；请先核对新的方位方案。')
+            if quote.get('roomAppearanceVersion') and row['approval'] is None:
+                require(quote.get('appearancePreflightVersion')==appearance_preflight.VERSION,
+                        '旧效果图已保留，请按当前出图前核对规则准备新方案。')
+                path=self.root/'jobs'/row['id']/'design.json'
+                require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=20_000_000)
+                data=path.read_bytes()
+                require(sha(data)==result['designDigest'])
+                receipt=json.loads(data).get('appearancePreflight') or {}
+                require(receipt.get('version')==appearance_preflight.VERSION and receipt.get('inputDigest')==row['input_digest'],
+                        '此效果图缺少当前户型的出图核对结果。')
             approval = json.loads(row['approval']) if row['approval'] else {'id': str(uuid.uuid4()).upper(), 'preview': result}
             db.execute('update jobs set approval=? where id=?', (canonical(approval), row['id']))
         return {'approvalID': approval['id'], 'threeDConfigured': self.model_worker is not None and json.loads(row['quote']).get('generationMode')=='experimental-geometry-recipe'}

@@ -122,6 +122,35 @@ class SceneRecipeTests(unittest.TestCase):
 if __name__=='__main__':unittest.main()
 
 class GeometryCoordinatorTests(unittest.TestCase):
+    def test_failed_local_render_resumes_completed_archived_response_without_another_provider_call(self):
+        job,_=self.prepare_photo_checked();original=self.provider.geometry_recipe
+        def archived(room,photos,source,record):
+            result,usage,rid=original(room,photos,source,record)
+            record.archive_image_result({'id':rid,'status':'completed','output':[{'content':[{'type':'output_text','text':json.dumps(result)}]}]})
+            return result,usage,rid
+        self.provider.geometry_recipe=archived
+        self.engine.run_next();self.assertEqual(self.engine.status(job)['status'],'failed');self.assertEqual(self.provider.calls,1)
+        self.assertTrue(self.engine.status(job)['canResumeLocalRender'])
+        def render(*args,**kwargs):
+            folder=Path(self.temp.name)/'recovered-render';(folder/'result').mkdir(parents=True)
+            data=b'controlled recovered preview';(folder/'result/preview.png').write_bytes(data)
+            from contract import sha
+            return {'directory':folder,'manifest':{'imageDigest':sha(data)}}
+        self.renderer.run=render;self.engine.resume_local_render(job);self.engine.run_next()
+        self.assertEqual(self.engine.status(job)['status'],'done');self.assertEqual(self.provider.calls,1)
+        self.assertFalse(self.engine.status(job)['canResumeLocalRender'])
+        with self.engine.db() as db:self.assertEqual(db.execute('select count(*) from calls where job=?',(job,)).fetchone()[0],1)
+
+    def test_local_resume_rejects_changed_archive_identity_without_resubmitting(self):
+        job,_=self.prepare_photo_checked();original=self.provider.geometry_recipe
+        def archived(room,photos,source,record):
+            result,usage,rid=original(room,photos,source,record)
+            record.archive_image_result({'id':'different-response','status':'completed','output':[{'content':[{'type':'output_text','text':json.dumps(result)}]}]})
+            return result,usage,rid
+        self.provider.geometry_recipe=archived;self.engine.run_next()
+        self.assertFalse(self.engine.status(job)['canResumeLocalRender'])
+        with self.assertRaises(Failure):self.engine.resume_local_render(job)
+        self.assertEqual(self.provider.calls,1)
     def setUp(self):
         from engine import Engine
         from test_service import FixtureProvider
@@ -156,6 +185,35 @@ class GeometryCoordinatorTests(unittest.TestCase):
         self.assertEqual(q['geometryRecipeVersion'],VERSION);self.assertNotIn('analysisReuseVersion',q);self.engine.check_configuration(q)
         for key,value in [('maximumProviderCalls',2),('rendererVersion','unknown'),('imageCount',1)]:
             with self.assertRaises(Failure):self.engine.check_configuration({**q,key:value})
+    def test_window_style_contract_is_only_added_for_supporting_clients(self):
+        self.provider.photographic_room=True
+        body={**self.body,'supportsRoomPhotoAppearance':'room-photo-appearance-v3'}
+        self.assertNotIn('windowAppearanceVersion',self.engine.estimate(body))
+        quote=self.engine.estimate({**body,'supportsWindowAppearance':True})
+        self.assertEqual(quote['windowAppearanceVersion'],'accepted-window-appearance-v1');self.engine.check_configuration(quote)
+        with self.assertRaises(Failure):self.engine.check_configuration({**quote,'windowAppearanceVersion':'unknown'})
+    def test_normal_generation_records_photo_candidates_before_provider(self):
+        job,_=self.prepare()
+        checked=[]
+        def check(room,photos,source,record):
+            report=json.loads((self.engine.root/'jobs'/job/'furniture-photo-evidence.json').read_bytes())
+            self.assertEqual(report['mode'],'diagnostic-only')
+            self.assertFalse(report['changesSelection'])
+            self.assertEqual({o['sourceObjectID'] for o in report['objects']},
+                             {o['id'] for o in room['sourceObjects'] if o['kind']=='furniture'})
+            self.assertTrue(all(not c['visibilityVerified'] for o in report['objects'] for c in o['candidates']))
+            shortlist=json.loads((self.engine.root/'jobs'/job/'standard-furniture-candidates.json').read_bytes())
+            self.assertTrue(shortlist['catalogAvailable'])
+            self.assertEqual({o['sourceObjectID'] for o in shortlist['objects']},{o['sourceObjectID'] for o in report['objects']})
+            self.assertTrue(all(o['selectedAssetID'] is None for o in shortlist['objects']))
+            checked.append(True)
+            raise RuntimeError('Stop before any external operation')
+        self.provider.geometry_recipe=check
+        self.engine.run_next()
+        self.assertEqual(self.engine.status(job)['status'],'failed')
+        self.assertEqual(self.provider.calls,0)
+        self.assertEqual(checked,[True])
+
     def test_render_failure_does_not_retry_inference_or_publish_partial_home(self):
         job,_=self.prepare();self.engine.run_next();self.assertEqual(self.provider.calls,1)
         status=self.engine.status(job);self.assertEqual(status['status'],'failed');self.assertIsNone(status['result']);self.assertIsNone(status['approvalID'])
@@ -174,3 +232,80 @@ class GeometryCoordinatorTests(unittest.TestCase):
         self.value['inputs']['layoutDigest']=sha(canonical(self.source['layout']))
         self.body['inputDigest']=sha(canonical(self.value['inputs']));self.value['request']['inputDigest']=self.body['inputDigest']
         job,_=self.prepare();self.engine.run_next();self.assertEqual(self.provider.calls,0);self.assertEqual(self.engine.status(job)['status'],'failed')
+
+
+    def prepare_photo_checked(self, missing=None, different_wall_finishes=False):
+        from scene_photo_assets import VERSION as photo_version
+        self.provider.photographic_room=True
+        self.body['supportsRoomPhotoAppearance']=photo_version
+        base=self.plan['rooms'][0]
+        def analyze(room,photos,source,record):
+            self.provider.calls+=1
+            checks=[{'target':t,'status':'missing' if t==missing else
+                     'different-wall-finishes' if t=='wall' and different_wall_finishes else 'supported',
+                     'photoIDs':[] if t==missing else [self.photo['id']]}
+                    for t in source['appearanceChecklist']['targets']]
+            plan={**copy.deepcopy(base),'wallArt':[],'floorFinishes':[]}
+            for item in plan['objects']:item['fitMode']='scan-bounds'
+            return {'checks':checks,'plan':None if missing or different_wall_finishes else plan},{},'fixture-evidence'
+        self.provider.geometry_recipe=analyze
+        return self.prepare()
+
+    def test_corrupt_reference_stops_before_provider_and_renderer(self):
+        from unittest.mock import Mock
+        job,_=self.prepare_photo_checked()
+        folder=self.engine.root/'jobs'/job
+        (folder/'photos'/(self.photo['id']+'.jpg')).write_bytes(b'not the approved photo')
+        self.renderer.run=Mock()
+        self.engine.run_next()
+        self.assertEqual(self.provider.calls,0)
+        self.renderer.run.assert_not_called()
+        self.assertIsNone(self.engine.status(job)['result'])
+
+    def test_missing_finish_stops_before_render_and_cannot_be_approved(self):
+        from unittest.mock import Mock
+        job,_=self.prepare_photo_checked(missing='floor')
+        self.renderer.run=Mock()
+        self.engine.run_next()
+        self.assertEqual(self.provider.calls,1)
+        self.renderer.run.assert_not_called()
+        status=self.engine.status(job)
+        self.assertEqual(status['status'],'needs_review')
+        self.assertEqual(status['error']['code'],'appearance_preflight_required')
+        self.assertIsNone(status['result'])
+        with self.assertRaises(Failure):self.engine.approve(job,{})
+
+    def test_distinct_wall_materials_stop_a_single_finish_renderer(self):
+        from unittest.mock import Mock
+        job,_=self.prepare_photo_checked(different_wall_finishes=True)
+        self.renderer.run=Mock()
+        self.engine.run_next()
+        self.renderer.run.assert_not_called()
+        status=self.engine.status(job)
+        self.assertEqual(status['status'],'needs_review')
+        self.assertIn('不同墙面材质',status['error']['message'])
+
+    def test_render_and_approval_bind_the_verified_checklist(self):
+        from contract import sha
+        job,quote=self.prepare_photo_checked()
+        folder=self.engine.root/'jobs'/job
+        def render(*args,**kwargs):
+            receipt=json.loads((folder/'appearance-preflight.json').read_bytes())
+            self.assertEqual(receipt['version'],quote['appearancePreflightVersion'])
+            self.assertEqual(receipt['inputDigest'],self.value['request']['inputDigest'])
+            self.assertEqual(len(receipt['rooms'][0]['confirmedChecks']),3)
+            out=folder/'controlled-render';(out/'result').mkdir(parents=True)
+            data=b'controlled preview bytes'
+            (out/'result/preview.png').write_bytes(data)
+            return {'directory':out,'manifest':{'imageDigest':sha(data)}}
+        self.renderer.run=render
+        self.engine.run_next()
+        result=self.engine.status(job)['result']
+        self.assertIsNotNone(result)
+        design=folder/'design.json';data=design.read_bytes()
+        self.assertIn('appearancePreflight',json.loads(data))
+        approval={**result,'explicitConfirmation':True}
+        design.write_bytes(data+b' ')
+        with self.assertRaises(Failure):self.engine.approve(job,approval)
+        design.write_bytes(data)
+        self.assertIsNotNone(self.engine.approve(job,approval)['approvalID'])

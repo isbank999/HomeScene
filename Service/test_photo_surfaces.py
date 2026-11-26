@@ -1,10 +1,32 @@
 import copy,json,math,unittest
 from pathlib import Path
 from contract import Failure
-from photo_surfaces import project,ray,resolve,prepare
+from photo_surfaces import project,ray,resolve,prepare,reconcile_art_walls
 
 
 class PhotoSurfaceTests(unittest.TestCase):
+    def test_wrong_art_wall_is_corrected_only_by_unique_measured_intersection(self):
+        from test_scene_photo_assets import surface_sample
+        from miniature_orientation import room_anchors
+        plan,source,_,_=surface_sample();room=source['layout']['rooms'][0];spec=plan['rooms'][0]['wallArt'][0]
+        correct=spec['wallID'];before=copy.deepcopy(source)
+        candidates=[]
+        for wall in room_anchors(room)['walls']:
+            try:resolve({**spec,'wallID':wall['sourceWallID']},source,room['id']);candidates.append(wall['sourceWallID'])
+            except Failure:pass
+        self.assertEqual(candidates,[correct])
+        spec['wallID']=next(w['sourceWallID'] for w in room_anchors(room)['walls'] if w['sourceWallID']!=correct)
+        repairs=reconcile_art_walls(plan,source)
+        self.assertEqual(len(repairs),1);self.assertEqual(spec['wallID'],correct);self.assertEqual(source,before)
+        self.assertEqual(reconcile_art_walls(plan,source),[])
+
+    def test_unmeasured_art_remains_unplaced_and_foreign_wall_is_not_repaired(self):
+        from test_scene_photo_assets import surface_sample
+        plan,source,photo,_=surface_sample();photo['poseAlignmentStatus']='appearance-reference-only'
+        before=copy.deepcopy(plan);self.assertEqual(reconcile_art_walls(plan,source),[]);self.assertEqual(plan,before)
+        plan['rooms'][0]['wallArt'][0]['wallID']='foreign'
+        with self.assertRaises(Failure):reconcile_art_walls(plan,source)
+
     def camera(self,rotation):
         return {'width':1920,'height':1440,'pose':{'displayRotation':rotation,
             'intrinsics':[1340,0,0,0,1340,0,960,720,1],

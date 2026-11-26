@@ -9,7 +9,7 @@ import struct
 from contract import canonical,digest,require,sha
 from photo_surfaces import placement
 
-VERSION='room-photo-appearance-v2'
+VERSION='room-photo-appearance-v3'
 MAX_SURFACES=32
 MAX_ASSET_BYTES=12_000_000
 

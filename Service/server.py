@@ -143,6 +143,14 @@ class Handler(BaseHTTPRequestHandler):
             job = parts[2]
             if len(parts) == 3 and self.command == 'GET':
                 self.reply(engine.status(job)); return
+            if len(parts)==4 and parts[3]=='resume-local-render' and self.command=='POST':
+                require(json.loads(self.body(1000))=={'localOnly':True})
+                self.reply(engine.resume_local_render(job));return
+            if len(parts)==4 and parts[3]=='analyze-furniture' and self.command=='POST':
+                require(json.loads(self.body(1000))=={'localOnly':True})
+                self.reply(engine.analyze_local_inputs(job));return
+            if len(parts)==4 and parts[3]=='furniture-analysis.json' and self.command=='GET':
+                self.reply(engine.local_furniture_summary(job));return
             if len(parts) == 5 and parts[3] == 'photos' and self.command == 'PUT':
                 self.reply(engine.put_photo(job, parts[4], self.body(6_000_000))); return
             if len(parts) == 4 and self.command == 'POST':

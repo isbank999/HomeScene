@@ -45,6 +45,11 @@ class LayoutRenderer:
         else:
             assets=prepare(plan,source,read_photo)
             if assets:source={**source,'photoAssets':assets}
+        from scene_material_assets import prepare as prepare_materials,validate as validate_materials
+        if 'materialAssets' in source:validate_materials(plan,source,source['materialAssets'])
+        else:
+            assets=prepare_materials(plan,source,read_photo)
+            if assets:source={**source,'materialAssets':assets}
         value=packet(plan,source)
         with (self.root/'.render.lock').open('a+b') as lock:
             try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
@@ -77,7 +82,9 @@ class LayoutRenderer:
                 os.rename(stage,folder/'result')
                 state.update(status='done',manifestDigest=sha(canonical(manifest)),seconds=time.monotonic()-started)
                 atomic(folder/'state.json',canonical(state))
-                return {'directory':folder,'manifest':manifest,'seconds':state['seconds'],'photoAssets':source.get('photoAssets',[])}
+                from bounded_delivery import freeze_bundle
+                return {'directory':folder,'manifest':manifest,'seconds':state['seconds'],'photoAssets':source.get('photoAssets',[]),'materialAssets':source.get('materialAssets',[]),
+                        'boundedBundle':freeze_bundle(source,manifest.get('boundedAppearance'))}
             except Exception as error:
                 if process is not None:self.stop(process)
                 state.update(status='failed',error={'code':error.code if isinstance(error,Failure) else 'render_failed',
@@ -87,10 +94,19 @@ class LayoutRenderer:
 
     def validate_output(self, folder, value):
         require(sum(p.stat().st_size for p in folder.rglob('*') if p.is_file())<=self.max_bytes)
-        require(not any(p.is_symlink() or (p.is_file() and p.suffix not in ('.png','.json')) for p in folder.rglob('*')))
+        from bounded_delivery import context,validate_audit,validate_fit_record
+        allowed_assets={}
+        if value['source'].get('boundedAppearance') is not None:
+            ctx=context(value['source'])
+            allowed_assets={folder/'bounded-assets'/(sha(data)+'.glb'):data for data in ctx['assets'].values()}
+        require(not any(p.is_symlink() or (p.is_file() and p.suffix not in ('.png','.json') and p not in allowed_assets) for p in folder.rglob('*')))
+        for p,data in allowed_assets.items():require(p.is_file() and p.read_bytes()==data,'暂存家具资产已变化。')
         file=folder/'manifest.json';image=folder/'preview.png'
         require(file.is_file() and file.stat().st_size<=2_000_000 and image.is_file() and 0<image.stat().st_size<=30_000_000)
         result=json.loads(file.read_bytes());source=value['source']
+        validate_audit(source,result.get('boundedAppearance'))
+        if source.get('boundedAppearance') is not None:
+            require(type(result.get('preparedImageCount')) is int and 0<=result['preparedImageCount']<=10000)
         require(result['artifactKind']=='internal-2d-preview' and result['productionThreeD'] is False and
                 result['rendererVersion']==renderer_version(value['plan']) and result['inputDigest']==source['inputDigest'] and
                 result['planDigest']==value['planDigest'] and result['layoutDigest']==sha(canonical(source['layout'])) and
@@ -108,9 +124,12 @@ class LayoutRenderer:
             from furniture_fit import validate_record
             room=next(r for r in source['layout']['rooms'] if r['id']==o['roomID'])
             definition=next(x for r in value['plan']['rooms'] if r['roomID']==o['roomID'] for x in r['objects'] if x['sourceID']==o['sourceID'])
-            validate_record(o,definition,item,room)
+            if not validate_fit_record(o,result.get('boundedAppearance')):validate_record(o,definition,item,room)
         from scene_recipe import finish_audit
         require(result.get('floorRegions',[])==finish_audit(value['plan'],source),'预览地面配色区域与确认结构不一致。')
+        from scene_recipe import wall_finish_audit
+        require(result.get('wallFinishes',[])==wall_finish_audit(value['plan'],source),'预览墙面材质与确认方案不同。')
+        require(result.get('wallColorEvidence',[])==source.get('wallColorEvidence',[]),'预览实拍墙色与冻结记录不同。')
         require(result['rooms']==[{'roomID':r['id'],'floorY':floor_y(r),'vertices':r['plan']['vertices'],
                                   'openings':r['plan']['openings']} for r in source['layout']['rooms']], '预览户型与已确认版本不一致。')
         require(result['wallCells']==[cell for room in source['layout']['rooms'] for cell in wall_cells(room)],
@@ -120,6 +139,12 @@ class LayoutRenderer:
         require(result.get('photoSurfaces',[])==expected_surfaces,'预览墙画来源与当前照片不一致。')
         for name,data in validate(plan=value['plan'],source=source,assets=source.get('photoAssets',[])):
             require((folder/name).is_file() and (folder/name).read_bytes()==data,'预览墙画资源已变化。')
+        from scene_material_assets import audit as material_audit,validate as material_validate
+        require(result.get('photoMaterials',[])==material_audit(source.get('materialAssets',[])),'预览材质与冻结照片选区不一致。')
+        from opening_appearance import window_records
+        require(result.get('windowAppearance',[])==window_records(value['plan'],source),'预览窗帘、窗台与确认方案不一致。')
+        for name,data in material_validate(value['plan'],source,source.get('materialAssets',[])):
+            require((folder/name).is_file() and (folder/name).read_bytes()==data,'预览实拍材质已变化。')
         with Image.open(image) as im:
             require(im.format=='PNG' and im.size==(1600,1600));im.verify()
         return result

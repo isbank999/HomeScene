@@ -26,6 +26,16 @@ def approved_scene(engine, preview_job, approval_id):
             audit['inputDigest']==source['inputDigest'] and audit['planDigest']==sha(data) and
             audit['imageDigest']==json.loads(row['result'])['imageDigest'])
     require(audit.get('compilerDigest')==compiler_digest(),'二维方案的编译版本已变化，请保留方案并重新核对本地预览。')
+    if design.get('boundedAssetsDigest') is not None:
+        from bounded_delivery import restore_bundle
+        path=engine.root/'jobs'/row['id']/'geometry-bounded-assets.json'
+        require(path.is_file() and not path.is_symlink() and 0<path.stat().st_size<=85_000_000)
+        data=path.read_bytes();require(sha(data)==design['boundedAssetsDigest'],'已确认的家具或配色资源已变化。')
+        source=restore_bundle(source,json.loads(data),audit.get('boundedAppearance'))
+        source['boundedPreviewAudit']=audit['boundedAppearance']
+        require(type(audit.get('preparedImageCount')) is int and 0<=audit['preparedImageCount']<=10000)
+        source['boundedPreparedImageCount']=audit['preparedImageCount']
+    else:require(audit.get('boundedAppearance') is None,'预览缺少冻结家具资产。')
     from scene_photo_assets import validate,audit as surface_audit,specifications
     if design.get('photoAssetsDigest') is not None:
         assets_file=engine.root/'jobs'/row['id']/'geometry-photo-assets.json'
@@ -35,7 +45,35 @@ def approved_scene(engine, preview_job, approval_id):
         require(audit.get('photoSurfaces',[])==surface_audit(assets),'二维墙画与冻结资源不一致。')
         if assets:source['photoAssets']=assets
     else:require(not specifications(plan),'已确认方案缺少墙画资源。')
+    from scene_material_assets import validate as validate_materials,audit as material_audit,specifications as material_specs
+    if design.get('materialAssetsDigest') is not None:
+        path=engine.root/'jobs'/row['id']/'geometry-material-assets.json'
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size<=12_000_000)
+        data=path.read_bytes();require(sha(data)==design['materialAssetsDigest'],'已确认的实拍材质已变化。')
+        assets=json.loads(data);validate_materials(plan,source,assets)
+        require(audit.get('photoMaterials',[])==material_audit(assets),'二维材质与冻结照片资源不一致。')
+        if assets:source['materialAssets']=assets
+    else:require(not material_specs(plan),'已确认方案缺少实拍材质资源。')
+    if design.get('colorEvidenceDigest') is not None:
+        path=engine.root/'jobs'/row['id']/'geometry-color-evidence.json'
+        require(path.is_file() and not path.is_symlink() and path.stat().st_size<=6_000_000)
+        data=path.read_bytes();require(sha(data)==design['colorEvidenceDigest'],'已确认的实拍颜色证据已变化。')
+        evidence=json.loads(data);require(set(evidence)=={'floor','walls'})
+        if evidence['walls']:source['wallColorEvidence']=evidence['walls']
+        from floor_photometry import validate_wall_evidence
+        validate_wall_evidence(source)
+        require(audit.get('wallColorEvidence',[])==evidence['walls'],'二维墙面颜色与实拍证据不同。')
+    source['displayRefinements']={'builtInRecesses':audit.get('builtInRecesses',[])}
+    from opening_appearance import window_records
+    require(audit.get('windowAppearance',[])==window_records(plan,source),'二维窗边外观记录与冻结方案不一致。')
     source.update(planDigest=sha(canonical(plan)),compilerDigest=audit['compilerDigest'])
+    if audit.get('camera') is not None:
+        if design['rendererVersion']==OBLIQUE_RENDERER_VERSION:
+            from preview_camera import validate as validate_camera
+            validate_camera(source,audit['camera'],audit.get('cutawayWalls',[]))
+        source['previewPresentation']={'camera':audit['camera'],'cutawayWalls':audit.get('cutawayWalls',[])}
+    require(quote.get('roomAppearanceVersion')!='room-photo-appearance-v3' or source.get('previewPresentation') is not None,
+            '当前外观方案缺少已冻结的取景，不能另选视角交付。')
     return source,plan
 
 
@@ -45,6 +83,8 @@ class WholeHomeWorker(BlenderWorker):
         self.script=Path(__file__).resolve().parents[1]/'Scripts/Blender/compile-home.py'
     def source_for(self,preview_job,approval_id):return approved_scene(self.engine,preview_job,approval_id)[0]
     def validate_input(self,plan,source):
+        from bounded_delivery import validate_audit
+        validate_audit(source,source.get('boundedPreviewAudit'))
         require(sha(canonical(plan))==source['planDigest'] and source['compilerDigest']==compiler_digest())
         return validate_scene(plan,source)
     def create(self,preview_job,approval_id,*,job_id=None):
@@ -62,9 +102,20 @@ class WholeHomeWorker(BlenderWorker):
         path=folder/'manifest.json';require(path.is_file() and not path.is_symlink() and path.stat().st_size<=2_000_000)
         result=json.loads(path.read_bytes());packet=json.loads((self.folder(job_id)/'input.json').read_bytes())
         source=packet['source'];plan=packet['recipe'];self.validate_input(plan,source)
+        from bounded_delivery import validate_audit,validate_fit_record
+        validate_audit(source,result.get('boundedAppearance'))
+        require(result.get('boundedAppearance')==source.get('boundedPreviewAudit'),'交付资产与已确认预览不同。')
         require(result['artifactKind']=='whole-home' and result['scope']=='all-rooms' and result['rendererVersion']==renderer_version(plan))
         for key in ('inputDigest','approvalID','previewDigest','planDigest','compilerDigest'):require(result[key]==source[key])
         require(result['recipeDigest']==state['recipeDigest']==source['planDigest'])
+        if source.get('previewPresentation'):
+            require(result.get('camera')==source['previewPresentation']['camera'] and
+                    result.get('cutawayWalls')==source['previewPresentation']['cutawayWalls'],
+                    '交付模型的预览取景与已确认版本不同。')
+        require(result.get('wallColorEvidence',[])==source.get('wallColorEvidence',[]),'三维实拍墙色与已确认二维不同。')
+        from opening_appearance import window_records
+        require(result.get('windowAppearance',[])==window_records(plan,source),'三维窗帘、窗台与已确认二维不同。')
+        if source.get('displayRefinements'):require(result.get('builtInRecesses',[])==source['displayRefinements']['builtInRecesses'],'三维柜体留空与已确认预览不同。')
         require(type(result['triangles']) is int and 0<result['triangles']<=MAX_TRIANGLES)
         require({'model.usdz','model.glb','source.blend','preview.png'}<=set(result['files']))
         total=0
@@ -76,7 +127,10 @@ class WholeHomeWorker(BlenderWorker):
         require(total<=self.max_bytes and result['files']['model.usdz']['bytes']<=200_000_000)
         recipe,_=assemble(plan,source)
         assets=source.get('photoAssets',[])
-        require(result['packedImages']==sum(m['texture']!='none' for m in recipe['materials'])+len(assets))
+        from scene_material_assets import image_count,audit as material_audit,validate as validate_materials
+        validate_materials(plan,source,source.get('materialAssets',[]))
+        require(result['packedImages']==(source['boundedPreparedImageCount'] if source.get('boundedAppearance') is not None else image_count(plan,source)))
+        require(result.get('photoMaterials',[])==material_audit(source.get('materialAssets',[])),'三维实拍材质与已确认二维不一致。')
         from scene_photo_assets import audit as surface_audit
         require(result.get('photoSurfaces',[])==surface_audit(assets),'三维墙画与已确认二维内容不一致。')
         nodes=result.get('photoNodes',[]);expected={(a['receipt']['roomID'],a['receipt']['id']):a['receipt'] for a in assets if a['receipt'].get('placementStatus','placed')=='placed'}
@@ -100,9 +154,11 @@ class WholeHomeWorker(BlenderWorker):
             from furniture_fit import validate_record
             room=next(r for r in rooms if r['id']==obj['roomID'])
             definition=next(o for r in plan['rooms'] if r['roomID']==obj['roomID'] for o in r['objects'] if o['sourceID']==obj['sourceID'])
-            validate_record(obj,definition,item,room)
+            if not validate_fit_record(obj,result.get('boundedAppearance')):validate_record(obj,definition,item,room)
         from scene_recipe import finish_audit
         require(result.get('floorRegions',[])==finish_audit(plan,source),'三维地面配色与已确认二维版本不一致。')
+        from scene_recipe import wall_finish_audit
+        require(result.get('wallFinishes',[])==wall_finish_audit(plan,source),'三维墙面材质与已确认二维版本不同。')
         return result
     def public_status(self,job_id):
         state=self.status(job_id);self.check_source(state)

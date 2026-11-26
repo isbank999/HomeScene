@@ -7,6 +7,34 @@ from source_geometry import floor_y,vertical_extent
 
 CURTAINS=('none','open-long','open-short','roller')
 SILLS=('none','thin','bay-sill')
+VERSION='accepted-window-appearance-v1'
+
+
+def schema(room,photo_ids):
+    from scene_recipe import obj,array
+    ids=[w['openingID'] for w in catalog(room)]
+    material={'type':'string','pattern':'^[a-zA-Z][a-zA-Z0-9_]{0,39}$'}
+    return array(obj({'openingID':{'type':'string','enum':ids or ['no-window']},
+        **{key:material for key in ('frameMaterial','glassMaterial','sillMaterial','curtainMaterial')},
+        'curtain':{'type':'string','enum':list(CURTAINS)},'sillStyle':{'type':'string','enum':list(SILLS)},
+        'mullions':{'type':'integer','minimum':0,'maximum':3},
+        'referencePhotoIDs':array({'type':'string','enum':photo_ids},1,24)}),0,min(16,len(ids)))
+
+
+def confirmed_bay_depth(room,window):
+    """A sill can use a measured polygon recess; never enlarge the floor plan."""
+    vertices=room['plan']['vertices'];n=len(vertices)
+    index=next((i for i,v in enumerate(vertices) if v['id']==window['wallID']),None)
+    if index is None or n<6:return 0
+    axis=window['horizontalAxisYUp'];normal=window['inwardNormalYUp'];center=window['centerYUp']
+    def local(v):
+        delta=[v['x']-center[0],0,v['z']-center[2]]
+        return [sum(delta[i]*a[i] for i in range(3)) for a in (axis,normal)]
+    a,b,left,right,previous,following=[local(vertices[i%n]) for i in (index,index+1,index-1,index+2,index-2,index+3)]
+    if not (.18<=left[1]<=1.2 and .18<=right[1]<=1.2 and abs(left[1]-right[1])<=.08 and
+            left[0]<=a[0]+.035 and right[0]>=b[0]-.035 and a[0]-left[0]<=.5 and right[0]-b[0]<=.5 and
+            abs(previous[1]-left[1])<=.06 and abs(following[1]-right[1])<=.06 and previous[0]<left[0]-.12 and following[0]>right[0]+.12):return 0
+    return min(left[1],right[1])
 
 
 def catalog(room):
@@ -57,7 +85,8 @@ def window_records(plan,source):
     for r in plan['rooms']:
         room=next(x for x in source['layout']['rooms'] if x['id']==r['roomID']);windows={w['openingID']:w for w in catalog(room)}
         for spec in r.get('windowTreatments',[]):
-            value=windows[spec['openingID']];width=value['width'];depth={'none':0,'thin':.06,'bay-sill':min(.35,width*.18)}[spec['sillStyle']]
+            value=windows[spec['openingID']];width=value['width'];bay=confirmed_bay_depth(room,value)
+            depth={'none':0,'thin':.06,'bay-sill':bay or .06}[spec['sillStyle']]
             # Keep the stylized ledge inside the accepted room, even in a bay
             # corner or a narrow return. It never extends the floor plan.
             center,axis,normal=(value[k] for k in ('centerYUp','horizontalAxisYUp','inwardNormalYUp'))
@@ -65,7 +94,9 @@ def window_records(plan,source):
                 depth/=2
             if depth<=.005:depth=0
             result.append({'roomID':room['id'],**value,**spec,'sillDepth':depth,'glassOpacity':.18,
-                'positionBasis':'accepted-window-opening','sillDepthBasis':'stylized-detail-within-room-not-measured'})
+                'positionBasis':'accepted-window-opening','sillDepthBasis':'accepted-contour-recess' if spec['sillStyle']=='bay-sill' and bay else 'standard-thin-ledge-not-measured',
+                'appearanceBasis':'same-room-photo-reference-standard-treatment-not-exact-product',
+                'curtainShapeBasis':'standard-drapery-not-measured'})
     return result
 
 
